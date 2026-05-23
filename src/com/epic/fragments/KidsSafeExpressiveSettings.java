@@ -108,6 +108,42 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
 
             java.util.List<KidsSafeGridAdapter.CardItem> items = new java.util.ArrayList<>();
 
+            // Network & Internet - HIDDEN FOR KIDS SAFE
+            /*
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.network_dashboard_title,
+                    R.string.summary_placeholder,
+                    "com.android.settings.network.NetworkDashboardFragment",
+                    R.drawable.ic_settings_wireless_filled));
+            */
+            
+            // System Basic Defaults
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.system_basic_defaults_title,
+                    R.string.system_basic_defaults_summary,
+                    "com.epic.fragments.KidsSafeBasicDefaults", // Use KidsSafeBasicDefaults
+                    R.drawable.ic_settings_system_dashboard_filled));
+            
+            // Connected Devices
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.connected_devices_dashboard_title,
+                    R.string.connected_devices_dashboard_default_summary,
+                    "com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment",
+                    R.drawable.ic_devices_other_filled));
+            
+            // Notifications - HIDDEN FOR KIDS SAFE
+            /*
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.configure_notification_settings,
+                    R.string.notification_dashboard_summary,
+                    "com.android.settings.notification.ConfigureNotificationSettings",
+                    R.drawable.ic_notifications_filled));
+            */
+            
             // Sound
             items.add(new KidsSafeGridAdapter.CardItem(
                     KidsSafeGridAdapter.CARD_TYPE_STANDARD,
@@ -115,7 +151,7 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
                     R.string.sound_dashboard_summary_with_dnd,
                     "com.android.settings.notification.SoundSettings",
                     R.drawable.ic_volume_up_filled));
-
+            
             // Display - opens DisplayPageGrid
             items.add(new KidsSafeGridAdapter.CardItem(
                     KidsSafeGridAdapter.CARD_TYPE_STANDARD,
@@ -123,22 +159,59 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
                     R.string.display_dashboard_summary,
                     "com.epic.fragments.DisplayPageGrid",
                     R.drawable.ic_settings_display_filled));
-
+            
+            // Battery
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.power_usage_summary_title,
+                    R.string.summary_placeholder,
+                    "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary",
+                    R.drawable.ic_settings_battery_filled));
+            
+            // System
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.header_category_system,
+                    R.string.system_dashboard_summary,
+                    "com.epic.fragments.SystemGrid",
+                    R.drawable.ic_settings_system_dashboard_filled));
+            
+            // Security
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.security_settings_title,
+                    R.string.security_dashboard_summary,
+                    "com.epic.fragments.SettingsExtendedSecurity",
+                    R.drawable.ic_settings_security_filled));
+            
             // Privacy
             items.add(new KidsSafeGridAdapter.CardItem(
                     KidsSafeGridAdapter.CARD_TYPE_STANDARD,
                     R.string.privacy_dashboard_title,
                     R.string.privacy_dashboard_summary,
-                    "com.android.settings.privacy.PrivacyControlsFragment",
+                    "com.android.settings.privacy.PrivacyControlsFragment", // Changed to PrivacyControlsFragment
                     R.drawable.ic_settings_privacy_filled));
-
-            // Location
+            
+            // Location - HIDDEN FOR KIDS SAFE
+            /*
             items.add(new KidsSafeGridAdapter.CardItem(
                     KidsSafeGridAdapter.CARD_TYPE_STANDARD,
                     R.string.location_settings_title,
                     R.string.location_settings_loading_app_permission_stats,
                     "com.android.settings.location.LocationSettings",
                     R.drawable.ic_settings_location_filled));
+            */
+            
+            // Accessibility - HIDDEN FOR KIDS SAFE
+            /*
+            items.add(new KidsSafeGridAdapter.CardItem(
+                    KidsSafeGridAdapter.CARD_TYPE_STANDARD,
+                    R.string.accessibility_settings,
+                    R.string.accessibility_settings_summary,
+                    "com.android.settings.accessibility.AccessibilitySettings",
+                    R.drawable.ic_settings_accessibility_filled));
+            */
+
 
             rv.setAdapter(new KidsSafeGridAdapter(activity, items, getMetricsCategory()));
         } catch (Exception e) {

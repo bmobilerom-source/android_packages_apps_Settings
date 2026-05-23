@@ -28,7 +28,7 @@ import android.util.Log;
  */
 public class DashboardStyleHelper {
     private static final String TAG = "DashboardStyleHelper";
-    private static final int DEFAULT_STYLE = 6; // Kids Safe Expressive
+    private static final int DEFAULT_STYLE = 8; // BMobile Expressive
 
     /**
      * Reads the current dashboard style from Settings.

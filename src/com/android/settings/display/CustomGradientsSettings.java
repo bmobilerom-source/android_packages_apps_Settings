@@ -139,16 +139,29 @@ public class CustomGradientsSettings extends DashboardFragment {
             @Nullable Bundle savedInstanceState) {
         View view = super.onCreateView(inflater, container, savedInstanceState);
 
-        // Add custom gradient grid
-        addGradientGrid(view);
+        // Create and add custom gradient container
+        LinearLayout gradientsContainer = new LinearLayout(getContext());
+        gradientsContainer.setId(View.generateViewId());
+        gradientsContainer.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(16, 16, 16, 16);
+        gradientsContainer.setLayoutParams(params);
+
+        // Add gradient grid to container
+        addGradientGrid(gradientsContainer);
+
+        // Add container to the main view
+        if (view instanceof LinearLayout) {
+            ((LinearLayout) view).addView(gradientsContainer);
+        }
 
         return view;
     }
 
-    private void addGradientGrid(View view) {
-        LinearLayout container = view.findViewById(R.id.gradients_container);
-        if (container == null) return;
-
+    private void addGradientGrid(LinearLayout container) {
         Context context = getContext();
         if (context == null) return;
 

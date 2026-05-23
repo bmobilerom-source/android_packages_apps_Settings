@@ -182,15 +182,17 @@ public class DisplayPageGrid extends SettingsPreferenceFragment implements
                     "com.epic.fragments.DashboardStyleSettings",
                     null));
 
-            // 11. Colors
+            // 11. Colors - REMOVED AS REQUESTED
+            /*
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.monet_color_settings_title,
                     R.string.monet_color_settings_summary,
                     "com.android.settings.display.MonetColorSettings",
                     null));
+            */
 
-            // 12. Rename to timeout and launch screen timeout settings
+            // 11. Rename to timeout and launch screen timeout settings
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.screen_timeout, // Screen timeout
@@ -198,7 +200,7 @@ public class DisplayPageGrid extends SettingsPreferenceFragment implements
                     "com.android.settings.display.ScreenTimeoutSettings",
                     null));
 
-            // 13. Smart pixels
+            // 12. Smart pixels
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.smart_pixels_title,
@@ -206,7 +208,7 @@ public class DisplayPageGrid extends SettingsPreferenceFragment implements
                     "com.android.settings.awaken.fragments.SmartPixels",
                     null));
 
-            // 14. Rename to image edit
+            // 13. Rename to image edit
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.image_toolbox_title, // Image Toolbox
@@ -214,7 +216,7 @@ public class DisplayPageGrid extends SettingsPreferenceFragment implements
                     "image_toolbox",
                     null));
 
-            // 15. Statusbar
+            // 14. Statusbar
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.display_grid_status_bar_title, // Status Bar

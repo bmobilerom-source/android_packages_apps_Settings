@@ -14078,6 +14078,8 @@
     <string name="dashboard_style_fun_display">Fun Display</string>
     <string name="dashboard_style_bmobile_expressive">Expressive</string>
     <string name="dashboard_style_kidssafe_expressive">Kids Safe Expressive</string>
+    <string name="dashboard_style_school">School</string>
+    <string name="dashboard_style_play">Play</string>
 
     <!-- Dashboard Style Applied Message -->
     <string name="dashboard_style_applied">Dashboard style changed to %s</string>

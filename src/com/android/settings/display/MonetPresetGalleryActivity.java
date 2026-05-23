@@ -57,8 +57,8 @@ public class MonetPresetGalleryActivity extends Activity {
         // Set selection based on current setting
         updatePresetSelection();
 
-        Button applyButton = findViewById(R.id.btn_apply);
-        Button cancelButton = findViewById(R.id.btn_cancel);
+        Button applyButton = findViewById(R.id.monet_preset_apply);
+        Button cancelButton = findViewById(R.id.monet_preset_cancel);
 
         applyButton.setOnClickListener(v -> applySelection());
         cancelButton.setOnClickListener(v -> finish());

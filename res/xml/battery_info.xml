@@ -95,10 +95,18 @@
     <Preference
         android:key="battery_info_cycle_count"
         android:title="@string/battery_cycle_count"
-        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:layout="@layout/adaptive_preference_card_middle"
         android:summary="@string/summary_placeholder"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryCycleCountPreferenceController"
         settings:enableCopying="true"/>
+
+    <Preference
+        android:key="battery_info_heating"
+        android:title="heating"
+        settings:layout="@layout/adaptive_preference_card_bottom"
+        android:summary="this is to monitor the heating of your device right now you are ok"
+        android:fragment="com.android.settings.deviceinfo.UserInfoFragement"
+        settings:enableCopying="false"/>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="battery_info_footer"

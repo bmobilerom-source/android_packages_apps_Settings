@@ -55,7 +55,7 @@ public class MonetColorCyclingController extends BasePreferenceController
         0xFF7B1FA2, // Lilac
         0xFF1B5E20, // Dark Moss Green
         0xFF2E7D32, // Dark Sea Green
-        0xFFB71C1C, // Katheleya
+        0xFFB71C1C, // kathelaya
         0xFF4A148C, // Purple Accent
         0xFF00695C, // Cyan Accent
         0xFFE65100  // Yellow Accent

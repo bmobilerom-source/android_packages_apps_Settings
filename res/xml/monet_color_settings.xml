@@ -93,20 +93,6 @@
             settings:controller="com.android.settings.display.MonetTintBackgroundController" />
 
     </PreferenceCategory>
-
-    Advanced Settings
-    <PreferenceCategory
-        android:title="Advanced"
-        android:key="advanced_category">
-
-        <Preference
-            android:key="advanced_monet_settings"
-            android:title="Advanced Material You"
-            android:summary="Advanced theming and color customization"
-            android:fragment="com.android.settings.display.AdvancedMonetSettings"
-            settings:layout="@layout/adaptive_preference_card" />
-
-    </PreferenceCategory>
     -->
 
 </PreferenceScreen>

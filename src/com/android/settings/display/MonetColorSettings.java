@@ -359,7 +359,7 @@ public class MonetColorSettings extends DashboardFragment {
                     colors[i] = 0xFF2E7D32; // Ultra-strong dark sea green
                     break;
                 case "red_accent":
-                    colors[i] = 0xFFB71C1C; // Ultra-strong Katheleya (was red accent)
+                    colors[i] = 0xFFB71C1C; // Ultra-strong kathelaya (was red accent)
                     break;
                 case "purple_accent":
                     colors[i] = 0xFF4A148C; // Ultra-strong purple accent

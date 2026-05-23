@@ -38,16 +38,17 @@
             android:summary="@string/dashboard_style_summary"
             android:entries="@array/settings_dashboard_style_entries"
             android:entryValues="@array/settings_dashboard_style_values"
-            android:defaultValue="6"
+            android:defaultValue="5"
             android:persistent="false" />
 
-        <!-- Compact Dashboard Toggle -->
+        <!-- Compact Dashboard Toggle (temporarily disabled)
         <androidx.preference.SwitchPreferenceCompat
             android:key="settings_compact_dashboard_enabled"
             android:title="@string/compact_dashboard_title"
             android:summary="@string/compact_dashboard_summary"
             android:defaultValue="false"
             android:persistent="false" />
+        -->
 
     </PreferenceCategory>
 

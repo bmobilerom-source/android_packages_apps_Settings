@@ -14,15 +14,15 @@
     <com.android.settingslib.widget.TopIntroPreference
         android:key="bmobile_userinfo_desc"
         android:order="20"
-        android:title="@string/bmobile_userinfo_summary"/>
+        android:title="@string/kidssafe_userinfo_summary"/>
  
     <!-- Quick Access Preferences -->
     <PreferenceCategory
-        android:title="Quick Access"
+        android:title="kathelayas Zone"
         android:key="quick_access_category"
         android:order="30">
 
-        <!-- Private Space Access -->
+        <!-- Private Space Access (temporarily disabled to avoid fragment/activity crash)
         <Preference
             android:key="private_space_access"
             android:title="Private Space"
@@ -30,12 +30,13 @@
             android:order="31"
             settings:layout="@layout/adaptive_preference_card_top"
             android:fragment="com.android.settings.privatespace.PrivateSpaceSetupActivity" />
+        -->
 
     <!-- Session Messenger -->
     <Preference
         android:key="session_messenger_pref"
-        android:title="@string/session_messenger_title"
-        android:summary="@string/session_messenger_summary"
+        android:title="@string/kidssafe_messenger_title"
+        android:summary="@string/kidssafe_messenger_summary"
         android:order="40"
         settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.epic.fragments.SessionMessengerController">
@@ -47,8 +48,8 @@
     <!-- Daily Journal -->
     <Preference
         android:key="daily_journal_pref"
-        android:title="@string/daily_journal_title"
-        android:summary="@string/daily_journal_summary"
+        android:title="@string/kidssafe_journal_title"
+        android:summary="@string/kidssafe_journal_summary"
         android:order="50"
         settings:layout="@layout/adaptive_preference_card_bottom"
         settings:controller="com.epic.fragments.DailyJournalController">

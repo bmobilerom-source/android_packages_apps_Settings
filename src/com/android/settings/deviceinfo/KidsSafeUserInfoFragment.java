@@ -65,7 +65,7 @@ public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
 
     UserManager mUserManager;
     Context context;
-    private static final String KEY_USER_CARD = "user_header";
+    private static final String KEY_USER_CARD = "kidssafe_user_header";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -114,15 +114,15 @@ public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
     public void onActivityResult(int requestCode, int resultCode,Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode == RESULT_OK && data != null && data.getData() != null && requestCode == 100) {
-            String path = data.getData().toString();
-            try {
-                iv.setImageBitmap(BitmapFactory.decodeStream(getContentResolver().openInputStream(Uri.parse(path))));
-            } catch (FileNotFoundException e) {
-                iv.setImageResource(R.drawable.user);
+            if (resultCode == RESULT_OK && data != null && data.getData() != null && requestCode == 100) {
+                String path = data.getData().toString();
+                try {
+                    iv.setImageBitmap(BitmapFactory.decodeStream(getContext().getContentResolver().openInputStream(Uri.parse(path))));
+                } catch (FileNotFoundException e) {
+                    iv.setImageResource(R.drawable.user);
+                }
+                context.getSharedPreferences("image_path", Context.MODE_PRIVATE).edit().putString("image_path", path).commit();
             }
-            context.getSharedPreferences("image_path", Context.MODE_PRIVATE).edit().putString("image_path", path).commit();
-        }
     }
 
     private ImageView iv;
@@ -147,7 +147,7 @@ public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
         String path = context.getSharedPreferences("image_path", Context.MODE_PRIVATE).getString("image_path", "");
         if (!path.isEmpty()) {
             try {
-                iv.setImageBitmap(BitmapFactory.decodeStream(getContentResolver().openInputStream(Uri.parse(path))));
+                iv.setImageBitmap(BitmapFactory.decodeStream(getContext().getContentResolver().openInputStream(Uri.parse(path))));
             } catch (FileNotFoundException e) {
                 e.printStackTrace();
             }

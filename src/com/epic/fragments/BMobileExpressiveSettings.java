@@ -54,9 +54,12 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
             if (rootView != null) {
                 rootView.postDelayed(() -> setupExtendedHomepageWidgetsClickListeners(), 200);
             }
-            
-            // Hide search bar
+
+            // Hide search bar with multiple attempts
             hideSearchBar();
+            // Try again with delay in case the view isn't ready yet
+            rootView.postDelayed(() -> hideSearchBar(), 500);
+            rootView.postDelayed(() -> hideSearchBar(), 1000);
             
             androidx.preference.Preference layoutPref = screen.findPreference("bmobile_expressive_grid");
             if (layoutPref == null || !(layoutPref instanceof com.android.settingslib.widget.LayoutPreference)) {
@@ -108,37 +111,25 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
 
             java.util.List<BMobileExpressiveSettingsAdapter.CardItem> items = new java.util.ArrayList<>();
             
-            // Network & Internet
+            // Network & Internet - HIDDEN FOR EXPRESSIVE DASHBOARD
+            /*
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.network_dashboard_title,
                     R.string.summary_placeholder,
                     "com.android.settings.network.NetworkDashboardFragment",
                     R.drawable.ic_settings_wireless_filled));
+            */
             
-            // System Basic Defaults
-            items.add(new BMobileExpressiveSettingsAdapter.CardItem(
-                    BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.system_basic_defaults_title,
-                    R.string.system_basic_defaults_summary,
-                    "com.epic.fragments.SystemBasicDefaults",
-                    R.drawable.ic_settings_system_dashboard_filled));
-            
-            // Connected Devices
-            items.add(new BMobileExpressiveSettingsAdapter.CardItem(
-                    BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.connected_devices_dashboard_title,
-                    R.string.connected_devices_dashboard_default_summary,
-                    "com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment",
-                    R.drawable.ic_devices_other_filled));
-            
-            // Notifications
+            // Notifications - HIDDEN FOR EXPRESSIVE DASHBOARD
+            /*
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.configure_notification_settings,
                     R.string.notification_dashboard_summary,
                     "com.android.settings.notification.ConfigureNotificationSettings",
                     R.drawable.ic_notifications_filled));
+            */
             
             // Sound
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
@@ -156,53 +147,25 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
                     "com.epic.fragments.DisplayPageGrid",
                     R.drawable.ic_settings_display_filled));
             
-            // Battery
-            items.add(new BMobileExpressiveSettingsAdapter.CardItem(
-                    BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.power_usage_summary_title,
-                    R.string.summary_placeholder,
-                    "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary",
-                    R.drawable.ic_settings_battery_filled));
-            
-            // System
-            items.add(new BMobileExpressiveSettingsAdapter.CardItem(
-                    BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.header_category_system,
-                    R.string.system_dashboard_summary,
-                    "com.epic.fragments.SystemGrid",
-                    R.drawable.ic_settings_system_dashboard_filled));
-            
-            // Security
-            items.add(new BMobileExpressiveSettingsAdapter.CardItem(
-                    BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.security_settings_title,
-                    R.string.security_dashboard_summary,
-                    "com.epic.fragments.SettingsExtendedSecurity",
-                    R.drawable.ic_settings_security_filled));
-            
-            // Privacy
-            items.add(new BMobileExpressiveSettingsAdapter.CardItem(
-                    BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.privacy_dashboard_title,
-                    R.string.privacy_dashboard_summary,
-                    "com.android.settings.privacy.PrivacyDashboardFragment",
-                    R.drawable.ic_settings_privacy_filled));
-            
-            // Location
+            // Location - HIDDEN FOR EXPRESSIVE DASHBOARD
+            /*
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.location_settings_title,
                     R.string.location_settings_loading_app_permission_stats,
                     "com.android.settings.location.LocationSettings",
                     R.drawable.ic_settings_location_filled));
+            */
             
-            // Accessibility
+            // Accessibility - HIDDEN FOR EXPRESSIVE DASHBOARD
+            /*
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.accessibility_settings,
                     R.string.accessibility_settings_summary,
                     "com.android.settings.accessibility.AccessibilitySettings",
                     R.drawable.ic_settings_accessibility_filled));
+            */
 
             rv.setAdapter(new BMobileExpressiveSettingsAdapter(activity, items, getMetricsCategory()));
         } catch (Exception e) {
@@ -214,17 +177,53 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
         try {
             android.app.Activity activity = getActivity();
             if (activity != null) {
-                android.view.View searchBar = activity.findViewById(R.id.search_action_bar);
+                // Hide the main search action bar (toolbar)
+                android.view.View searchActionBar = activity.findViewById(R.id.search_action_bar);
+                if (searchActionBar != null) {
+                    searchActionBar.setVisibility(android.view.View.GONE);
+                    android.util.Log.d("BMobileExpressiveSettings", "Hidden search_action_bar");
+                }
+
+                // Hide the search bar container (MaterialCardView)
+                android.view.View searchBar = activity.findViewById(R.id.search_bar);
                 if (searchBar != null) {
                     searchBar.setVisibility(android.view.View.GONE);
+                    android.util.Log.d("BMobileExpressiveSettings", "Hidden search_bar");
                 }
+
+                // Hide two-pane version
                 android.view.View searchBarTwoPane = activity.findViewById(R.id.search_action_bar_two_pane);
                 if (searchBarTwoPane != null) {
                     searchBarTwoPane.setVisibility(android.view.View.GONE);
+                    android.util.Log.d("BMobileExpressiveSettings", "Hidden search_action_bar_two_pane");
+                }
+
+                // Try to find and hide the LinearLayout container as well
+                android.view.ViewGroup rootView = (android.view.ViewGroup) activity.findViewById(android.R.id.content);
+                if (rootView != null) {
+                    hideAllSearchViews(rootView);
                 }
             }
         } catch (Exception e) {
             android.util.Log.e("BMobileExpressiveSettings", "Error hiding search bar", e);
+        }
+    }
+
+    private void hideAllSearchViews(android.view.ViewGroup viewGroup) {
+        try {
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                android.view.View child = viewGroup.getChildAt(i);
+                if (child.getId() == R.id.search_bar ||
+                    child.getId() == R.id.search_action_bar ||
+                    child.getId() == R.id.search_action_bar_two_pane) {
+                    child.setVisibility(android.view.View.GONE);
+                    android.util.Log.d("BMobileExpressiveSettings", "Hidden search view with ID: " + child.getId());
+                } else if (child instanceof android.view.ViewGroup) {
+                    hideAllSearchViews((android.view.ViewGroup) child);
+                }
+            }
+        } catch (Exception e) {
+            android.util.Log.e("BMobileExpressiveSettings", "Error in hideAllSearchViews", e);
         }
     }
 
@@ -344,10 +343,15 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
                     storageWidget.setEnabled(true);
                     storageWidget.setOnClickListener(v -> {
                         try {
+                            final android.os.Bundle storageArgs = new android.os.Bundle();
+                            storageArgs.putString(
+                                    android.os.storage.VolumeInfo.EXTRA_VOLUME_ID,
+                                    android.os.storage.VolumeInfo.ID_PRIVATE_INTERNAL);
                             com.android.settings.core.SubSettingLauncher launcher = 
                                     new com.android.settings.core.SubSettingLauncher(activity);
                             launcher.setDestination("com.android.settings.deviceinfo.StorageDashboardFragment")
                                     .setTitleRes(R.string.storage_settings)
+                                    .setArguments(storageArgs)
                                     .setSourceMetricsCategory(getMetricsCategory());
                             launcher.launch();
                         } catch (android.content.ActivityNotFoundException e) {
@@ -427,6 +431,13 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
         } catch (Exception e) {
             android.util.Log.e("BMobileExpressiveSettings", "Error in setupExtendedHomepageWidgetsClickListeners", e);
         }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Ensure search bar stays hidden when activity resumes
+        hideSearchBar();
     }
 
     @Override

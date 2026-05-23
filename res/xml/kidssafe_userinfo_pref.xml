@@ -18,7 +18,7 @@
 
     <!-- Quick Access Preferences -->
     <PreferenceCategory
-        android:title="Katheleyas Zone"
+        android:title="kathelayas Zone"
         android:key="quick_access_category"
         android:order="30">
 

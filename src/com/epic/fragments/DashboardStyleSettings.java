@@ -139,9 +139,20 @@ public class DashboardStyleSettings extends SettingsPreferenceFragment
             updateSummary(dashboardStyle);
             Log.d(TAG, "Dashboard style changed to: " + dashboardStyle);
             
-            // Show toast to user
+            // Show toast to user - find the correct array index for the selected value
+            String[] values = getResources().getStringArray(R.array.settings_dashboard_style_values);
+            String[] entries = getResources().getStringArray(R.array.settings_dashboard_style_entries);
+            int arrayIndex = -1;
+            for (int i = 0; i < values.length; i++) {
+                if (Integer.parseInt(values[i]) == dashboardStyle) {
+                    arrayIndex = i;
+                    break;
+                }
+            }
+            String displayName = (arrayIndex >= 0 && arrayIndex < entries.length) ?
+                    entries[arrayIndex] : "Unknown Style";
             android.widget.Toast.makeText(getContext(),
-                    getString(R.string.dashboard_style_applied, getResources().getStringArray(R.array.settings_dashboard_style_entries)[dashboardStyle]),
+                    getString(R.string.dashboard_style_applied, displayName),
                     android.widget.Toast.LENGTH_SHORT).show();
             
             // Immediately recreate activity to apply new dashboard style

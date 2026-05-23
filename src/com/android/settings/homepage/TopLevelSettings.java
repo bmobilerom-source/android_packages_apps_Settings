@@ -178,12 +178,9 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         // Set up material dashboard grid if style is material (4)
         // Delay setup to ensure view hierarchy is fully created
         if (context != null) {
-            // Check compact dashboard toggle (independent of style)
-            boolean compactEnabled = Settings.System.getIntForUser(
-                    context.getContentResolver(),
-                    Settings.System.SETTINGS_COMPACT_DASHBOARD_ENABLED,
-                    0,
-                    android.os.UserHandle.USER_CURRENT) == 1;
+            // Compact dashboard toggle is intentionally ignored so selected style
+            // (School/Play/etc.) is always the source of truth.
+            boolean compactEnabled = false;
             
             int currentStyle = DashboardStyleHelper.getDashboardStyle(context);
             
@@ -229,11 +226,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             if (rootView != null) {
                 Context fallbackContext = getActivity();
                 if (fallbackContext != null) {
-                    boolean compactEnabled = Settings.System.getIntForUser(
-                            fallbackContext.getContentResolver(),
-                            Settings.System.SETTINGS_COMPACT_DASHBOARD_ENABLED,
-                            0,
-                            android.os.UserHandle.USER_CURRENT) == 1;
+                    boolean compactEnabled = false;
                     
                     if (compactEnabled) {
                         rootView.post(new Runnable() {
@@ -377,10 +370,15 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                             storageWidget.setEnabled(true);
                             storageWidget.setOnClickListener(v -> {
                                 try {
+                                    final android.os.Bundle storageArgs = new android.os.Bundle();
+                                    storageArgs.putString(
+                                            android.os.storage.VolumeInfo.EXTRA_VOLUME_ID,
+                                            android.os.storage.VolumeInfo.ID_PRIVATE_INTERNAL);
                                     com.android.settings.core.SubSettingLauncher launcher = 
                                             new com.android.settings.core.SubSettingLauncher(activity);
                                     launcher.setDestination("com.android.settings.deviceinfo.StorageDashboardFragment")
                                             .setTitleRes(R.string.storage_settings)
+                                            .setArguments(storageArgs)
                                             .setSourceMetricsCategory(getMetricsCategory());
                                     launcher.launch();
                                 } catch (android.content.ActivityNotFoundException e) {
@@ -507,11 +505,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 return;
             }
             
-            boolean compactEnabled = Settings.System.getIntForUser(
-                    context.getContentResolver(),
-                    Settings.System.SETTINGS_COMPACT_DASHBOARD_ENABLED,
-                    0,
-                    android.os.UserHandle.USER_CURRENT) == 1;
+            boolean compactEnabled = false;
             
             if (!compactEnabled) {
                 Log.d(TAG, "Compact dashboard is disabled, skipping setup");
@@ -917,34 +911,6 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             
             items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
                     com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.network_dashboard_title,
-                    R.string.summary_placeholder,
-                    "com.android.settings.network.NetworkDashboardFragment",
-                    R.drawable.ic_settings_wireless_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.system_basic_defaults_title,
-                    R.string.system_basic_defaults_summary,
-                    "com.epic.fragments.SystemBasicDefaults",
-                    R.drawable.ic_settings_system_dashboard_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.connected_devices_dashboard_title,
-                    R.string.connected_devices_dashboard_default_summary,
-                    "com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment",
-                    R.drawable.ic_devices_other_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.configure_notification_settings,
-                    R.string.notification_dashboard_summary,
-                    "com.android.settings.notification.ConfigureNotificationSettings",
-                    R.drawable.ic_notifications_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.sound_settings,
                     R.string.sound_dashboard_summary_with_dnd,
                     "com.android.settings.notification.SoundSettings",
@@ -957,48 +923,6 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     "com.epic.fragments.DisplayPageGrid",
                     R.drawable.ic_settings_display_filled));
             
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.power_usage_summary_title,
-                    R.string.summary_placeholder,
-                    "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary",
-                    R.drawable.ic_settings_battery_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.header_category_system,
-                    R.string.system_dashboard_summary,
-                    "com.epic.fragments.SystemGrid",
-                    R.drawable.ic_settings_system_dashboard_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.security_settings_title,
-                    R.string.security_dashboard_summary,
-                    "com.epic.fragments.SettingsExtendedSecurity",
-                    R.drawable.ic_settings_security_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.privacy_dashboard_title,
-                    R.string.privacy_dashboard_summary,
-                    "com.android.settings.privacy.PrivacyDashboardFragment",
-                    R.drawable.ic_settings_privacy_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.location_settings_title,
-                    R.string.location_settings_loading_app_permission_stats,
-                    "com.android.settings.location.LocationSettings",
-                    R.drawable.ic_settings_location_filled));
-            
-            items.add(new com.epic.fragments.BMobileExpressiveSettingsAdapter.CardItem(
-                    com.epic.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.accessibility_settings,
-                    R.string.accessibility_settings_summary,
-                    "com.android.settings.accessibility.AccessibilitySettings",
-                    R.drawable.ic_settings_accessibility_filled));
-
             rv.setAdapter(new com.epic.fragments.BMobileExpressiveSettingsAdapter(activity, items, getMetricsCategory()));
             Log.d(TAG, "BMobile Expressive grid setup completed successfully with " + items.size() + " items");
         } catch (Exception e) {

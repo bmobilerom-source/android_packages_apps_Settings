@@ -14,14 +14,14 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     
-    <string name="dashboard_morning1">"Good morning, Katheleya! You're amazing!"</string>
+    <string name="dashboard_morning1">"Good morning, kathelaya! You're amazing!"</string>
     <string name="dashboard_morning2">Rise and shine, Liverpool girl!</string>
     <string name="dashboard_morning3">Remember your glasses, sweetie</string>
     <string name="dashboard_morning4">"You're so smart and kind"</string>
     <string name="dashboard_morning5">Time for Dulipa fun!</string>
     <string name="dashboard_morning_greeting1">Morning hugs</string>
     <string name="dashboard_morning_greeting2">Hello sunshine</string>
-    <string name="dashboard_noon1">"You're a star, Katheleya!"</string>
+    <string name="dashboard_noon1">"You're a star, kathelaya!"</string>
     <string name="dashboard_noon2">Liverpool loves you</string>
     <string name="dashboard_noon3">Home sweet home</string>
     <string name="dashboard_noon4">Keep being awesome!</string>
@@ -30,7 +30,7 @@
     <string name="dashboard_early_night1">Evening adventures await</string>
     <string name="dashboard_early_night2">Dinner time, sweetheart</string>
     <string name="dashboard_early_night_greeting1">Evening cuddles</string>
-    <string name="dashboard_night3">Sweet dreams, Katheleya</string>
+    <string name="dashboard_night3">Sweet dreams, kathelaya</string>
     <string name="dashboard_night4">Bedtime for our angel</string>
     <string name="dashboard_night5">Sleep tight, Liverpool girl</string>
     <string name="dashboard_night_greetings1">Night night</string>
@@ -39,7 +39,7 @@
     <string name="dashboard_midnight3">Rest for tomorrow</string>
     <string name="dashboard_midnight4">Sweet rest time</string>
     <string name="dashboard_midnight5">Late night thoughts?</string>
-    <string name="dashboard_random1">Hi Katheleya</string>
+    <string name="dashboard_random1">Hi kathelaya</string>
     <string name="dashboard_random2">Hello princess</string>
     <string name="dashboard_random3">Love you lots</string>
     <string name="dashboard_random4">"You're special"</string>
@@ -49,7 +49,7 @@
     <string name="dashboard_random_greetings2">Dulipa time!</string>
     <string name="dashboard_random_greetings3">Use search to find fun!</string>
     <string name="dashboard_random_greetings4">"You're amazing!"</string>
-    <string name="settings_random1">What are you looking for, Katheleya?</string>
+    <string name="settings_random1">What are you looking for, kathelaya?</string>
     <string name="settings_random2">"You'll find it!"</string>
     <string name="settings_random3">Keep searching, smart girl</string>
     <string name="settings_random4">You found it!</string>
