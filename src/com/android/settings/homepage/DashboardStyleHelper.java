@@ -196,6 +196,21 @@ public class DashboardStyleHelper {
         return com.android.settings.R.string.custom_dashboard_summary;
     }
 
+    /** Display page grid fragment class for the brand that owns {@code style}. */
+    @NonNull
+    public static String getBrandDisplayPageGridFragmentClass(int style) {
+        if (isBmobileStyle(style)) {
+            return "com.bmobile.fragments.BmobileDisplayPageGrid";
+        }
+        if (isYrStyle(style)) {
+            return "com.bmobile.fragments.YrDisplayPageGrid";
+        }
+        if (isKidsSafeStyle(style)) {
+            return "com.bmobile.fragments.KsDisplayPageGrid";
+        }
+        return "com.bmobile.fragments.DisplayPageGrid";
+    }
+
     /**
      * Resolves the user-visible label for a dashboard style id.
      */

@@ -45,4 +45,9 @@ public class YrCustomDashboardSettings extends BrandDashboardSettings {
     protected String getLogTag() {
         return "YrCustomDashboardSettings";
     }
+
+    @Override
+    protected String getDisplayPageGridFragmentClass() {
+        return "com.bmobile.fragments.YrDisplayPageGrid";
+    }
 }

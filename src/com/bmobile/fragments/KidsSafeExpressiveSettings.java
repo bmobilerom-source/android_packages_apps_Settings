@@ -116,12 +116,12 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
                     "com.android.settings.notification.SoundSettings",
                     R.drawable.ic_volume_up_filled));
 
-            // Display - opens DisplayPageGrid
+            // Display - opens KS DisplayPageGrid
             items.add(new KidsSafeGridAdapter.CardItem(
                     KidsSafeGridAdapter.CARD_TYPE_STANDARD,
-                    R.string.display_settings,
-                    R.string.display_dashboard_summary,
-                    "com.bmobile.fragments.DisplayPageGrid",
+                    R.string.display_page_grid_title,
+                    R.string.display_page_grid_summary,
+                    "com.bmobile.fragments.KsDisplayPageGrid",
                     R.drawable.ic_settings_display_filled));
 
             // Privacy
