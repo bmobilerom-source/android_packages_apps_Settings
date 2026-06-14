@@ -15,7 +15,7 @@
   limitations under the License.
 
   HOMEPAGE: style 0 | @string/dashboard_style_top_level_settings
-  (picker label MainUser — this file is top_level_settings.xml, NOT top_level_settings_aosp.xml)
+  (picker label Parent — this file is top_level_settings.xml, NOT top_level_settings_aosp.xml)
   -->
 
 <PreferenceScreen
@@ -23,10 +23,7 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="top_level_settings">
    
-  <!-- Main user info, about phone, accounts, skyline ui, anatolia, wallpaper are hidden -->
-  <!-- Connected devices is shown, all text centered, icons added, system changed to SystemGrid -->
-
-  <!-- MainUser: parental action hub (userinfo_pref + Atomichub2) -->
+  <!-- Parent: master profile action hub (userinfo_pref + Atomichub2) -->
   <com.android.settings.widget.HomepagePreference
         android:fragment="com.android.settings.deviceinfo.UserInfoFragement"
         android:icon="@drawable/ic_settings_about_device_filled"

@@ -238,6 +238,11 @@ class DisplayPageGridAdapter extends RecyclerView.Adapter<DisplayPageGridAdapter
                 return;
             }
 
+            if ("dynamic_island".equals(destFragment)) {
+                launchDynamicIsland();
+                return;
+            }
+
             if ("livedisplay".equals(destFragment)) {
                 launchLiveDisplay();
                 return;
@@ -311,6 +316,30 @@ class DisplayPageGridAdapter extends RecyclerView.Adapter<DisplayPageGridAdapter
                 R.string.ambient_display_screen_title);
         } catch (Exception e) {
             Log.e("DisplayPageGridAdapter", "Failed to launch ambient display", e);
+            showErrorToast();
+        }
+    }
+
+    private void launchDynamicIsland() {
+        try {
+            Intent intent = new Intent();
+            intent.setComponent(new ComponentName("org.lineageos.lineageparts",
+                "org.lineageos.lineageparts.PartsActivity"));
+            intent.putExtra(":settings:show_fragment",
+                "org.lineageos.lineageparts.statusbar.DynamicIslandSettings");
+            intent.putExtra(":settings:show_fragment_title",
+                activity.getString(R.string.dynamic_island_settings_title));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+            PackageManager pm = activity.getPackageManager();
+            if (pm.resolveActivity(intent, 0) != null) {
+                activity.startActivity(intent);
+                return;
+            }
+
+            showErrorToast();
+        } catch (Exception e) {
+            Log.e("DisplayPageGridAdapter", "Failed to launch Dynamic Island", e);
             showErrorToast();
         }
     }

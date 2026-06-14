@@ -80,6 +80,7 @@ public final class KsFunDashboardHelper {
 
             List<KidsSafeGridAdapter.CardItem> items = new ArrayList<>();
             populateGridItems(items);
+            RestrictedDashboardContentHelper.filterKidsSafeGridItems(context, items);
 
             rv.setAdapter(new KidsSafeGridAdapter(activity, items, sourceMetrics));
             Log.d(TAG, "KS Fun grid setup completed with " + items.size() + " items");

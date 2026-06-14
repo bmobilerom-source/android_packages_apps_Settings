@@ -139,13 +139,6 @@ public class KsDisplayPageGrid extends SettingsPreferenceFragment implements
                     "com.android.settings.display.ScreenTimeoutSettings",
                     null));
 
-            items.add(new DisplayPageGridAdapter.CardItem(
-                    DisplayPageGridAdapter.CARD_TYPE_SMALL,
-                    R.string.display_grid_status_bar_title,
-                    R.string.display_grid_status_bar_summary,
-                    "com.android.settings.display.StatusBarSettings",
-                    null));
-
             rv.setAdapter(new DisplayPageGridAdapter(activity, items, getMetricsCategory()));
         } catch (Exception e) {
             android.util.Log.e("KsDisplayPageGrid", "Error setting up KsDisplayPageGrid", e);

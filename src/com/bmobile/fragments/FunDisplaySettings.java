@@ -23,6 +23,7 @@ import android.content.Context;
 import android.view.View;
 
 import com.android.settings.R;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 import com.android.settings.SettingsPreferenceFragment;
 
 import java.util.List;
@@ -161,6 +162,7 @@ public class FunDisplaySettings extends SettingsPreferenceFragment {
                     "com.android.settings.accessibility.AccessibilitySettings",
                     R.drawable.ic_settings_accessibility_filled));
 
+            RestrictedDashboardContentHelper.filterFunDisplayGridItems(context, items);
             rv.setAdapter(new FunDisplaySettingsAdapter(activity, items, getMetricsCategory()));
         } catch (Exception e) {
             android.util.Log.e("FunDisplaySettings", "Error setting up FunDisplaySettings", e);

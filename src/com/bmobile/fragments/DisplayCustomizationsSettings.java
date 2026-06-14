@@ -10,13 +10,12 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.bmobile.customization.BatteryStylePreferenceController;
+import com.bmobile.customization.DeviceControlsPreferenceController;
 import com.bmobile.customization.LockscreenClockStyleController;
 import com.bmobile.customization.LockscreenClockTaglineController;
 import com.bmobile.customization.LockscreenWidgetsPreferenceController;
 import com.bmobile.customization.QsHeaderClockStyleController;
 import com.bmobile.customization.StatusbarClockChipController;
-import com.android.settings.display.ControlsPrivacyPreferenceController;
-import com.android.settings.display.ControlsTrivialPrivacyPreferenceController;
 import com.android.settings.gestures.DoubleTapScreenPreferenceController;
 import com.android.settings.gestures.PickupGesturePreferenceController;
 
@@ -58,10 +57,10 @@ public class DisplayCustomizationsSettings extends DashboardFragment {
         controllers.add(new LockscreenClockStyleController(context, "lockscreen_clock_style"));
         controllers.add(new LockscreenClockTaglineController(context, "lockscreen_clock_tagline"));
         controllers.add(new LockscreenWidgetsPreferenceController(context, "lockscreen_widgets_enabled"));
-        controllers.add(new ControlsPrivacyPreferenceController(context,
-                "lockscreen_privacy_controls_switch"));
-        controllers.add(new ControlsTrivialPrivacyPreferenceController(context,
-                "lockscreen_trivial_controls_switch"));
+        DeviceControlsPreferenceController deviceControlsController =
+                new DeviceControlsPreferenceController(context, "lockscreen_device_controls");
+        getSettingsLifecycle().addObserver(deviceControlsController);
+        controllers.add(deviceControlsController);
         controllers.add(new DoubleTapScreenPreferenceController(context,
                 "ambient_display_double_tap"));
         controllers.add(new PickupGesturePreferenceController(context,

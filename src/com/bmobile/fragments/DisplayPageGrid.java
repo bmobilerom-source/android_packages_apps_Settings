@@ -150,7 +150,7 @@ public class DisplayPageGrid extends SettingsPreferenceFragment implements
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.dashboard_style_title,
                     R.string.dashboard_style_summary,
-                    "com.bmobile.fragments.DashboardStyleSettings",
+                    "com.bmobile.fragments.CustomDashboardSettings",
                     null));
 
             items.add(new DisplayPageGridAdapter.CardItem(

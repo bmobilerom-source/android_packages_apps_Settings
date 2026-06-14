@@ -106,9 +106,9 @@ public class YrDisplayPageGrid extends SettingsPreferenceFragment implements
 
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_WIDE,
-                    R.string.ambient_display_screen_title,
-                    R.string.ambient_display_category_triggers,
-                    "ambient_display",
+                    R.string.dynamic_island_settings_title,
+                    R.string.dynamic_island_settings_summary,
+                    "dynamic_island",
                     null));
 
             items.add(new DisplayPageGridAdapter.CardItem(

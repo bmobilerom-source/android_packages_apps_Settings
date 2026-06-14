@@ -17,13 +17,22 @@ public class LockscreenClockTaglineController extends BasePreferenceController
 
     private static final String SETTING_KEY = "lockscreen_clock_tagline";
 
+    /** Keep in sync with {@code ClockStyle.usesTagline} in SystemUI. */
+    private static boolean usesTagline(int style) {
+        return style == 4   // Orchid
+                || style == 7   // Lily
+                || style == 8   // Fern
+                || style == 14; // Azalea
+    }
+
     public LockscreenClockTaglineController(Context context, String preferenceKey) {
         super(context, preferenceKey);
     }
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        int style = LockscreenClockStyleController.readClockStyle(mContext);
+        return usesTagline(style) ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 
     @Override
@@ -35,10 +44,13 @@ public class LockscreenClockTaglineController extends BasePreferenceController
         EditTextPreference edit = (EditTextPreference) preference;
         String value = Settings.Secure.getString(mContext.getContentResolver(), SETTING_KEY);
         if (TextUtils.isEmpty(value)) {
-            value = mContext.getString(com.android.settings.R.string.lockscreen_clock_tagline_default);
+            edit.setText("");
+            edit.setSummary(mContext.getString(
+                    com.android.settings.R.string.lockscreen_clock_tagline_empty_summary));
+        } else {
+            edit.setText(value);
+            edit.setSummary(value);
         }
-        edit.setText(value);
-        edit.setSummary(value);
     }
 
     @Override

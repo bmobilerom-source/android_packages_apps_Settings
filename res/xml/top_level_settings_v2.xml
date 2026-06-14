@@ -226,7 +226,7 @@
             settings:highlightableMenuKey="@string/menu_key_privacy"/>
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.privacy.PrivacyDashboardFragment"
+            android:fragment="com.android.settings.privacy.PrivacyControlsFragment"
             android:icon="@drawable/ic_settings_privacy_filled"
             android:key="top_level_privacy"
             android:order="-30"

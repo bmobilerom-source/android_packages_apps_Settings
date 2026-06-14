@@ -39,7 +39,7 @@
     <string name="taptap_summary">Wake your screen with a tap</string>
 
     <!-- Display Page Grid -->
-    <string name="display_page_grid_title">Display Page Grid</string>
+    <string name="display_page_grid_title">Display</string>
     <string name="display_page_grid_summary">Display, theme, and visual customization</string>
     <string name="display_text_title">Display Text</string>
     <string name="qs_header_title">QS Header</string>
@@ -72,6 +72,8 @@
     <string name="image_toolbox_summary">Advanced image processing tools</string>
     <string name="display_grid_status_bar_title">Status Bar</string>
     <string name="display_grid_status_bar_summary">Status bar customization</string>
+    <string name="dynamic_island_settings_title">Dynamic Island</string>
+    <string name="dynamic_island_settings_summary">Notification, media, and charging popups in the cutout area</string>
     <string name="system_animation_style_title">System Animation Style</string>
 
     <!-- Smart Pixels -->

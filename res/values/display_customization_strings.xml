@@ -9,7 +9,8 @@
 
     <string name="display_customization_category_qs">Quick Settings</string>
     <string name="display_customization_category_lockscreen">Lock screen</string>
-    <string name="display_customization_category_ambient">Ambient &amp; controls</string>
+    <string name="display_customization_category_device_controls">Device controls</string>
+    <string name="display_customization_category_ambient">Ambient</string>
     <string name="display_customization_category_statusbar">Status bar</string>
 
     <string name="qs_header_clock_style_title">QS header clock</string>
@@ -50,7 +51,7 @@
     <string name="qs_header_clock_azalea">Azalea — hero bar clock</string>
     <string name="qs_header_clock_juniper">Juniper — pixel dot time</string>
 
-    <string name="lockscreen_clock_default">Classic (AOSP)</string>
+    <string name="lockscreen_clock_default">No clock</string>
     <string name="lockscreen_clock_oos">Magnolia — OOS hero clock</string>
     <string name="lockscreen_clock_center">Rose — day + colon time</string>
     <string name="lockscreen_clock_simple">Daisy — time + seconds</string>
@@ -67,11 +68,27 @@
     <string name="lockscreen_clock_azalea">Azalea — hero bar clock</string>
 
     <string name="lockscreen_clock_style_picker_title">Choose lock screen clock</string>
+    <string name="lockscreen_clock_style_selected">Selected</string>
 
     <string name="lockscreen_clock_tagline_title">Lock screen clock tagline</string>
-    <string name="lockscreen_clock_tagline_summary">Shown on Magnolia, Rose, Orchid, Lily, Fern, Willow, and Azalea</string>
+    <string name="lockscreen_clock_tagline_summary">Shown on Orchid, Lily, Fern, and Azalea</string>
+    <string name="lockscreen_clock_tagline_empty_summary">Not set — tagline is hidden until you add text</string>
     <string name="lockscreen_clock_tagline_dialog_title">Edit clock tagline</string>
     <string name="lockscreen_clock_tagline_default">LineageOS</string>
+
+    <string name="lockscreen_device_controls_title">Device controls</string>
+    <string name="display_customization_device_controls_off">Not shown on lock screen</string>
+    <string name="display_customization_device_controls_with_power_menu">%1$s · Also in power menu</string>
+    <string name="device_controls_lockscreen_category">Lock screen</string>
+    <string name="device_controls_shortcuts_category">Lock screen shortcuts</string>
+    <string name="device_controls_apps_category">Controls apps</string>
+    <string name="device_controls_power_menu_category">Power menu</string>
+    <string name="device_controls_add_provider_title">Add controls</string>
+    <string name="device_controls_add_provider_summary">Choose an app to add device controls from</string>
+    <string name="device_controls_manage_panel_title">Manage controls</string>
+    <string name="device_controls_manage_panel_summary">Reorder and edit your device controls panel</string>
+    <string name="power_menu_device_controls_title">Device controls</string>
+    <string name="power_menu_device_controls_summary">Show device controls in the power menu</string>
 
     <string name="lockscreen_clock_position_left">Left</string>
     <string name="lockscreen_clock_position_center">Center</string>
