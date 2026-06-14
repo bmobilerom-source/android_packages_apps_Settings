@@ -20,8 +20,10 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
+import android.content.ContentResolver;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
@@ -32,11 +34,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 
 import com.android.settings.R;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Activity for selecting QS header images from a gallery grid
@@ -61,9 +66,19 @@ public class HeaderImageGalleryActivity extends Activity {
 
         mPreviewImage = findViewById(R.id.preview_image);
         mRecyclerView = findViewById(R.id.image_grid);
-        mRecyclerView.setLayoutManager(new GridLayoutManager(this, 3)); // 3 columns
+
+        final GridLayoutManager layoutManager = new GridLayoutManager(this, 3);
+        layoutManager.setInitialPrefetchItemCount(6);
+        mRecyclerView.setLayoutManager(layoutManager);
+        mRecyclerView.setHasFixedSize(true);
+        mRecyclerView.setItemViewCacheSize(24);
+        if (mRecyclerView.getItemAnimator() instanceof SimpleItemAnimator animator) {
+            animator.setSupportsChangeAnimations(false);
+            animator.setChangeDuration(0);
+        }
 
         mImages = loadHeaderImages();
+        preloadThumbnails();
         mAdapter = new HeaderImageAdapter(this, mImages, this::onImageSelected);
         mRecyclerView.setAdapter(mAdapter);
 
@@ -103,22 +118,37 @@ public class HeaderImageGalleryActivity extends Activity {
     }
 
     private void applySelection() {
-        String uriString = mSelectedImageUri != null ? mSelectedImageUri.toString() : null;
-        Settings.System.putString(getContentResolver(),
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, uriString);
+        final ContentResolver resolver = getContentResolver();
+        final String uriString = mSelectedImageUri != null ? mSelectedImageUri.toString() : null;
 
-        // Also enable custom header
-        Settings.System.putInt(getContentResolver(),
-                Settings.System.STATUS_BAR_CUSTOM_HEADER, uriString != null ? 1 : 0);
+        Settings.System.putStringForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, uriString,
+                UserHandle.USER_CURRENT);
+        Settings.System.putIntForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER, uriString != null ? 1 : 0,
+                UserHandle.USER_CURRENT);
+        Settings.System.putStringForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, "static",
+                UserHandle.USER_CURRENT);
 
-        // Ensure the static provider is selected for drawable-based headers.
-        Settings.System.putString(getContentResolver(),
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, "static");
+        notifyHeaderSettingsChanged(resolver);
 
         Intent result = new Intent();
         result.putExtra("selected_image", uriString);
         setResult(RESULT_OK, result);
         finish();
+    }
+
+    private static void notifyHeaderSettingsChanged(ContentResolver resolver) {
+        resolver.notifyChange(
+                Settings.System.getUriFor(Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE),
+                null, false);
+        resolver.notifyChange(
+                Settings.System.getUriFor(Settings.System.STATUS_BAR_CUSTOM_HEADER),
+                null, false);
+        resolver.notifyChange(
+                Settings.System.getUriFor(Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER),
+                null, false);
     }
 
     private void selectNone() {
@@ -158,7 +188,19 @@ public class HeaderImageGalleryActivity extends Activity {
         } catch (Exception e) {
             Log.e(TAG, "Failed to load SystemUI header images", e);
         }
+        if (images.isEmpty()) {
+            Log.w(TAG, "No qs_header_image_* drawables found in " + SYSUI_PACKAGE_NAME
+                    + ". Apply the SystemUI custom-header image pack ([2/2] QS patch).");
+        }
         return images;
+    }
+
+    private void preloadThumbnails() {
+        final ExecutorService executor = Executors.newFixedThreadPool(4);
+        for (HeaderImageInfo image : mImages) {
+            executor.execute(() -> image.getThumbnail(getApplicationContext()));
+        }
+        executor.shutdown();
     }
 
     @Nullable
