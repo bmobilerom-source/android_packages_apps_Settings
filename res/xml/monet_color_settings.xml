@@ -56,7 +56,8 @@
             android:key="monet_color_cycling"
             android:title="@string/monet_color_cycling_title"
             android:summary="@string/monet_color_cycling_summary"
-            android:defaultValue="false" />
+            android:defaultValue="false"
+            settings:layout="@layout/adaptive_preference_card" />
 
     </PreferenceCategory>
 
@@ -80,6 +81,13 @@
         android:title="@string/monet_extended_colors_title"
         android:summary="@string/monet_extended_colors_summary"
         android:fragment="com.android.settings.display.MonetExtendedColorsSettings"
+        settings:layout="@layout/adaptive_preference_card" />
+
+    <Preference
+        android:key="monet_advanced_settings"
+        android:title="@string/monet_advanced_settings_title"
+        android:summary="@string/monet_advanced_settings_summary"
+        android:fragment="com.android.settings.display.AdvancedMonetSettings"
         settings:layout="@layout/adaptive_preference_card" />
 
     <!-- Hidden until time-slot UI and scheduling are fixed.

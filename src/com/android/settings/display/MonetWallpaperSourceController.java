@@ -18,18 +18,21 @@ package com.android.settings.display;
 
 import android.content.Context;
 import android.provider.Settings;
+
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 /**
- * Controller for Monet wallpaper source selection
- * Inspired by MonetCompat's wallpaperSource feature
- * Allows choosing between home screen and lock screen wallpapers
+ * Wallpaper source for Material You seed extraction. Persists UI state in Secure settings and
+ * writes the AOSP overlay JSON contract via {@link MonetThemeApplier#applyColorSource}.
  */
 public class MonetWallpaperSourceController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener {
+
+    private static final String SECURE_KEY = "monet_wallpaper_source";
 
     public MonetWallpaperSourceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -46,69 +49,34 @@ public class MonetWallpaperSourceController extends BasePreferenceController
         if (preference instanceof ListPreference) {
             ListPreference listPreference = (ListPreference) preference;
             String currentSource = Settings.Secure.getString(
-                    mContext.getContentResolver(), "monet_wallpaper_source");
-
+                    mContext.getContentResolver(), SECURE_KEY);
             if (currentSource == null || currentSource.isEmpty()) {
-                currentSource = "system"; // Default to home screen wallpaper
+                currentSource = "system";
             }
-            listPreference.setValue(currentSource);
-
-            // Update summary based on current selection
-            updateSummary(preference, currentSource);
+            MonetThemeApplier.bindListPreference(listPreference, currentSource, "system");
+            updateSummary(preference, listPreference.getValue());
         }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         String wallpaperSource = (String) newValue;
-
-        // Save to secure settings for theme preferences
         boolean settingSaved = Settings.Secure.putString(mContext.getContentResolver(),
-                "monet_wallpaper_source", wallpaperSource);
-
+                SECURE_KEY, wallpaperSource);
         if (settingSaved) {
-            // Apply the wallpaper source change
-            applyWallpaperSourceChange(wallpaperSource);
-
-            // Update summary immediately
+            MonetThemeApplier.applyColorSource(mContext, wallpaperSource);
             updateSummary(preference, wallpaperSource);
         }
-
         return settingSaved;
     }
 
     private void updateSummary(Preference preference, String source) {
-        String summary;
-        if ("system".equals(source)) {
-            summary = "Uses home screen wallpaper for color theming";
-        } else if ("lock_screen".equals(source)) {
-            summary = "Uses lock screen wallpaper for color theming";
+        if ("lock".equals(source)) {
+            preference.setSummary(mContext.getString(R.string.monet_wallpaper_source_lock_summary));
+        } else if ("both".equals(source)) {
+            preference.setSummary(mContext.getString(R.string.monet_wallpaper_source_both_summary));
         } else {
-            summary = "Choose which wallpaper provides color theme";
-        }
-        preference.setSummary(summary);
-    }
-
-    private void applyWallpaperSourceChange(String source) {
-        try {
-            // Send theme change broadcast with wallpaper source info
-            android.content.Intent themeIntent = new android.content.Intent("android.intent.action.THEME_CHANGED");
-            themeIntent.putExtra("monet_wallpaper_source", source);
-            themeIntent.addFlags(android.content.Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
-            mContext.sendBroadcast(themeIntent);
-
-            // Also send wallpaper changed broadcast to trigger color re-extraction
-            android.content.Intent wallpaperIntent = new android.content.Intent("android.intent.action.WALLPAPER_CHANGED");
-            wallpaperIntent.addFlags(android.content.Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
-            mContext.sendBroadcast(wallpaperIntent);
-
-            // Force configuration change
-            android.content.Intent configIntent = new android.content.Intent("android.intent.action.CONFIGURATION_CHANGED");
-            configIntent.addFlags(android.content.Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
-            mContext.sendBroadcast(configIntent);
-
-        } catch (Exception e) {
-            android.util.Log.e("MonetWallpaperSource", "Failed to apply wallpaper source change", e);
+            preference.setSummary(mContext.getString(R.string.monet_wallpaper_source_home_summary));
         }
     }
 }

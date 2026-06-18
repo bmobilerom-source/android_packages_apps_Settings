@@ -121,10 +121,14 @@ public class DarkModeScheduleSelectorController extends BasePreferenceController
             mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_AUTO);
         } else if (newMode == mPreference.findIndexOfValue(
                 mContext.getString(R.string.dark_ui_auto_mode_custom))) {
+            mUiModeManager.setNightModeCustomType(
+                    UiModeManager.MODE_NIGHT_CUSTOM_TYPE_SCHEDULE);
             mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_CUSTOM);
         } else if (newMode == mPreference.findIndexOfValue(
                 mContext.getString(R.string.dark_ui_auto_mode_custom_bedtime))) {
-            mUiModeManager.setNightModeCustomType(UiModeManager.MODE_NIGHT_CUSTOM_TYPE_BEDTIME);
+            mUiModeManager.setNightModeCustomType(
+                    UiModeManager.MODE_NIGHT_CUSTOM_TYPE_BEDTIME);
+            mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_CUSTOM);
         }
         mCurrentMode = newMode;
         return true;

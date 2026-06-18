@@ -75,6 +75,23 @@
     <string name="monet_tint_background_title">Tint background</string>
     <string name="monet_tint_background_summary">Apply accent color to system background</string>
 
+    <!-- Dark mode background tuning (portable overlay JSON keys) -->
+    <string name="monet_bg_saturation_title">Background saturation</string>
+    <string name="monet_bg_saturation_summary">Adjust background color intensity (%1$d%%)</string>
+    <string name="monet_bg_lightness_title">Background lightness</string>
+    <string name="monet_bg_lightness_summary">Adjust background brightness (%1$d%%)</string>
+    <string name="monet_dark_background_category_title">Background tuning</string>
+    <string name="monet_wallpaper_source_home_summary">Uses home screen wallpaper for color theming</string>
+    <string name="monet_wallpaper_source_lock_summary">Uses lock screen wallpaper for color theming</string>
+    <string name="monet_wallpaper_source_both_summary">Updates theme when either wallpaper changes</string>
+    <string name="monet_advanced_settings_summary">Wallpaper source, background tuning, and custom seed color</string>
+    <string name="monet_reset_advanced_defaults_title">Reset to default settings</string>
+    <string name="monet_reset_advanced_defaults_summary">Restore wallpaper source and background tuning to defaults</string>
+    <string name="monet_reset_advanced_defaults_dialog_message">Reset wallpaper source, background saturation, and background lightness to their default values? Your current color seed is kept.</string>
+    <string name="monet_reset_advanced_defaults_confirm">Reset</string>
+    <string name="monet_reset_advanced_defaults_done">Advanced settings reset</string>
+    <string name="monet_wallpaper_source_title">Wallpaper source</string>
+
     <!-- Background Modes -->
     <string-array name="settings_background_modes">
         <item>Wallpaper</item>

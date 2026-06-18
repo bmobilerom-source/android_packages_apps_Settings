@@ -20,6 +20,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.provider.Settings;
 
+import androidx.preference.ListPreference;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -36,7 +38,13 @@ public final class MonetThemeApplier {
     private static final String OVERLAY_COLOR_INDEX = "android.theme.customization.color_index";
     private static final String OVERLAY_COLOR_BOTH = "android.theme.customization.color_both";
     private static final String OVERLAY_CHROMA_FACTOR = "android.theme.customization.chroma_factor";
+    private static final String OVERLAY_NEUTRAL_CHROMA_FACTOR =
+            "android.theme.customization.neutral_chroma_factor";
+    private static final String OVERLAY_NEUTRAL_LUMINANCE_FACTOR =
+            "android.theme.customization.neutral_luminance_factor";
     private static final String COLOR_SOURCE_PRESET = "preset";
+    private static final String COLOR_SOURCE_HOME = "home_wallpaper";
+    private static final String COLOR_SOURCE_LOCK = "lock_wallpaper";
 
     private MonetThemeApplier() {
     }
@@ -79,6 +87,60 @@ public final class MonetThemeApplier {
         }
     }
 
+    /**
+     * Writes AOSP overlay JSON keys consumed by SystemUI ThemeOverlayController.
+     * Portable across ROMs that honor THEME_CUSTOMIZATION_OVERLAY_PACKAGES.
+     *
+     * @param source UI value: {@code system}, {@code lock}, or {@code both}
+     */
+    public static boolean applyColorSource(Context context, String source) {
+        try {
+            JSONObject object = loadOrCreate(context);
+            if ("lock".equals(source)) {
+                object.put(OVERLAY_COLOR_SOURCE, COLOR_SOURCE_LOCK);
+                object.put(OVERLAY_COLOR_BOTH, "0");
+            } else if ("both".equals(source)) {
+                object.put(OVERLAY_COLOR_SOURCE, COLOR_SOURCE_HOME);
+                object.put(OVERLAY_COLOR_BOTH, "1");
+            } else {
+                object.put(OVERLAY_COLOR_SOURCE, COLOR_SOURCE_HOME);
+                object.put(OVERLAY_COLOR_BOTH, "0");
+            }
+            return saveAndRefresh(context, object);
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    /** Background (neutral) saturation multiplier for dark-mode tuning. */
+    public static boolean applyNeutralChromaFactor(Context context, float factor) {
+        try {
+            JSONObject object = loadOrCreate(context);
+            object.put(OVERLAY_NEUTRAL_CHROMA_FACTOR, factor);
+            return saveAndRefresh(context, object);
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    /** Background (neutral) lightness multiplier for dark-mode tuning. */
+    public static boolean applyNeutralLuminanceFactor(Context context, float factor) {
+        try {
+            JSONObject object = loadOrCreate(context);
+            object.put(OVERLAY_NEUTRAL_LUMINANCE_FACTOR, factor);
+            return saveAndRefresh(context, object);
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    /*
+     * Deferred — enable with SystemUI tint logic (see docs/ROM_AI/monet/background-tint-investigation.md)
+     *
+     * public static boolean applyTintBackground(Context context, boolean enabled) { ... }
+     * public static boolean applyBgColor(Context context, int color) { ... }
+     */
+
     public static boolean clearToWallpaper(Context context) {
         boolean saved = Settings.Secure.putString(context.getContentResolver(),
                 Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES, "");
@@ -118,7 +180,7 @@ public final class MonetThemeApplier {
         try {
             JSONObject object = new JSONObject(current);
             String style = object.optString(OVERLAY_CATEGORY_THEME_STYLE, "TONAL_SPOT");
-            return style.toLowerCase();
+            return toUiStyleKey(style);
         } catch (JSONException e) {
             return "tonal_spot";
         }
@@ -142,11 +204,116 @@ public final class MonetThemeApplier {
         return saved;
     }
 
+    /** Binds a list preference only when the value exists in entryValues. */
+    public static void bindListPreference(ListPreference preference, String value,
+            String fallback) {
+        if (preference == null) {
+            return;
+        }
+        if (value != null && preference.findIndexOfValue(value) >= 0) {
+            preference.setValue(value);
+        } else {
+            preference.setValue(fallback);
+        }
+    }
+
     private static String normalizeStyle(String style) {
         if (style == null || style.isEmpty()) {
             return "TONAL_SPOT";
         }
-        return style.toUpperCase().replace('-', '_');
+        final String key = style.toLowerCase().replace('-', '_');
+        switch (key) {
+            case "monochrome":
+            case "monochromatic":
+                return "MONOCHROMATIC";
+            case "neutral":
+            case "spritz":
+                return "SPRITZ";
+            case "tonal_spot":
+            case "tonalspot":
+                return "TONAL_SPOT";
+            case "fruit_salad":
+            case "fruitsalad":
+                return "FRUIT_SALAD";
+            case "vibrant":
+                return "VIBRANT";
+            case "expressive":
+                return "EXPRESSIVE";
+            case "rainbow":
+                return "RAINBOW";
+            case "content":
+                return "CONTENT";
+            case "fidelity":
+                return "FIDELITY";
+            default:
+                final String upper = style.toUpperCase().replace('-', '_');
+                switch (upper) {
+                    case "MONOCHROME":
+                        return "MONOCHROMATIC";
+                    case "NEUTRAL":
+                        return "SPRITZ";
+                    case "TONALSPOT":
+                        return "TONAL_SPOT";
+                    case "FRUITSALAD":
+                        return "FRUIT_SALAD";
+                    default:
+                        return upper;
+                }
+        }
+    }
+
+    /** Maps canonical overlay JSON style names back to Settings UI entry values. */
+    private static String toUiStyleKey(String canonicalStyle) {
+        if (canonicalStyle == null || canonicalStyle.isEmpty()) {
+            return "tonal_spot";
+        }
+        switch (canonicalStyle.toUpperCase().replace('-', '_')) {
+            case "MONOCHROMATIC":
+            case "MONOCHROME":
+                return "monochrome";
+            case "TONAL_SPOT":
+            case "TONALSPOT":
+                return "tonal_spot";
+            case "FRUIT_SALAD":
+            case "FRUITSALAD":
+                return "fruit_salad";
+            case "SPRITZ":
+            case "NEUTRAL":
+                return "spritz";
+            case "VIBRANT":
+                return "vibrant";
+            case "EXPRESSIVE":
+                return "expressive";
+            case "RAINBOW":
+                return "rainbow";
+            case "CONTENT":
+                return "content";
+            case "FIDELITY":
+                return "fidelity";
+            case "CLOCK":
+            case "CLOCK_VIBRANT":
+                return "tonal_spot";
+            default:
+                final String lower = canonicalStyle.toLowerCase().replace('-', '_');
+                return isKnownUiStyle(lower) ? lower : "tonal_spot";
+        }
+    }
+
+    private static boolean isKnownUiStyle(String style) {
+        switch (style) {
+            case "tonal_spot":
+            case "spritz":
+            case "vibrant":
+            case "expressive":
+            case "rainbow":
+            case "fruit_salad":
+            case "content":
+            case "monochrome":
+            case "fidelity":
+                return true;
+            default:
+                return false;
+        }
     }
 
     private static void triggerThemeRefresh(Context context) {

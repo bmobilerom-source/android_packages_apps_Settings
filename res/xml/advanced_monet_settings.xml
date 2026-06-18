@@ -20,59 +20,85 @@
     android:key="advanced_monet_settings_screen"
     android:title="@string/monet_advanced_settings_title">
 
-    <!-- Advanced Monet Features (Inspired by MonetCompat) -->
     <PreferenceCategory
-        android:title="Color Customization"
+        android:title="@string/monet_advanced_title"
         android:key="advanced_monet_category">
 
-        <SeekBarPreference
+        <!-- DEFERRED: docs/ROM_AI/monet/vibrancy-seekbar-deferred.md
+        <com.android.settings.widget.SeekBarPreference
             android:key="monet_chroma_multiplier"
-            android:title="Color Vibrancy"
-            android:summary="Adjust color saturation intensity (50-200%)"
+            android:title="@string/monet_chroma_title"
+            android:summary="@string/monet_chroma_summary"
             android:max="200"
             android:min="50"
-            android:defaultValue="100"
-            android:icon="@drawable/ic_settings_display" />
+            android:defaultValue="100" />
+        -->
 
         <ListPreference
             android:key="monet_wallpaper_source"
-            android:title="Wallpaper Source"
-            android:summary="Choose which wallpaper provides color theme"
+            android:title="@string/monet_wallpaper_source_title"
+            android:summary="@string/monet_wallpaper_source_home_summary"
             android:entries="@array/monet_wallpaper_source_entries"
             android:entryValues="@array/monet_wallpaper_source_values"
             android:defaultValue="system"
             settings:layout="@layout/adaptive_preference_card" />
 
-        <SwitchPreference
-            android:key="monet_apply_to_menus"
-            android:title="Theme Menus &amp; Toolbars"
-            android:summary="Apply Material You colors to popup menus and toolbars"
-            android:defaultValue="true" />
+        <!-- DEFERRED: docs/ROM_AI/monet/menu-window-theming-investigation.md
+        <SwitchPreference ... />
+        -->
 
-        <SwitchPreference
-            android:key="monet_apply_to_window"
-            android:title="Theme Window Background"
-            android:summary="Apply generated background color to app windows"
-            android:defaultValue="false" />
+        <!-- DEFERRED: docs/ROM_AI/monet/background-tint-investigation.md
+        <SwitchPreference ... />
+        -->
 
     </PreferenceCategory>
 
-    <!-- Custom Color Picker (MonetCompat inspired) -->
     <PreferenceCategory
-        android:title="Custom Colors"
+        android:key="monet_dark_background_category"
+        android:title="@string/monet_dark_background_category_title">
+
+        <com.android.settings.widget.SeekBarPreference
+            android:key="monet_bg_saturation"
+            android:title="@string/monet_bg_saturation_title"
+            android:summary="@string/monet_bg_saturation_summary"
+            android:max="200"
+            android:min="50"
+            android:defaultValue="100"
+            settings:layout="@layout/adaptive_preference_card_top" />
+
+        <com.android.settings.widget.SeekBarPreference
+            android:key="monet_bg_lightness"
+            android:title="@string/monet_bg_lightness_title"
+            android:summary="@string/monet_bg_lightness_summary"
+            android:max="200"
+            android:min="50"
+            android:defaultValue="100"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/monet_custom_seed_title"
         android:key="monet_picker_category">
 
         <Preference
             android:key="monet_custom_color_picker"
-            android:title="Pick Custom Seed Color"
-            android:summary="Choose your own base color for Material You theming"
-            settings:layout="@layout/adaptive_preference_card" />
+            android:title="@string/monet_custom_seed_title"
+            android:summary="@string/monet_custom_seed_summary"
+            settings:layout="@layout/adaptive_preference_card_top" />
 
         <Preference
             android:key="monet_reset_custom_color"
-            android:title="Reset to Wallpaper Colors"
-            android:summary="Return to dynamic wallpaper-based theming" />
+            android:title="@string/monet_reset_to_wallpaper_title"
+            android:summary="@string/monet_reset_to_wallpaper_summary"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
 
     </PreferenceCategory>
+
+    <Preference
+        android:key="monet_reset_advanced_defaults"
+        android:title="@string/monet_reset_advanced_defaults_title"
+        android:summary="@string/monet_reset_advanced_defaults_summary"
+        settings:layout="@layout/adaptive_preference_card" />
 
 </PreferenceScreen>
