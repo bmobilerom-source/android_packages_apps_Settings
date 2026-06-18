@@ -5,13 +5,13 @@
     android:orientation="vertical"
     android:background="?android:attr/colorBackground">
 
-    <!-- Toolbar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="16dp"
-        android:background="?android:attr/colorPrimary">
+        android:background="?android:attr/colorPrimary"
+        android:gravity="center_vertical">
 
         <TextView
             android:layout_width="0dp"
@@ -23,6 +23,15 @@
             android:textStyle="bold" />
 
         <Button
+            android:id="@+id/btn_none"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/qs_header_image_none"
+            android:textColor="?android:attr/textColorPrimaryInverse"
+            android:background="?android:attr/selectableItemBackground"
+            style="?android:attr/buttonBarButtonStyle" />
+
+        <Button
             android:id="@+id/btn_cancel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -31,42 +40,17 @@
             android:background="?android:attr/selectableItemBackground"
             style="?android:attr/buttonBarButtonStyle" />
 
-    </LinearLayout>
-
-    <!-- Preview Section -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:background="?android:attr/colorBackground">
-
-        <TextView
+        <Button
+            android:id="@+id/btn_apply"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/qs_header_image_preview"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
-
-        <ImageView
-            android:id="@+id/preview_image"
-            android:layout_width="match_parent"
-            android:layout_height="120dp"
-            android:scaleType="centerCrop"
-            android:background="?android:attr/colorBackground"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/selected_image_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/qs_header_image_none_selected"
-            android:textSize="14sp" />
+            android:text="@string/apply"
+            android:textColor="?android:attr/textColorPrimaryInverse"
+            android:background="?android:attr/selectableItemBackground"
+            style="?android:attr/buttonBarButtonStyle" />
 
     </LinearLayout>
 
-    <!-- Image Grid -->
     <com.android.settings.display.HeaderImageGridRecyclerView
         android:id="@+id/image_grid"
         android:layout_width="match_parent"
@@ -77,36 +61,6 @@
         android:overScrollMode="never"
         android:scrollbars="vertical"
         android:scrollbarStyle="outsideOverlay"
-        android:nestedScrollingEnabled="true" />
-
-    <!-- Bottom Buttons -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp"
-        android:background="?android:attr/colorBackground">
-
-        <Button
-            android:id="@+id/btn_none"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/qs_header_image_none"
-            style="?android:attr/buttonBarButtonStyle" />
-
-        <Space
-            android:layout_width="8dp"
-            android:layout_height="wrap_content" />
-
-        <Button
-            android:id="@+id/btn_apply"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/apply"
-            style="?android:attr/buttonBarButtonStyle" />
-
-    </LinearLayout>
+        android:nestedScrollingEnabled="false" />
 
 </LinearLayout>

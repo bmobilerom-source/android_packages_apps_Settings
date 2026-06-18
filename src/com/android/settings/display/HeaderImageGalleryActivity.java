@@ -17,20 +17,16 @@
 package com.android.settings.display;
 
 import android.app.Activity;
+import android.content.ContentResolver;
 import android.content.Intent;
 import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.content.ContentResolver;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -53,7 +49,6 @@ public class HeaderImageGalleryActivity extends Activity {
 
     private RecyclerView mRecyclerView;
     private HeaderImageAdapter mAdapter;
-    private ImageView mPreviewImage;
 
     private Uri mSelectedImageUri = null;
     private int mSelectedPosition = -1;
@@ -64,7 +59,6 @@ public class HeaderImageGalleryActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.header_image_gallery);
 
-        mPreviewImage = findViewById(R.id.preview_image);
         mRecyclerView = findViewById(R.id.image_grid);
 
         final GridLayoutManager layoutManager = new GridLayoutManager(this, 3);
@@ -91,14 +85,12 @@ public class HeaderImageGalleryActivity extends Activity {
         noneButton.setOnClickListener(v -> selectNone());
 
         updateSelectionFromSettings();
-        updatePreview();
     }
 
     private void onImageSelected(HeaderImageInfo imageInfo, int position) {
         mSelectedImageUri = Uri.parse(imageInfo.getUri());
         mSelectedPosition = position;
         mAdapter.setSelectedPosition(position);
-        updatePreview();
     }
 
     private void updateSelectionFromSettings() {
@@ -106,7 +98,6 @@ public class HeaderImageGalleryActivity extends Activity {
                 Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE);
         if (currentUri != null && !currentUri.isEmpty()) {
             mSelectedImageUri = Uri.parse(currentUri);
-            // Find the position of the current selection
             for (int i = 0; i < mImages.size(); i++) {
                 if (mImages.get(i).getUri().equals(currentUri)) {
                     mSelectedPosition = i;
@@ -155,20 +146,6 @@ public class HeaderImageGalleryActivity extends Activity {
         mSelectedImageUri = null;
         mSelectedPosition = -1;
         mAdapter.setSelectedPosition(-1);
-        updatePreview();
-    }
-
-    private void updatePreview() {
-        if (mSelectedImageUri == null) {
-            mPreviewImage.setImageResource(R.drawable.ic_settings_display);
-            return;
-        }
-        Drawable drawable = loadDrawableFromHeaderUri(mSelectedImageUri.toString());
-        if (drawable != null) {
-            mPreviewImage.setImageDrawable(drawable);
-            return;
-        }
-        mPreviewImage.setImageResource(R.drawable.ic_settings_display);
     }
 
     private List<HeaderImageInfo> loadHeaderImages() {
@@ -181,7 +158,6 @@ public class HeaderImageGalleryActivity extends Activity {
                 if (resId == 0) {
                     continue;
                 }
-                // This URI format matches what StaticHeaderProvider expects ("pkg/name").
                 final String uri = SYSUI_PACKAGE_NAME + "/" + drawableName;
                 images.add(new HeaderImageInfo("Header " + i, SYSUI_PACKAGE_NAME, resId, uri, false));
             }
@@ -190,7 +166,7 @@ public class HeaderImageGalleryActivity extends Activity {
         }
         if (images.isEmpty()) {
             Log.w(TAG, "No qs_header_image_* drawables found in " + SYSUI_PACKAGE_NAME
-                    + ". Apply the SystemUI custom-header image pack ([2/2] QS patch).");
+                    + ". Apply the SystemUI custom-header image pack.");
         }
         return images;
     }
@@ -201,27 +177,5 @@ public class HeaderImageGalleryActivity extends Activity {
             executor.execute(() -> image.getThumbnail(getApplicationContext()));
         }
         executor.shutdown();
-    }
-
-    @Nullable
-    private Drawable loadDrawableFromHeaderUri(@NonNull String headerUri) {
-        try {
-            String packageName = SYSUI_PACKAGE_NAME;
-            String drawableName = headerUri;
-            int slashIndex = headerUri.indexOf('/');
-            if (slashIndex > 0 && slashIndex < headerUri.length() - 1) {
-                packageName = headerUri.substring(0, slashIndex);
-                drawableName = headerUri.substring(slashIndex + 1);
-            }
-            final Resources res = getPackageManager().getResourcesForApplication(packageName);
-            final int resId = res.getIdentifier(drawableName, "drawable", packageName);
-            if (resId == 0) {
-                return null;
-            }
-            return res.getDrawable(resId, null);
-        } catch (Exception e) {
-            Log.w(TAG, "Failed to load drawable for preview: " + headerUri, e);
-            return null;
-        }
     }
 }

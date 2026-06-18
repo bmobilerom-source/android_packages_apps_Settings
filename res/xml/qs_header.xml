@@ -26,6 +26,15 @@
         settings:searchable="false"
         app:lottie_rawRes="@raw/display" />
 
+    <Preference
+        android:key="qs_header_intro"
+        android:title="@string/qs_header_intro_title"
+        android:summary="@string/qs_header_intro_summary"
+        android:order="-1000"
+        android:selectable="false"
+        settings:layout="@layout/adaptive_preference_card"
+        settings:searchable="false" />
+
     <!-- Hidden: custom header stays enabled; toggle not shown in UI. -->
     <SwitchPreferenceCompat
         android:key="qs_header_enable"
