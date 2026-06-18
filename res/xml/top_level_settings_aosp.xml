@@ -139,7 +139,7 @@
     <!-- Security + Privacy (hidden) -->
     <!--
     <com.android.settings.widget.HomepagePreference
-        android:fragment="com.android.settings.security.SecuritySettings"
+        android:fragment="com.bmobile.fragments.SecurityPrivacyGrid"
         android:icon="@drawable/ic_homepage_security"
         android:key="top_level_security"
         android:order="-50"
@@ -193,7 +193,7 @@
     <!-- System (hidden; use bottom bar) -->
     <!--
     <com.android.settings.widget.HomepagePreference
-        android:fragment="com.android.settings.system.SystemDashboardFragment"
+        android:fragment="com.bmobile.fragments.SystemGrid"
         android:icon="@drawable/ic_homepage_system_dashboard"
         android:key="top_level_system"
         android:order="10"

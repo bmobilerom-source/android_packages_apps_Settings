@@ -33,12 +33,19 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Hides apps and privacy destinations on non-Parent dashboards (YR, KS, BMobile, …).
+ * Hides apps and legacy privacy/security destinations on non-Parent dashboards (YR, KS, BMobile, …).
  * Parent (style 0) keeps full navigation and search.
  */
 public final class RestrictedDashboardContentHelper {
 
     private static final int PARENT_STYLE = 0;
+
+    public static final String SYSTEM_GRID_FRAGMENT =
+            "com.bmobile.fragments.SystemGrid";
+    public static final String SECURITY_PRIVACY_GRID_FRAGMENT =
+            "com.bmobile.fragments.SecurityPrivacyGrid";
+    public static final String PRIVACY_CONTROLS_FRAGMENT =
+            "com.android.settings.privacy.PrivacyControlsFragment";
 
     private static final String[] BLOCKED_CLASS_PREFIXES = {
             "com.android.settings.applications.",
@@ -55,7 +62,6 @@ public final class RestrictedDashboardContentHelper {
             "com.android.settings.applications.specialaccess.AppSecSettings",
             "com.android.settings.applications.AppDashboardFragment",
             "com.android.settings.privacy.PrivacyDashboardFragment",
-            "com.android.settings.privacy.PrivacyControlsFragment",
     };
 
     /** Homepage preference keys removed on restricted dashboards. */
@@ -79,6 +85,9 @@ public final class RestrictedDashboardContentHelper {
         if (TextUtils.isEmpty(className)) {
             return false;
         }
+        if (PRIVACY_CONTROLS_FRAGMENT.equals(className)) {
+            return false;
+        }
         for (String prefix : BLOCKED_CLASS_PREFIXES) {
             if (className.startsWith(prefix)) {
                 return true;
@@ -90,6 +99,12 @@ public final class RestrictedDashboardContentHelper {
             }
         }
         return false;
+    }
+
+    /** Grid cards and explicit navigation honor {@link #isBlockedDestination}. */
+    public static boolean canLaunchDestination(@Nullable Context context,
+            @Nullable String className) {
+        return !isBlockedDestination(className);
     }
 
     public static void removeHiddenHomepagePreferences(@Nullable PreferenceScreen screen,

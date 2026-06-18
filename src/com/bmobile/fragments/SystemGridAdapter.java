@@ -93,7 +93,24 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
     }
 
     private void launchDestination(CardItem item) {
-        if (item.destFragment.contains("com.android.systemui.tuner.TunerActivity")) {
+        if (item.destFragment.startsWith("url:")) {
+            try {
+                android.net.Uri uri = android.net.Uri.parse(item.destFragment.substring(4));
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+            } catch (Exception e) {
+                Log.e("SystemGridAdapter", "Failed to open URL: " + item.destFragment, e);
+                showUnavailableToast();
+            }
+        } else if (item.destFragment.startsWith("component:")) {
+            String[] parts = item.destFragment.substring("component:".length()).split("/", 2);
+            if (parts.length == 2) {
+                launchComponent(parts[0], parts[1]);
+            } else {
+                showUnavailableToast();
+            }
+        } else if (item.destFragment.contains("com.android.systemui.tuner.TunerActivity")) {
             launchComponent("com.android.systemui",
                     "com.android.systemui.tuner.TunerActivity");
         } else if (item.destFragment.contains("UserBackupSettingsActivity")) {
@@ -175,7 +192,14 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
                 && item.destFragment.contains("ResetDashboardFragment")) {
             return 2;
         }
-        return position % 2;
+        int columnIndex = 0;
+        for (int i = 0; i < position; i++) {
+            String dest = items.get(i).destFragment;
+            if (dest == null || !dest.contains("ResetDashboardFragment")) {
+                columnIndex++;
+            }
+        }
+        return columnIndex % 2;
     }
 
     @Override

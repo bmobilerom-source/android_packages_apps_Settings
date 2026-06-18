@@ -205,9 +205,9 @@ public class CardNavigationHelper {
                     break;
 
                 case "privacy_dashboard":
-                    // Open Privacy Dashboard Fragment
-                    android.util.Log.d("CardNavigationHelper", "📊 Launching Privacy Dashboard Fragment");
-                    launcher.setDestination(com.android.settings.privacy.PrivacyDashboardFragment.class.getName())
+                    // Open Privacy Controls (unified privacy destination)
+                    android.util.Log.d("CardNavigationHelper", "Launching Privacy Controls Fragment");
+                    launcher.setDestination(com.android.settings.privacy.PrivacyControlsFragment.class.getName())
                             .setSourceMetricsCategory(mFragment instanceof com.android.settingslib.core.instrumentation.Instrumentable 
                                     ? ((com.android.settingslib.core.instrumentation.Instrumentable) mFragment).getMetricsCategory()
                                     : 0)

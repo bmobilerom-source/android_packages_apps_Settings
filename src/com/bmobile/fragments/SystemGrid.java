@@ -20,7 +20,6 @@ package com.bmobile.fragments;
 import com.android.internal.logging.nano.MetricsProto;
 
 import android.os.Bundle;
-import android.content.ContentResolver;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.Preference.OnPreferenceChangeListener;
@@ -60,9 +59,6 @@ public class SystemGrid extends SettingsPreferenceFragment implements
             return;
         }
 
-        rv.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(
-                getContext(), 2));
-
         java.util.List<SystemGridAdapter.CardItem> items = new java.util.ArrayList<>();
         items.add(new SystemGridAdapter.CardItem(
                 0,
@@ -74,11 +70,12 @@ public class SystemGrid extends SettingsPreferenceFragment implements
                 R.string.system_navigation_title,
                 R.string.system_grid_navigation_summary,
                 "com.android.settings.gestures.SystemNavigationGestureSettings"));
-        items.add(new SystemGridAdapter.CardItem(
-                0,
-                R.string.power_usage_summary_title,
-                R.string.system_grid_power_usage_summary,
-                "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"));
+        // Hidden for now — re-enable when ready
+        // items.add(new SystemGridAdapter.CardItem(
+        //         0,
+        //         R.string.power_usage_summary_title,
+        //         R.string.system_grid_power_usage_summary,
+        //         "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.languages_settings,
@@ -89,21 +86,22 @@ public class SystemGrid extends SettingsPreferenceFragment implements
                 R.string.date_and_time,
                 R.string.date_and_time_summary,
                 "com.android.settings.datetime.DateTimeSettings"));
-        items.add(new SystemGridAdapter.CardItem(
-                0,
-                R.string.category_buttons_title,
-                R.string.button_summary,
-                "org.lineageos.lineageparts.input.ButtonSettings"));
-        items.add(new SystemGridAdapter.CardItem(
-                0,
-                R.string.statusbar_title,
-                R.string.system_grid_statusbar_summary,
-                "org.lineageos.lineageparts.statusbar.StatusBarSettings"));
-        items.add(new SystemGridAdapter.CardItem(
-                0,
-                R.string.keyboard_settings,
-                R.string.keyboard_settings_summary,
-                "com.android.settings.inputmethod.KeyboardSettings"));
+        // Hidden for now — re-enable when ready
+        // items.add(new SystemGridAdapter.CardItem(
+        //         0,
+        //         R.string.category_buttons_title,
+        //         R.string.button_summary,
+        //         "org.lineageos.lineageparts.input.ButtonSettings"));
+        // items.add(new SystemGridAdapter.CardItem(
+        //         0,
+        //         R.string.statusbar_title,
+        //         R.string.system_grid_statusbar_summary,
+        //         "org.lineageos.lineageparts.statusbar.StatusBarSettings"));
+        // items.add(new SystemGridAdapter.CardItem(
+        //         0,
+        //         R.string.keyboard_settings,
+        //         R.string.keyboard_settings_summary,
+        //         "com.android.settings.inputmethod.KeyboardSettings"));
         items.add(new SystemGridAdapter.CardItem(
                 R.drawable.ic_settings_backup,
                 R.string.backup_transport_title,
@@ -116,16 +114,32 @@ public class SystemGrid extends SettingsPreferenceFragment implements
                 "com.android.settings.emergency.EmergencyDashboardFragment"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
+                R.string.about_us_info_system_title,
+                R.string.about_us_info_system_title_summary,
+                "component:dev.sebaubuntu.athena/dev.sebaubuntu.athena.MainActivity"));
+        items.add(new SystemGridAdapter.CardItem(
+                0,
                 R.string.about_us_info,
                 R.string.about_us_info_summary,
-                "com.bmobile.fragments.SystemSettingsAboutus"));
+                "url:" + getString(R.string.branding_website_url)));
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.reset_dashboard_title,
                 R.string.system_reset_summary,
                 "com.android.settings.system.ResetDashboardFragment"));
 
-        rv.setAdapter(new SystemGridAdapter(getContext(), items, getMetricsCategory()));
+        final SystemGridAdapter adapter =
+                new SystemGridAdapter(getContext(), items, getMetricsCategory());
+        androidx.recyclerview.widget.GridLayoutManager layoutManager =
+                new androidx.recyclerview.widget.GridLayoutManager(getContext(), 2);
+        layoutManager.setSpanSizeLookup(new androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.getItemViewType(position) == 2 ? 2 : 1;
+            }
+        });
+        rv.setLayoutManager(layoutManager);
+        rv.setAdapter(adapter);
     }
 
     @Override

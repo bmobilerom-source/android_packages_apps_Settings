@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 
 import java.util.List;
 
@@ -255,7 +256,14 @@ public class BMobileExpressiveSettingsAdapter extends RecyclerView.Adapter<BMobi
             Log.w("BMobileExpressiveSettingsAdapter", "Empty destination fragment");
             return;
         }
-        
+
+        if (!RestrictedDashboardContentHelper.canLaunchDestination(activity, destFragment)) {
+            Log.w("BMobileExpressiveSettingsAdapter",
+                    "Blocked destination on this dashboard: " + destFragment);
+            showErrorToast();
+            return;
+        }
+
         try {
             // Launch fragment via SubSettingLauncher
             new SubSettingLauncher(activity)

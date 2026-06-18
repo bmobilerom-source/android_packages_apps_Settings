@@ -97,7 +97,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private static final String FRAGMENT_DISPLAY_PAGE_GRID =
             "com.bmobile.fragments.DisplayPageGrid";
     private static final String FRAGMENT_SYSTEM =
-            "com.android.settings.system.SystemDashboardFragment";
+            RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT;
 
     private static final String KEY_AFTERLABS_TAB_STRIP = "afterlabs_tab_strip";
     private static final String SAVE_AFTERLABS_TAB_INDEX = "afterlabs_tab_index";
@@ -893,13 +893,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     com.bmobile.fragments.MaterialDashboardGridAdapter.CARD_TYPE_STANDARD,
                     R.string.security_settings_title,
                     R.string.security_dashboard_summary,
-                    "com.android.settings.security.SecuritySettings",
+                    RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT,
                     R.drawable.ic_settings_security_filled));
             items.add(new com.bmobile.fragments.MaterialDashboardGridAdapter.CardItem(
                     com.bmobile.fragments.MaterialDashboardGridAdapter.CARD_TYPE_STANDARD,
                     R.string.privacy_controls_title,
                     R.string.privacy_controls_summary,
-                    "com.android.settings.privacy.PrivacyControlsFragment",
+                    RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                     R.drawable.ic_settings_privacy_filled));
             items.add(new com.bmobile.fragments.MaterialDashboardGridAdapter.CardItem(
                     com.bmobile.fragments.MaterialDashboardGridAdapter.CARD_TYPE_STANDARD,
@@ -1082,21 +1082,21 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.header_category_system,
                     R.string.system_dashboard_summary,
-                    "com.android.settings.system.SystemDashboardFragment",
+                    RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
                     R.drawable.ic_settings_system_dashboard_filled));
             
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.security_settings_title,
                     R.string.security_dashboard_summary,
-                    "com.android.settings.security.SecuritySettings",
+                    RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT,
                     R.drawable.ic_settings_security_filled));
             
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.privacy_controls_title,
                     R.string.privacy_controls_summary,
-                    "com.android.settings.privacy.PrivacyControlsFragment",
+                    RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                     R.drawable.ic_settings_privacy_filled));
             
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
@@ -1226,10 +1226,9 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             java.util.List<com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem> items) {
         final int type = com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD;
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
-                R.string.system_basic_defaults_title,
-                R.string.system_basic_defaults_summary,
-                "com.bmobile.fragments.SystemBasicDefaultsSettings",
-                R.drawable.ic_settings_system_dashboard_filled));
+                R.string.yr_user_info_card_title, R.string.yr_user_info_card_summary,
+                "com.android.settings.deviceinfo.YrUserInfoFragment",
+                R.drawable.ic_account_circle_24dp));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.configure_notification_settings, R.string.notification_dashboard_summary,
                 "com.android.settings.notification.ConfigureNotificationSettings",
@@ -1244,11 +1243,11 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 R.drawable.ic_settings_display_filled));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.privacy_controls_title, R.string.privacy_controls_summary,
-                "com.android.settings.privacy.PrivacyControlsFragment",
+                RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                 R.drawable.ic_settings_privacy_filled));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.security_settings_title, R.string.security_dashboard_summary,
-                "com.android.settings.security.SecuritySettings",
+                RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT,
                 R.drawable.ic_settings_security_filled));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.location_settings_title,
@@ -1506,7 +1505,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.header_category_system,
                     R.string.system_dashboard_summary,
-                    "com.android.settings.system.SystemDashboardFragment",
+                    RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
                     R.drawable.ic_settings_system_dashboard_filled));
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.power_usage_summary_title,
@@ -1516,12 +1515,12 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.security_settings_title,
                     R.string.security_dashboard_summary,
-                    "com.android.settings.security.SecuritySettings",
+                    RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT,
                     R.drawable.ic_settings_security_filled));
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.privacy_controls_title,
                     R.string.privacy_controls_summary,
-                    "com.android.settings.privacy.PrivacyControlsFragment",
+                    RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                     R.drawable.ic_settings_privacy_filled));
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.location_settings_title,
@@ -1541,7 +1540,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         final int type = com.bmobile.fragments.FunDisplaySettingsAdapter.CARD_TYPE_STANDARD;
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.header_category_system, R.string.system_dashboard_summary,
-                "com.android.settings.system.SystemDashboardFragment",
+                RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
                 R.drawable.ic_settings_system_dashboard_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.network_dashboard_title, R.string.summary_placeholder,
@@ -1574,7 +1573,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 R.drawable.ic_settings_battery_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.privacy_controls_title, R.string.privacy_controls_summary,
-                "com.android.settings.privacy.PrivacyControlsFragment",
+                RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                 R.drawable.ic_settings_privacy_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.location_settings_title,
