@@ -68,7 +68,7 @@ public class DarkModeSettingsFragment extends DashboardFragment {
 
     @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
-        List<AbstractPreferenceController> controllers =  new ArrayList(2);
+        List<AbstractPreferenceController> controllers = new ArrayList<>();
         mCustomStartController = new DarkModeCustomPreferenceController(getContext(),
                 DARK_THEME_START_TIME, this);
         mCustomEndController = new DarkModeCustomPreferenceController(getContext(),

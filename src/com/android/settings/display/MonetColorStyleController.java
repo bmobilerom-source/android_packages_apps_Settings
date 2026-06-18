@@ -39,11 +39,8 @@ public class MonetColorStyleController extends BasePreferenceController
         super.updateState(preference);
         if (preference instanceof ListPreference) {
             ListPreference listPreference = (ListPreference) preference;
-            String style = MonetThemeApplier.getCurrentStyle(mContext);
-            if ("monochrome".equals(style)) {
-                style = "tonal_spot";
-            }
-            listPreference.setValue(style);
+            MonetThemeApplier.bindListPreference(listPreference,
+                    MonetThemeApplier.getCurrentStyle(mContext), "tonal_spot");
         }
     }
 

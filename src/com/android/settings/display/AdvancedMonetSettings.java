@@ -25,10 +25,12 @@ import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
+import com.android.settingslib.search.SearchIndexable;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@SearchIndexable(forTarget = SearchIndexable.ALL & ~SearchIndexable.ARC)
 public class AdvancedMonetSettings extends DashboardFragment {
 
     private static final String TAG = "AdvancedMonetSettings";
@@ -63,14 +65,14 @@ public class AdvancedMonetSettings extends DashboardFragment {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
 
         // Advanced Monet controllers (MonetCompat inspired)
-        controllers.add(new MonetChromaMultiplierController(context, "monet_chroma_multiplier"));
+        // DEFERRED: monet_chroma_multiplier SeekBar — see docs/ROM_AI/monet/vibrancy-seekbar-deferred.md
+        // controllers.add(new MonetChromaMultiplierController(context, "monet_chroma_multiplier"));
         controllers.add(new MonetWallpaperSourceController(context, "monet_wallpaper_source"));
-        controllers.add(new MonetMenuController(context, "monet_apply_to_menus"));
-        controllers.add(new MonetWindowController(context, "monet_apply_to_window"));
-
-        // Custom color controllers
+        controllers.add(new MonetBgSaturationController(context, "monet_bg_saturation"));
+        controllers.add(new MonetBgLightnessController(context, "monet_bg_lightness"));
         controllers.add(new MonetColorPickerController(context, "monet_custom_color_picker"));
         controllers.add(new MonetResetCustomController(context, "monet_reset_custom_color"));
+        controllers.add(new MonetResetAdvancedDefaultsController(context, "monet_reset_advanced_defaults"));
 
         return controllers;
     }
@@ -79,8 +81,14 @@ public class AdvancedMonetSettings extends DashboardFragment {
             new BaseSearchIndexProvider(R.xml.advanced_monet_settings) {
 
                 @Override
+                public List<AbstractPreferenceController> createPreferenceControllers(
+                        Context context) {
+                    return buildPreferenceControllers(context, null);
+                }
+
+                @Override
                 protected boolean isPageSearchEnabled(Context context) {
-                    return false;
+                    return true;
                 }
             };
 }
