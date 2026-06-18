@@ -24,12 +24,7 @@ import android.view.View;
 
 import com.android.settings.R;
 import com.android.settings.homepage.KsFunDashboardHelper;
-import com.android.settings.homepage.RestrictedDashboardContentHelper;
-import com.android.settings.kidssafe.KidsSafeGridAdapter;
 import com.android.settings.SettingsPreferenceFragment;
-
-import java.util.List;
-import java.util.ArrayList;
 
 public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
 
@@ -89,32 +84,19 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
         }
     }
     
-    private void setupGrid(androidx.recyclerview.widget.RecyclerView rv, android.app.Activity activity, Context context) {
+    private void setupGrid(androidx.recyclerview.widget.RecyclerView rv, android.app.Activity activity,
+            Context context) {
         try {
             if (context == null) {
                 context = getContext();
             }
-            if (context == null) {
-                return;
-            }
-            
             if (activity == null) {
                 activity = getActivity();
             }
-            if (activity == null) {
+            if (context == null || activity == null) {
                 return;
             }
-            
-            androidx.recyclerview.widget.GridLayoutManager layoutManager = 
-                    new androidx.recyclerview.widget.GridLayoutManager(context, 2);
-            rv.setLayoutManager(layoutManager);
-
-            java.util.List<KidsSafeGridAdapter.CardItem> items = new java.util.ArrayList<>();
-            KsFunDashboardHelper.populateGridItems(items);
-
-            RestrictedDashboardContentHelper.filterKidsSafeGridItems(context, items);
-
-            rv.setAdapter(new KidsSafeGridAdapter(activity, items, getMetricsCategory()));
+            KsFunDashboardHelper.setupGrid(rv, activity, context, getMetricsCategory());
         } catch (Exception e) {
             android.util.Log.e("KidsSafeExpressiveSettings", "Error setting up grid", e);
         }

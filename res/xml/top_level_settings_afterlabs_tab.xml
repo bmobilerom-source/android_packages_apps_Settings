@@ -242,7 +242,7 @@
 
         <com.android.settings.widget.HomepagePreference
 
-            android:fragment="com.android.settings.system.SystemDashboardFragment"
+            android:fragment="com.bmobile.fragments.SystemGrid"
 
             android:icon="@drawable/ic_settings_system_dashboard_filled"
 
@@ -274,7 +274,7 @@
 
         <com.android.settings.widget.HomepagePreference
 
-            android:fragment="com.android.settings.security.SecuritySettings"
+            android:fragment="com.bmobile.fragments.SecurityPrivacyGrid"
 
             android:icon="@drawable/ic_settings_security_filled"
 

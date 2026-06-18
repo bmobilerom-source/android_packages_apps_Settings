@@ -117,7 +117,7 @@ public class FunDisplaySettings extends SettingsPreferenceFragment {
                     FunDisplaySettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.header_category_system,
                     R.string.system_dashboard_summary,
-                    "com.android.settings.system.SystemDashboardFragment",
+                    RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
                     R.drawable.ic_settings_system_dashboard_filled));
 
             items.add(new FunDisplaySettingsAdapter.CardItem(
@@ -131,14 +131,14 @@ public class FunDisplaySettings extends SettingsPreferenceFragment {
                     FunDisplaySettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.security_settings_title,
                     R.string.security_dashboard_summary,
-                    "com.android.settings.security.SecuritySettings",
+                    RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT,
                     R.drawable.ic_settings_security_filled));
 
             items.add(new FunDisplaySettingsAdapter.CardItem(
                     FunDisplaySettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.privacy_controls_title,
                     R.string.privacy_controls_summary,
-                    "com.android.settings.privacy.PrivacyControlsFragment",
+                    RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                     R.drawable.ic_settings_privacy_filled));
             
             // Location

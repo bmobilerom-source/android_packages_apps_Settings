@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 import com.android.settings.kidssafe.KidsSafeGridAdapter;
 
 import java.util.ArrayList;
@@ -45,10 +46,10 @@ public final class KsFunDashboardHelper {
         final int type = KidsSafeGridAdapter.CARD_TYPE_STANDARD;
 
         items.add(new KidsSafeGridAdapter.CardItem(type,
-                R.string.system_basic_defaults_title,
-                R.string.system_basic_defaults_summary,
-                "com.bmobile.fragments.SystemBasicDefaultsSettings",
-                R.drawable.ic_settings_system_dashboard_filled));
+                R.string.privacy_controls_title,
+                R.string.privacy_controls_summary,
+                RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
+                R.drawable.ic_settings_privacy_filled));
 
         items.add(new KidsSafeGridAdapter.CardItem(type,
                 R.string.configure_notification_settings,
@@ -69,15 +70,9 @@ public final class KsFunDashboardHelper {
                 R.drawable.ic_settings_display_filled));
 
         items.add(new KidsSafeGridAdapter.CardItem(type,
-                R.string.privacy_controls_title,
-                R.string.privacy_controls_summary,
-                "com.android.settings.privacy.PrivacyControlsFragment",
-                R.drawable.ic_settings_privacy_filled));
-
-        items.add(new KidsSafeGridAdapter.CardItem(type,
                 R.string.header_category_system,
                 R.string.system_dashboard_summary,
-                "com.android.settings.system.SystemDashboardFragment",
+                RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
                 R.drawable.ic_settings_system_dashboard_filled));
 
         items.add(new KidsSafeGridAdapter.CardItem(type,
@@ -100,6 +95,19 @@ public final class KsFunDashboardHelper {
             List<KidsSafeGridAdapter.CardItem> items = new ArrayList<>();
             populateGridItems(items);
             RestrictedDashboardContentHelper.filterKidsSafeGridItems(context, items);
+
+            if (Log.isLoggable(TAG, Log.DEBUG)) {
+                boolean hasPrivacy = false;
+                for (KidsSafeGridAdapter.CardItem item : items) {
+                    if (RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT
+                            .equals(item.destFragment)) {
+                        hasPrivacy = true;
+                        break;
+                    }
+                }
+                Log.d(TAG, "KS Fun grid: " + items.size() + " cards, privacyControls="
+                        + hasPrivacy);
+            }
 
             rv.setAdapter(new KidsSafeGridAdapter(activity, items, sourceMetrics));
             Log.d(TAG, "KS Fun grid setup completed with " + items.size() + " items");

@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 
 import java.util.List;
 
@@ -183,6 +184,12 @@ public class KidsSafeGridAdapter extends RecyclerView.Adapter<KidsSafeGridAdapte
 
     private void launchDestination(String destFragment, int titleResId) {
         if (destFragment == null || destFragment.isEmpty()) {
+            return;
+        }
+        if (!RestrictedDashboardContentHelper.canLaunchDestination(mActivity, destFragment)) {
+            Log.w("KidsSafeGridAdapter", "Blocked destination on this dashboard: " + destFragment);
+            Toast.makeText(mActivity, R.string.system_tuner_not_available, Toast.LENGTH_SHORT)
+                    .show();
             return;
         }
         try {
