@@ -13,13 +13,11 @@
 
     <PreferenceCategory
         android:title="@string/display_customization_category_qs">
-        <ListPreference
+        <Preference
             android:key="qs_header_clock_style"
             android:title="@string/qs_header_clock_style_title"
             android:summary="@string/qs_header_clock_style_summary"
-            android:entries="@array/qs_header_clock_style_entries"
-            android:entryValues="@array/qs_header_clock_style_values"
-            android:defaultValue="2"
+            android:fragment="com.bmobile.fragments.QsHeaderClockStyleFragment"
             settings:layout="@layout/adaptive_preference_card"
             settings:controller="com.bmobile.customization.QsHeaderClockStyleController" />
     </PreferenceCategory>

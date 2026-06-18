@@ -24,6 +24,24 @@
         <item>8</item><item>9</item><item>10</item>
         <item>11</item><item>12</item><item>13</item><item>14</item><item>15</item>
     </string-array>
+    <array name="qs_header_clock_style_icons">
+        <item>@drawable/ic_lockscreen_clock_classic</item>
+        <item>@drawable/ic_lockscreen_clock_hazel</item>
+        <item>@drawable/ic_lockscreen_clock_magnolia</item>
+        <item>@drawable/ic_lockscreen_clock_maple</item>
+        <item>@drawable/ic_lockscreen_clock_daisy</item>
+        <item>@drawable/ic_lockscreen_clock_iris</item>
+        <item>@drawable/ic_lockscreen_clock_orchid</item>
+        <item>@drawable/ic_lockscreen_clock_fern</item>
+        <item>@drawable/ic_lockscreen_clock_bloom</item>
+        <item>@drawable/ic_lockscreen_clock_clover</item>
+        <item>@drawable/ic_lockscreen_clock_willow</item>
+        <item>@drawable/ic_lockscreen_clock_peony</item>
+        <item>@drawable/ic_lockscreen_clock_lily</item>
+        <item>@drawable/ic_lockscreen_clock_rose</item>
+        <item>@drawable/ic_lockscreen_clock_azalea</item>
+        <item>@drawable/ic_lockscreen_clock_daisy</item>
+    </array>
     <string-array name="lockscreen_clock_style_entries">
         <item>@string/lockscreen_clock_default</item>
         <item>@string/lockscreen_clock_oos</item>
