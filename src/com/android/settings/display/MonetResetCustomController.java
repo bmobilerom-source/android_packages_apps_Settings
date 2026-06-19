@@ -22,12 +22,6 @@ public class MonetResetCustomController extends BasePreferenceController {
     }
 
     @Override
-    public void updateState(Preference preference) {
-        super.updateState(preference);
-        preference.setSummary("Return to dynamic wallpaper-based Material You theming");
-    }
-
-    @Override
     public boolean handlePreferenceTreeClick(Preference preference) {
         if (!preference.getKey().equals(getPreferenceKey())) {
             return super.handlePreferenceTreeClick(preference);
