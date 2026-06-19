@@ -19,8 +19,9 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.location.LocationManager;
 import android.os.PowerManager;
+import android.text.TextUtils;
 
-import androidx.preference.DropDownPreference;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
@@ -29,22 +30,32 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settings.display.TwilightLocationDialog;
 
 /**
- * Controller for the dark ui option dropdown
+ * Controller for the dark ui schedule selector.
  */
 public class DarkModeScheduleSelectorController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener {
-    private static final String TAG = DarkModeScheduleSelectorController.class.getSimpleName();
+
+    private static final String VALUE_NEVER = "never";
+    private static final String VALUE_CUSTOM = "custom";
+    private static final String VALUE_AUTO = "auto";
+    private static final String VALUE_BEDTIME = "bedtime";
 
     private final UiModeManager mUiModeManager;
     private final PowerManager mPowerManager;
     private final LocationManager mLocationManager;
     private final BedtimeSettings mBedtimeSettings;
 
-    private DropDownPreference mPreference;
-    private int mCurrentMode;
+    private ListPreference mPreference;
+    private DarkModeSettingsFragment mFragment;
 
     public DarkModeScheduleSelectorController(Context context, String key) {
+        this(context, key, null);
+    }
+
+    public DarkModeScheduleSelectorController(Context context, String key,
+            DarkModeSettingsFragment fragment) {
         super(context, key);
+        mFragment = fragment;
         mUiModeManager = context.getSystemService(UiModeManager.class);
         mPowerManager = context.getSystemService(PowerManager.class);
         mLocationManager = context.getSystemService(LocationManager.class);
@@ -53,16 +64,35 @@ public class DarkModeScheduleSelectorController extends BasePreferenceController
 
     @Override
     public void displayPreference(PreferenceScreen screen) {
-        super.displayPreference(screen);
         mPreference = screen.findPreference(getPreferenceKey());
         if (mPreference != null) {
             mPreference.setLayoutResource(R.layout.adaptive_preference_card);
+            bindEntries();
         }
-        if (mPreference != null && mBedtimeSettings.getBedtimeSettingsIntent() != null) {
-            String[] entries = mContext.getResources().getStringArray(
-                    R.array.dark_ui_scheduler_with_bedtime_preference_titles);
-            mPreference.setEntries(entries);
-            mPreference.setEntryValues(entries);
+        super.displayPreference(screen);
+    }
+
+    private void bindEntries() {
+        final boolean hasBedtime = mBedtimeSettings.getBedtimeSettingsIntent() != null;
+        if (hasBedtime) {
+            mPreference.setEntries(new CharSequence[]{
+                    mContext.getString(R.string.dark_ui_auto_mode_never),
+                    mContext.getString(R.string.dark_ui_auto_mode_custom),
+                    mContext.getString(R.string.dark_ui_auto_mode_auto),
+                    mContext.getString(R.string.dark_ui_auto_mode_custom_bedtime),
+            });
+            mPreference.setEntryValues(new CharSequence[]{
+                    VALUE_NEVER, VALUE_CUSTOM, VALUE_AUTO, VALUE_BEDTIME,
+            });
+        } else {
+            mPreference.setEntries(new CharSequence[]{
+                    mContext.getString(R.string.dark_ui_auto_mode_never),
+                    mContext.getString(R.string.dark_ui_auto_mode_custom),
+                    mContext.getString(R.string.dark_ui_auto_mode_auto),
+            });
+            mPreference.setEntryValues(new CharSequence[]{
+                    VALUE_NEVER, VALUE_CUSTOM, VALUE_AUTO,
+            });
         }
     }
 
@@ -73,64 +103,66 @@ public class DarkModeScheduleSelectorController extends BasePreferenceController
 
     @Override
     public final void updateState(Preference preference) {
-        final boolean batterySaver = mPowerManager.isPowerSaveMode();
-        mPreference.setEnabled(!batterySaver);
-        mCurrentMode = getCurrentMode();
-        mPreference.setValueIndex(mCurrentMode);
+        if (mPreference == null) {
+            return;
+        }
+        mPreference.setEnabled(!mPowerManager.isPowerSaveMode());
+        mPreference.setValue(getCurrentValue());
     }
 
-    private int getCurrentMode() {
-        int resId;
+    private String getCurrentValue() {
         switch (mUiModeManager.getNightMode()) {
             case UiModeManager.MODE_NIGHT_AUTO:
-                resId = R.string.dark_ui_auto_mode_auto;
-                break;
+                return VALUE_AUTO;
             case UiModeManager.MODE_NIGHT_CUSTOM:
-                boolean isCustomBedtime = mBedtimeSettings.getBedtimeSettingsIntent() != null
+                if (mBedtimeSettings.getBedtimeSettingsIntent() != null
                         && mUiModeManager.getNightModeCustomType()
-                                == UiModeManager.MODE_NIGHT_CUSTOM_TYPE_BEDTIME;
-                resId = isCustomBedtime
-                        ? R.string.dark_ui_auto_mode_custom_bedtime
-                        : R.string.dark_ui_auto_mode_custom;
-                break;
+                                == UiModeManager.MODE_NIGHT_CUSTOM_TYPE_BEDTIME) {
+                    return VALUE_BEDTIME;
+                }
+                return VALUE_CUSTOM;
             default:
-                resId = R.string.dark_ui_auto_mode_never;
+                return VALUE_NEVER;
         }
-        return mPreference.findIndexOfValue(mContext.getString(resId));
     }
 
     @Override
     public final boolean onPreferenceChange(Preference preference, Object newValue) {
-        final int newMode = mPreference.findIndexOfValue((String) newValue);
-        if (newMode == mCurrentMode) {
+        final String value = (String) newValue;
+        if (TextUtils.equals(value, getCurrentValue())) {
             return false;
         }
-        if (newMode == mPreference.findIndexOfValue(
-                mContext.getString(R.string.dark_ui_auto_mode_never))) {
-            boolean active = (mContext.getResources().getConfiguration().uiMode
-                    & Configuration.UI_MODE_NIGHT_YES) != 0;
-            int mode = active ? UiModeManager.MODE_NIGHT_YES
-                    : UiModeManager.MODE_NIGHT_NO;
-            mUiModeManager.setNightMode(mode);
-        } else if (newMode == mPreference.findIndexOfValue(
-                mContext.getString(R.string.dark_ui_auto_mode_auto))) {
-            if (!mLocationManager.isLocationEnabled()) {
-                TwilightLocationDialog.show(mContext);
-                return true;
-            }
-            mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_AUTO);
-        } else if (newMode == mPreference.findIndexOfValue(
-                mContext.getString(R.string.dark_ui_auto_mode_custom))) {
-            mUiModeManager.setNightModeCustomType(
-                    UiModeManager.MODE_NIGHT_CUSTOM_TYPE_SCHEDULE);
-            mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_CUSTOM);
-        } else if (newMode == mPreference.findIndexOfValue(
-                mContext.getString(R.string.dark_ui_auto_mode_custom_bedtime))) {
-            mUiModeManager.setNightModeCustomType(
-                    UiModeManager.MODE_NIGHT_CUSTOM_TYPE_BEDTIME);
-            mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_CUSTOM);
+        switch (value) {
+            case VALUE_NEVER:
+                final boolean active = (mContext.getResources().getConfiguration().uiMode
+                        & Configuration.UI_MODE_NIGHT_YES) != 0;
+                final int mode = active ? UiModeManager.MODE_NIGHT_YES
+                        : UiModeManager.MODE_NIGHT_NO;
+                mUiModeManager.setNightMode(mode);
+                break;
+            case VALUE_AUTO:
+                if (!mLocationManager.isLocationEnabled()) {
+                    TwilightLocationDialog.show(mContext);
+                    return false;
+                }
+                mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_AUTO);
+                break;
+            case VALUE_CUSTOM:
+                mUiModeManager.setNightModeCustomType(
+                        UiModeManager.MODE_NIGHT_CUSTOM_TYPE_SCHEDULE);
+                mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_CUSTOM);
+                break;
+            case VALUE_BEDTIME:
+                mUiModeManager.setNightModeCustomType(
+                        UiModeManager.MODE_NIGHT_CUSTOM_TYPE_BEDTIME);
+                mUiModeManager.setNightMode(UiModeManager.MODE_NIGHT_CUSTOM);
+                break;
+            default:
+                return false;
         }
-        mCurrentMode = newMode;
+        if (mFragment != null) {
+            mFragment.refresh();
+        }
         return true;
     }
 }
