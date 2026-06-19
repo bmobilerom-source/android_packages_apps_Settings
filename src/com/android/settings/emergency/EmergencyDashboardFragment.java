@@ -18,16 +18,25 @@ package com.android.settings.emergency;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;
+import android.os.Bundle;
+
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.notification.EmergencyBroadcastPreferenceController;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 
 /**
@@ -38,6 +47,17 @@ public class EmergencyDashboardFragment extends DashboardFragment {
 
     private static final String TAG = "EmergencyDashboard";
     private static final String WEA_PREF_KEY = "app_and_notif_cell_broadcast_settings";
+    private static final String APPS_CATEGORY_KEY = "emergency_apps_category";
+
+    private static final Set<String> STATIC_ROOT_KEYS = new HashSet<>(Arrays.asList(
+            "emergency_illustration",
+            "emergency_intro",
+            "more_emergency_settings",
+            "emergency_sos_category",
+            APPS_CATEGORY_KEY,
+            "emergency_alerts_category",
+            "safety_and_emergency_screen"
+    ));
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -57,6 +77,55 @@ public class EmergencyDashboardFragment extends DashboardFragment {
     @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         return buildPreferenceControllers(context);
+    }
+
+    @Override
+    public void onCategoriesChanged(Set<String> categories) {
+        super.onCategoriesChanged(categories);
+        organizeInjectedTiles();
+        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+    }
+
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        organizeInjectedTiles();
+        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        organizeInjectedTiles();
+        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+    }
+
+    /** Group IA_SETTINGS dashboard tiles under Apps &amp; services. */
+    private void organizeInjectedTiles() {
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        final PreferenceCategory appsCategory = screen.findPreference(APPS_CATEGORY_KEY);
+        if (appsCategory == null) {
+            return;
+        }
+
+        final List<Preference> injected = new ArrayList<>();
+        for (int i = 0; i < screen.getPreferenceCount(); i++) {
+            final Preference preference = screen.getPreference(i);
+            if (preference == appsCategory
+                    || preference instanceof PreferenceCategory
+                    || STATIC_ROOT_KEYS.contains(preference.getKey())) {
+                continue;
+            }
+            injected.add(preference);
+        }
+
+        for (Preference preference : injected) {
+            screen.removePreference(preference);
+            appsCategory.addPreference(preference);
+        }
     }
 
     private static List<AbstractPreferenceController> buildPreferenceControllers(Context context) {

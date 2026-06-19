@@ -11229,6 +11229,11 @@
 
     <!-- Summary for the top level Safety & emergency Settings [CHAR LIMIT=NONE]-->
     <string name="emergency_dashboard_summary">Emergency SOS, medical info, alerts</string>
+    <string name="emergency_intro_summary">Emergency SOS, SafeAlert, emergency information, and wireless emergency alerts.</string>
+    <string name="emergency_sos_category_title">Emergency response</string>
+    <string name="emergency_apps_category_title">Apps &amp; services</string>
+    <string name="emergency_apps_category_summary">SafeAlert, emergency contacts, and medical info</string>
+    <string name="emergency_alerts_category_title">Wireless alerts</string>
 
     <!-- Title text for edge to edge navigation [CHAR LIMIT=60] -->
     <string name="edge_to_edge_navigation_title">Gesture navigation</string>
