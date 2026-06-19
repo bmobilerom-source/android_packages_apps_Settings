@@ -95,8 +95,7 @@ public class DarkModeScheduleSelectorControllerTest {
         when(mResources.getStringArray(R.array.dark_ui_scheduler_with_bedtime_preference_titles))
                 .thenReturn(new String[]{"never", "auto", "custom", "custom_bedtime"});
         mPreference = spy(new ListPreference(mContext));
-        mPreference.setEntryValues(new CharSequence[]{"never", "auto", "custom"});
-        doNothing().when(mPreference).setValueIndex(anyInt());
+        doNothing().when(mPreference).setValue(anyString());
         when(mLocationManager.isLocationEnabled()).thenReturn(true);
         when(mScreen.findPreference(anyString())).thenReturn(mPreference);
         when(mUiService.setNightModeActivated(anyBoolean())).thenReturn(true);
@@ -108,10 +107,10 @@ public class DarkModeScheduleSelectorControllerTest {
         when(mUiService.getNightMode()).thenReturn(UiModeManager.MODE_NIGHT_YES);
         mController.displayPreference(mScreen);
         boolean changed = mController
-                .onPreferenceChange(mScreen, mContext.getString(R.string.dark_ui_auto_mode_auto));
+                .onPreferenceChange(mScreen, "auto");
         assertTrue(changed);
         changed = mController
-                .onPreferenceChange(mScreen, mContext.getString(R.string.dark_ui_auto_mode_auto));
+                .onPreferenceChange(mScreen, "auto");
         assertFalse(changed);
     }
 
@@ -120,7 +119,7 @@ public class DarkModeScheduleSelectorControllerTest {
         when(mUiService.getNightMode()).thenReturn(UiModeManager.MODE_NIGHT_YES);
         mController.displayPreference(mScreen);
         mController.updateState(mScreen);
-        verify(mPreference).setValueIndex(0);
+        verify(mPreference).setValue("never");
     }
 
     @Test
@@ -130,7 +129,7 @@ public class DarkModeScheduleSelectorControllerTest {
         mController.displayPreference(mScreen);
         mController.updateState(mScreen);
 
-        verify(mPreference).setValueIndex(1);
+        verify(mPreference).setValue("auto");
     }
 
     @Test
@@ -140,7 +139,7 @@ public class DarkModeScheduleSelectorControllerTest {
         mController.displayPreference(mScreen);
         mController.updateState(mScreen);
 
-        verify(mPreference).setValueIndex(2);
+        verify(mPreference).setValue("custom");
     }
 
     @Test
@@ -155,7 +154,7 @@ public class DarkModeScheduleSelectorControllerTest {
         mController.displayPreference(mScreen);
         mController.updateState(mScreen);
 
-        verify(mPreference).setValueIndex(3);
+        verify(mPreference).setValue("bedtime");
     }
 
     @Test
@@ -170,7 +169,7 @@ public class DarkModeScheduleSelectorControllerTest {
         mController.displayPreference(mScreen);
         mController.updateState(mScreen);
 
-        verify(mPreference).setValueIndex(2);
+        verify(mPreference).setValue("custom");
     }
 
     @Test
@@ -183,7 +182,7 @@ public class DarkModeScheduleSelectorControllerTest {
         mController.displayPreference(mScreen);
         mController.updateState(mScreen);
 
-        verify(mPreference).setValueIndex(2);
+        verify(mPreference).setValue("custom");
     }
 
 

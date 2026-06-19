@@ -33,12 +33,10 @@
         settings:allowDividerBelow="false"
         settings:controller="com.android.settings.display.darkmode.DarkModeActivationPreferenceController"/>
 
-    <!-- Intro removed: preview card is the page header.
     <com.android.settingslib.widget.TopIntroPreference
         android:key="dark_ui_top_intro"
         android:title="@string/dark_ui_text"
         settings:searchable="false"/>
-    -->
 
     <com.android.settingslib.widget.BannerMessagePreference
         android:key="dark_ui_location_off"
@@ -54,16 +52,12 @@
         settings:layout="@layout/adaptive_preference_card"
         settings:requiresPackage="org.lineageos.overlay.customization.blacktheme" />
 
-    <DropDownPreference
+    <ListPreference
         android:key="dark_ui_auto_mode"
         android:title="@string/dark_ui_auto_mode_title"
         android:summary="%s"
-        android:entries="@array/dark_ui_scheduler_preference_titles"
-        android:entryValues="@array/dark_ui_scheduler_preference_titles"
-        settings:controller="com.android.settings.display.darkmode.DarkModeScheduleSelectorController"
         settings:iconSpaceReserved="false"
-        settings:keywords="@string/keywords_dark_ui_mode"
-        settings:layout="@layout/adaptive_preference_card" />
+        settings:keywords="@string/keywords_dark_ui_mode" />
 
     <Preference
         android:key="dark_theme_start_time"

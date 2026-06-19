@@ -23,7 +23,9 @@ import android.content.Context;
 import android.text.TextUtils;
 
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 import java.time.LocalTime;
@@ -65,6 +67,30 @@ public class DarkModeCustomPreferenceController extends BasePreferenceController
                 && mUiModeManager.getNightModeCustomType()
                 == UiModeManager.MODE_NIGHT_CUSTOM_TYPE_SCHEDULE
                 ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
+    }
+
+    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        final Preference preference = screen.findPreference(getPreferenceKey());
+        if (preference != null) {
+            preference.setLayoutResource(TextUtils.equals(getPreferenceKey(), START_TIME_KEY)
+                    ? R.layout.adaptive_preference_card_top
+                    : R.layout.adaptive_preference_card_bottom);
+        }
+        updateState(preference);
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        if (preference == null) {
+            return;
+        }
+        final boolean visible = getAvailabilityStatus() == AVAILABLE;
+        preference.setVisible(visible);
+        if (visible) {
+            refreshSummary(preference);
+        }
     }
 
     public TimePickerDialog getDialog() {

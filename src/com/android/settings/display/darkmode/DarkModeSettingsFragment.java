@@ -44,6 +44,7 @@ public class DarkModeSettingsFragment extends DashboardFragment {
     private DarkModeObserver mContentObserver;
     private DarkModeCustomPreferenceController mCustomStartController;
     private DarkModeCustomPreferenceController mCustomEndController;
+    private DarkModeScheduleSelectorController mScheduleController;
     private static final int DIALOG_START_TIME = 0;
     private static final int DIALOG_END_TIME = 1;
 
@@ -73,6 +74,9 @@ public class DarkModeSettingsFragment extends DashboardFragment {
                 DARK_THEME_START_TIME, this);
         mCustomEndController = new DarkModeCustomPreferenceController(getContext(),
                 DARK_THEME_END_TIME, this);
+        mScheduleController = new DarkModeScheduleSelectorController(context,
+                "dark_ui_auto_mode", this);
+        controllers.add(mScheduleController);
         controllers.add(mCustomStartController);
         controllers.add(mCustomEndController);
         return controllers;
