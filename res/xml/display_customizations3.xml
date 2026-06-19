@@ -27,11 +27,13 @@
         settings:searchable="false"
         app:lottie_rawRes="@raw/anim_ui" />
 
-    <com.android.settingslib.widget.TopIntroPreference
+    <Preference
         android:key="animation_settings_intro"
-        android:order="-1000"
         android:title="@string/display_customizations3_intro_title"
         android:summary="@string/display_customizations3_intro_summary"
+        android:order="-1000"
+        android:selectable="false"
+        settings:layout="@layout/adaptive_preference_card"
         settings:searchable="false" />
 
     <PreferenceCategory
