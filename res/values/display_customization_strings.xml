@@ -16,6 +16,7 @@
 
     <string name="qs_header_clock_style_title">QS header clock</string>
     <string name="qs_header_clock_style_summary">Choose the clock style shown in the Quick Settings header</string>
+    <string name="qs_header_clock_style_picker_title">Choose QS header clock</string>
 
     <string name="lockscreen_clock_style_title">Lock screen clock style</string>
     <string name="lockscreen_clock_style_summary">Each flower style uses a different layout</string>
