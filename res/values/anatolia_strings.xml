@@ -49,8 +49,8 @@
     <string name="display_grid_demo_settings_summary">App transitions and animation speed</string>
     <string name="qs_header_title">QS Header</string>
     <string name="qs_header_summary">Customize the Quick Settings header image and visibility</string>
-    <string name="qs_header_intro_title">Quick Settings header image</string>
-    <string name="qs_header_intro_summary">Pick an image from the built-in gallery, then adjust header height and shadow fade.</string>
+    <string name="qs_header_intro_title">Background behind Quick Settings</string>
+    <string name="qs_header_intro_summary">Pick a header from the gallery, preview it, then Apply or None. Header height sets how tall the image band is.</string>
     <string name="qs_header_image_category">Header image</string>
     <string name="qs_header_appearance_category">Appearance</string>
     <string name="qs_header_enable_title">Show custom header</string>

@@ -25,47 +25,38 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 /**
- * Vertical-only grid scroller for the QS header image gallery.
+ * RecyclerView tuned for header image grids: faster flings and no sticky momentum
+ * after a previous scroll gesture ends.
  */
 public class HeaderImageGridRecyclerView extends RecyclerView {
 
+    private static final float FLING_VELOCITY_MULTIPLIER = 1.35f;
+
     public HeaderImageGridRecyclerView(@NonNull Context context) {
         super(context);
-        init();
     }
 
     public HeaderImageGridRecyclerView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        init();
     }
 
     public HeaderImageGridRecyclerView(@NonNull Context context, @Nullable AttributeSet attrs,
             int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init();
-    }
-
-    private void init() {
-        setNestedScrollingEnabled(false);
-        setOverScrollMode(OVER_SCROLL_NEVER);
-    }
-
-    @Override
-    public boolean canScrollHorizontally(int direction) {
-        return false;
     }
 
     @Override
     public boolean fling(int velocityX, int velocityY) {
-        // Drop horizontal velocity so diagonal flings stay vertical.
-        return super.fling(0, velocityY);
+        return super.fling(
+                (int) (velocityX * FLING_VELOCITY_MULTIPLIER),
+                (int) (velocityY * FLING_VELOCITY_MULTIPLIER));
     }
 
     @Override
-    public boolean onTouchEvent(MotionEvent event) {
+    public boolean onInterceptTouchEvent(MotionEvent event) {
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            getParent().requestDisallowInterceptTouchEvent(true);
+            stopScroll();
         }
-        return super.onTouchEvent(event);
+        return super.onInterceptTouchEvent(event);
     }
 }
