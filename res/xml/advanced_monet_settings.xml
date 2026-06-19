@@ -20,6 +20,13 @@
     android:key="advanced_monet_settings_screen"
     android:title="@string/monet_advanced_settings_title">
 
+    <!-- Developer note hidden until custom seed picker returns.
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="monet_custom_seed_dev_note"
+        android:title="@string/monet_custom_seed_dev_note"
+        settings:searchable="false" />
+    -->
+
     <PreferenceCategory
         android:title="@string/monet_advanced_title"
         android:key="advanced_monet_category">
@@ -77,6 +84,7 @@
 
     </PreferenceCategory>
 
+    <!-- HIDDEN: custom seed picker until ThemeOverlay seed pipeline is fixed.
     <PreferenceCategory
         android:title="@string/monet_custom_seed_title"
         android:key="monet_picker_category">
@@ -87,18 +95,25 @@
             android:summary="@string/monet_custom_seed_summary"
             settings:layout="@layout/adaptive_preference_card_top" />
 
+    </PreferenceCategory>
+    -->
+
+    <PreferenceCategory
+        android:key="monet_reset_category"
+        android:title="@string/monet_reset_title">
+
         <Preference
             android:key="monet_reset_custom_color"
             android:title="@string/monet_reset_to_wallpaper_title"
-            android:summary="@string/monet_reset_to_wallpaper_summary"
-            settings:layout="@layout/adaptive_preference_card_bottom" />
+            android:summary="@string/monet_reset_to_wallpaper_warning_summary"
+            settings:layout="@layout/system_warning_preference_card" />
 
     </PreferenceCategory>
 
     <Preference
         android:key="monet_reset_advanced_defaults"
         android:title="@string/monet_reset_advanced_defaults_title"
-        android:summary="@string/monet_reset_advanced_defaults_summary"
-        settings:layout="@layout/adaptive_preference_card" />
+        android:summary="@string/monet_reset_advanced_defaults_warning_summary"
+        settings:layout="@layout/system_warning_preference_card" />
 
 </PreferenceScreen>

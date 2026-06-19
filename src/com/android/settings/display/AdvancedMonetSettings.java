@@ -70,7 +70,8 @@ public class AdvancedMonetSettings extends DashboardFragment {
         controllers.add(new MonetWallpaperSourceController(context, "monet_wallpaper_source"));
         controllers.add(new MonetBgSaturationController(context, "monet_bg_saturation"));
         controllers.add(new MonetBgLightnessController(context, "monet_bg_lightness"));
-        controllers.add(new MonetColorPickerController(context, "monet_custom_color_picker"));
+        // Hidden until ThemeOverlay manual seed pipeline is fixed — see monet_custom_seed_dev_note.
+        // controllers.add(new MonetColorPickerController(context, "monet_custom_color_picker"));
         controllers.add(new MonetResetCustomController(context, "monet_reset_custom_color"));
         controllers.add(new MonetResetAdvancedDefaultsController(context, "monet_reset_advanced_defaults"));
 

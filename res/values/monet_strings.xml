@@ -56,11 +56,13 @@
     <string name="monet_settings_background_custom_summary">Pick custom background color</string>
     <string name="monet_reset_to_wallpaper_title">Reset to wallpaper</string>
     <string name="monet_reset_to_wallpaper_summary">Use wallpaper colors</string>
+    <string name="monet_reset_to_wallpaper_warning_summary">Clears custom tuning and returns theming to your wallpaper colors</string>
     <string name="monet_reset_title">Reset</string>
 
     <!-- Custom Seed Color -->
     <string name="monet_custom_seed_title">Custom seed color</string>
     <string name="monet_custom_seed_summary">Pick your own base color for Monet theming</string>
+    <string name="monet_custom_seed_dev_note">Developer note: the custom seed color picker is hidden until manual seed application is fixed in ThemeOverlayController. Use Extended colors on the Monet Colors page for now.</string>
 
     <!-- Random Preset -->
     <string name="monet_random_preset_title">Generate random</string>
@@ -87,6 +89,7 @@
     <string name="monet_advanced_settings_summary">Wallpaper source, background tuning, and custom seed color</string>
     <string name="monet_reset_advanced_defaults_title">Reset to default settings</string>
     <string name="monet_reset_advanced_defaults_summary">Restore wallpaper source and background tuning to defaults</string>
+    <string name="monet_reset_advanced_defaults_warning_summary">Restores wallpaper source and background sliders to defaults. Your current color seed is kept.</string>
     <string name="monet_reset_advanced_defaults_dialog_message">Reset wallpaper source, background saturation, and background lightness to their default values? Your current color seed is kept.</string>
     <string name="monet_reset_advanced_defaults_confirm">Reset</string>
     <string name="monet_reset_advanced_defaults_done">Advanced settings reset</string>
