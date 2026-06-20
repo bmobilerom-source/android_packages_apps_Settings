@@ -47,3 +47,21 @@ Shown at the top of `privacy_controls_settings.xml` on all non–MainUser dashbo
 | Daily You / Your chat | `kidssafe_daily_you_*`, `kidssafe_your_chat_*` | Opens `com.demizo.daily_you` and `chat.delta.lite` (ArcaneChat) when installed |
 
 Display name is stored locally on the KidsSafe user info page only (`kidssafe_user_profile` SharedPreferences) and does not use the Google account.
+
+## System Grid — About / website tiles
+
+Strings in `res/values/settings_aboutus_strings.xml` and `res/values/branding_strings.xml`. Override in a product overlay for customer branding.
+
+| Resource | Default | Used on |
+|----------|---------|---------|
+| `about_us_info_system_title` | System Information | System Grid card + About Us page |
+| `about_us_info_system_title_summary` | Find out more about your device | System Grid card + About Us page |
+| `about_us_info` | Our Website | System Grid card + About Us page |
+| `about_us_info_summary` | More info about us | System Grid card + About Us page |
+| `branding_website_url` | https://github.com/bashamobile | System Grid “Our Website” card + About Us link |
+| `aboutus_bubble_setting_description` | OS thank-you / intro paragraph | About Us page top intro |
+| `aboutus_link_title` | Customer Support | About Us page (Telegram link) |
+| `aboutus_link_summary` | Customer chat group | About Us page |
+| System info app | `dev.sebaubuntu.athena` / `MainActivity` | System Grid card + About Us “System Information” preference |
+
+System Grid shows **System Information** and **Our Website** as adjacent cards (left/right). System Information opens the Athena system-info app; Our Website opens `branding_website_url`.

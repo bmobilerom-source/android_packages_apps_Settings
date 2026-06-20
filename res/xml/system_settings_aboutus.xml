@@ -50,7 +50,7 @@
         android:summary="@string/about_us_info_summary">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://github.com/bashamobile" />
+            android:data="@string/branding_website_url" />
     </Preference>
 
     <Preference
