@@ -515,6 +515,7 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
                 controller.updateState(preference);
             }
         }
+        applyAdaptivePreferenceCards();
     }
 
     /**

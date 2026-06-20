@@ -21,13 +21,16 @@
     android:title="@string/system_navigation_title"
     settings:keywords="@string/keywords_system_navigation">
 
+    <!-- Hidden for now — re-enable when ready
     <SwitchPreferenceCompat
         android:key="search_gesture_press_hold"
         android:title="@string/search_gesture_feature_title"
         android:summary="@string/search_gesture_feature_summary"
         android:order="100"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:allowDividerAbove="true"
         settings:controller="com.android.settings.gestures.NavigationSettingsContextualSearchController"
         settings:highlightableMenuKey="@string/menu_key_system" />
+    -->
 
 </PreferenceScreen>

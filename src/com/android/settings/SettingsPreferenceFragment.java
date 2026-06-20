@@ -52,6 +52,7 @@ import com.android.settings.core.InstrumentedPreferenceFragment;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
 import com.android.settings.support.actionbar.HelpResourceProvider;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.widget.HighlightablePreferenceGroupAdapter;
 import com.android.settings.widget.LoadingViewController;
 import com.android.settingslib.CustomDialogPreferenceCompat;
@@ -240,7 +241,13 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     @Override
     public void onResume() {
         super.onResume();
+        applyAdaptivePreferenceCards();
         highlightPreferenceIfNeeded();
+    }
+
+    /** Recompute top/middle/bottom adaptive card layouts for visible preference neighbors. */
+    protected void applyAdaptivePreferenceCards() {
+        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
     }
 
     @Override
