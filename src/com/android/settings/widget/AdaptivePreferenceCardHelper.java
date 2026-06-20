@@ -119,6 +119,11 @@ public final class AdaptivePreferenceCardHelper {
         }
     }
 
+    /** True when this preference uses a grouped adaptive card layout. */
+    public static boolean hasAdaptiveCardLayout(@Nullable Preference preference) {
+        return preference != null && hasAdaptiveCardLayoutInternal(preference);
+    }
+
     private static boolean isCardCandidate(@Nullable Preference preference) {
         if (preference == null || !preference.isVisible()) {
             return false;
@@ -203,13 +208,13 @@ public final class AdaptivePreferenceCardHelper {
                 clearAdaptiveCardLayouts((PreferenceCategory) child);
                 continue;
             }
-            if (hasAdaptiveCardLayout(child)) {
+            if (hasAdaptiveCardLayoutInternal(child)) {
                 child.setLayoutResource(DEFAULT_LAYOUT);
             }
         }
     }
 
-    private static boolean hasAdaptiveCardLayout(@NonNull Preference preference) {
+    private static boolean hasAdaptiveCardLayoutInternal(@NonNull Preference preference) {
         final int layout = preference.getLayoutResource();
         if (layout == 0 || layout == DEFAULT_LAYOUT) {
             return false;

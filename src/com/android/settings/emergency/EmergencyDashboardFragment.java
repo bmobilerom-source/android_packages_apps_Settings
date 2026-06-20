@@ -52,7 +52,6 @@ public class EmergencyDashboardFragment extends DashboardFragment {
     private static final Set<String> STATIC_ROOT_KEYS = new HashSet<>(Arrays.asList(
             "emergency_illustration",
             "emergency_intro",
-            "more_emergency_settings",
             "emergency_sos_category",
             APPS_CATEGORY_KEY,
             "emergency_alerts_category",

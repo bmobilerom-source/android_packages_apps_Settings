@@ -39,9 +39,7 @@
 
     <PreferenceCategory
         android:key="emergency_sos_category"
-        android:title="@string/emergency_sos_category_title"
-        android:order="10"
-        settings:layout="@layout/adaptive_preference_card">
+        android:order="10">
 
         <Preference
             android:key="gesture_emergency_summary"
@@ -54,16 +52,11 @@
     <!-- IA_SETTINGS tiles (SafeAlert, Emergency information, …) are moved here at runtime -->
     <PreferenceCategory
         android:key="emergency_apps_category"
-        android:title="@string/emergency_apps_category_title"
-        android:summary="@string/emergency_apps_category_summary"
-        android:order="50"
-        settings:layout="@layout/adaptive_preference_card" />
+        android:order="50" />
 
     <PreferenceCategory
         android:key="emergency_alerts_category"
-        android:title="@string/emergency_alerts_category_title"
-        android:order="150"
-        settings:layout="@layout/adaptive_preference_card">
+        android:order="150">
 
         <com.android.settingslib.RestrictedPreference
             android:key="app_and_notif_cell_broadcast_settings"
@@ -76,11 +69,4 @@
                 android:targetClass="com.android.cellbroadcastreceiver.CellBroadcastSettings"/>
         </com.android.settingslib.RestrictedPreference>
     </PreferenceCategory>
-
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="more_emergency_settings"
-        android:layout="@layout/more_settings_button"
-        android:order="300"
-        android:selectable="false"
-        settings:controller="com.android.settings.emergency.MoreSettingsPreferenceController" />
 </PreferenceScreen>
