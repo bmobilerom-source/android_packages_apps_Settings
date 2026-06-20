@@ -11,11 +11,18 @@
     <string name="branding_yr_user_name">friend</string>
     <string name="yr_userinfo_intro">Hi %1$s, this is your space. Keep it personal and yours alone.</string>
 
+    <!-- YR Expressive grid: user info card (opens YrUserInfoFragment — same as YR Social profile) -->
+    <string name="yr_user_info_card_title">YR User Info</string>
+    <string name="yr_user_info_card_summary">Your profile and links on YR Social</string>
+
     <!-- YR user info quick links -->
     <string name="yr_your_chat_title">Your chat</string>
     <string name="yr_your_chat_summary">Open Arcane chat</string>
     <string name="yr_accounts_title">Accounts</string>
     <string name="yr_accounts_summary">Manage accounts on this device</string>
+
+    <!-- Customer website URL (System Grid card + About Us page). -->
+    <string name="branding_website_url">https://github.com/bashamobile</string>
 
     <!-- Privacy Controls page intro -->
     <string name="privacy_controls_intro_summary">These are the privacy controls you asked for — the place to try privacy settings on your device.</string>

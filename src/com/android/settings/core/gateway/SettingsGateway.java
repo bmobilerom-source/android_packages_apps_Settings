@@ -241,6 +241,7 @@ import com.bmobile.fragments.QsHeader;
 import com.bmobile.fragments.FunDisplaySettings;
 import com.bmobile.fragments.HomepageWidgetsFragment;
 import com.bmobile.fragments.KsDisplayPageGrid;
+import com.bmobile.fragments.SystemGrid;
 import com.bmobile.fragments.YrDisplayPageGrid;
 
 public class SettingsGateway {
@@ -454,6 +455,7 @@ public class SettingsGateway {
             FunDisplaySettings.class.getName(),
             KsDisplayPageGrid.class.getName(),
             YrDisplayPageGrid.class.getName(),
+            SystemGrid.class.getName(),
             BMobileExpressiveSettings.class.getName(),
             KidsSafeUserInfoFragment.class.getName(),
             HomepageWidgetsFragment.class.getName(),

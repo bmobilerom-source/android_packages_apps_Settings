@@ -22,13 +22,25 @@ import com.android.settings.core.SubSettingLauncher;
 import java.util.List;
 
 class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
+
+    static final int CARD_ALTERNATING = 0;
+    static final int CARD_RESET = 2;
+    static final int CARD_SYSTEM_FEATURES = 3;
+
     static class CardItem {
+        final int cardStyle;
         final int iconResId;
         final int titleResId;
         final int summaryResId;
         final String destFragment;
 
         CardItem(int iconResId, int titleResId, int summaryResId, String destFragment) {
+            this(CARD_ALTERNATING, iconResId, titleResId, summaryResId, destFragment);
+        }
+
+        CardItem(int cardStyle, int iconResId, int titleResId, int summaryResId,
+                String destFragment) {
+            this.cardStyle = cardStyle;
             this.iconResId = iconResId;
             this.titleResId = titleResId;
             this.summaryResId = summaryResId;
@@ -68,9 +80,11 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
     @NonNull
     @Override
     public CardVH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        int layoutRes;
-        if (viewType == 2) {
-            layoutRes = R.layout.reset_options_pastel_red_card;
+        final int layoutRes;
+        if (viewType == CARD_RESET) {
+            layoutRes = R.layout.system_grid_reset_card;
+        } else if (viewType == CARD_SYSTEM_FEATURES) {
+            layoutRes = R.layout.system_grid_study_helper_card;
         } else {
             layoutRes = (viewType == 0)
                     ? R.layout.system_grid_card_left
@@ -85,7 +99,12 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
     public void onBindViewHolder(@NonNull CardVH holder, int position) {
         CardItem item = items.get(position);
         if (holder.iconView != null) {
-            holder.iconView.setVisibility(View.GONE);
+            if (item.iconResId != 0 && item.cardStyle == CARD_SYSTEM_FEATURES) {
+                holder.iconView.setVisibility(View.VISIBLE);
+                holder.iconView.setImageResource(item.iconResId);
+            } else {
+                holder.iconView.setVisibility(View.GONE);
+            }
         }
         holder.titleView.setText(item.titleResId);
         holder.summaryView.setText(item.summaryResId);
@@ -185,17 +204,22 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
                 Toast.LENGTH_SHORT).show();
     }
 
+    private boolean isFullWidthCard(CardItem item) {
+        return item.cardStyle == CARD_RESET || item.cardStyle == CARD_SYSTEM_FEATURES;
+    }
+
     @Override
     public int getItemViewType(int position) {
         CardItem item = items.get(position);
-        if (item.destFragment != null
-                && item.destFragment.contains("ResetDashboardFragment")) {
-            return 2;
+        if (item.cardStyle == CARD_RESET) {
+            return CARD_RESET;
+        }
+        if (item.cardStyle == CARD_SYSTEM_FEATURES) {
+            return CARD_SYSTEM_FEATURES;
         }
         int columnIndex = 0;
         for (int i = 0; i < position; i++) {
-            String dest = items.get(i).destFragment;
-            if (dest == null || !dest.contains("ResetDashboardFragment")) {
+            if (!isFullWidthCard(items.get(i))) {
                 columnIndex++;
             }
         }

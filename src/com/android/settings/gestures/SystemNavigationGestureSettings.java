@@ -162,7 +162,9 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
         if (candidateList == null) {
             return;
         }
-        for (CandidateInfo info : candidateList) {
+        final int candidateCount = candidateList.size();
+        for (int i = 0; i < candidateCount; i++) {
+            CandidateInfo info = candidateList.get(i);
             SelectorWithWidgetPreference pref = new SelectorWithWidgetPreference(getPrefContext());
             bindPreference(pref, info.getKey(), info, defaultKey);
             bindPreferenceExtra(pref, info.getKey(), info, defaultKey, systemDefaultKey);
@@ -181,9 +183,19 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
         pref.setSummary(((CandidateInfoExtra) info).loadSummary());
 
         if (KEY_SYSTEM_NAV_GESTURAL.equals(info.getKey())) {
-            pref.setExtraWidgetOnClickListener((v) -> startActivity(new Intent(
-                    GestureNavigationSettingsFragment.GESTURE_NAVIGATION_SETTINGS)
-                    .setPackage(getContext().getPackageName())));
+            pref.setOnClickListener(p -> {
+                onRadioButtonConfirmed(KEY_SYSTEM_NAV_GESTURAL);
+                new SubSettingLauncher(getContext())
+                        .setDestination(GestureNavigationSettingsFragment.class.getName())
+                        .setTitleRes(R.string.gesture_settings_activity_title)
+                        .setSourceMetricsCategory(getMetricsCategory())
+                        .launch();
+            });
+            pref.setExtraWidgetOnClickListener((v) -> new SubSettingLauncher(getContext())
+                    .setDestination(GestureNavigationSettingsFragment.class.getName())
+                    .setTitleRes(R.string.gesture_settings_activity_title)
+                    .setSourceMetricsCategory(getMetricsCategory())
+                    .launch());
         }
 
         if ((KEY_SYSTEM_NAV_2BUTTONS.equals(info.getKey())

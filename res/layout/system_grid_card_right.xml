@@ -53,10 +53,9 @@
             android:layout_height="wrap_content"
             android:textAppearance="?android:attr/textAppearanceListItemSecondary"
             android:textColor="?android:attr/textColorSecondary"
-            android:maxLines="2"
+            android:maxLines="1"
             android:ellipsize="end"
             android:gravity="center"
-            android:layout_gravity="center"
-            android:visibility="visible" />
+            android:layout_gravity="center" />
     </LinearLayout>
 </FrameLayout>
