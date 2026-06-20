@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Spacing for stacked adaptive preference cards (top / middle / bottom).
+-->
+<resources>
+    <!-- Pull middle and bottom cards up to hide seams between grouped rows. -->
+    <dimen name="adaptive_preference_card_stack_overlap">-2dp</dimen>
+    <!-- Outer breathing room before the first card and after the last card in a group. -->
+    <dimen name="adaptive_preference_card_group_margin">4dp</dimen>
+    <!-- Tighter vertical padding where two cards meet inside a group. -->
+    <dimen name="adaptive_preference_card_join_padding">8dp</dimen>
+    <!-- Outer vertical padding on the first and last card in a group. -->
+    <dimen name="adaptive_preference_card_outer_padding">14dp</dimen>
+</resources>

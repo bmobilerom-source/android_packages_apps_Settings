@@ -27,6 +27,7 @@
             android:key="phone_language"
             android:title="@string/system_language"
             android:fragment="com.android.settings.localepicker.LocaleListEditor"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:controller="com.android.settings.language.PhoneLanguagePreferenceController" />
 
         <Preference
@@ -34,6 +35,7 @@
             android:title="@string/app_locales_picker_menu_title"
             android:summary="@string/app_locale_picker_summary"
             android:fragment="com.android.settings.applications.manageapplications.ManageApplications"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:controller="com.android.settings.applications.appinfo.AppsLocalePreferenceController">
             <extra
                 android:name="classname"
@@ -45,6 +47,7 @@
             android:title="@string/regional_preferences_title"
             android:summary="@string/regional_preferences_summary"
             android:fragment="com.android.settings.regionalpreferences.RegionalPreferencesEntriesFragment"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.regionalpreferences.RegionalPreferencesController" />
 
     </PreferenceCategory>
@@ -58,6 +61,7 @@
             android:title="@string/app_locales_picker_menu_title"
             android:summary="@string/app_locale_picker_summary"
             android:fragment="com.android.settings.applications.manageapplications.ManageApplications"
+            settings:layout="@layout/adaptive_preference_card"
             settings:controller="com.android.settings.applications.appinfo.NewAppsLocalePreferenceController">
             <extra
                 android:name="classname"
@@ -74,6 +78,7 @@
             android:key="temperature_preference"
             android:title="@string/temperature_preferences_title"
             android:summary="@string/default_string_of_regional_preference"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:controller="com.android.settings.regionalpreferences.NewTemperatureUnitController"
             settings:fragment="com.android.settings.regionalpreferences.TemperatureUnitFragment">
             <extra
@@ -85,6 +90,7 @@
             android:key="first_day_of_week_preference"
             android:title="@string/first_day_of_week_preferences_title"
             android:summary="@string/default_string_of_regional_preference"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:controller="com.android.settings.regionalpreferences.NewFirstDayOfWeekController"
             settings:fragment="com.android.settings.regionalpreferences.FirstDayOfWeekItemFragment">
             <extra
@@ -96,6 +102,7 @@
             android:key="numbering_system_preference"
             android:title="@string/numbers_preferences_title"
             android:summary="@string/default_string_of_regional_preference"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.regionalpreferences.NewNumberingSystemController"
             settings:fragment="com.android.settings.regionalpreferences.NumberingPreferencesFragment">
             <extra
@@ -110,12 +117,14 @@
         <com.android.settings.widget.GearPreference
             android:key="voice_input_settings"
             android:title="@string/voice_input_settings_title"
-            android:fragment="com.android.settings.language.DefaultVoiceInputPicker" />
+            android:fragment="com.android.settings.language.DefaultVoiceInputPicker"
+            settings:layout="@layout/adaptive_preference_card_top" />
 
         <Preference
             android:key="on_device_recognition_settings"
             android:title="@string/on_device_recognition_settings_title"
             android:summary="@string/on_device_recognition_settings_summary"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:controller=
                 "com.android.settings.language.OnDeviceRecognitionPreferenceController" />
 
@@ -123,6 +132,7 @@
             android:key="tts_settings_summary"
             android:title="@string/tts_settings_title"
             android:fragment="com.android.settings.tts.TextToSpeechSettings"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:searchable="false"/>
     </PreferenceCategory>
 

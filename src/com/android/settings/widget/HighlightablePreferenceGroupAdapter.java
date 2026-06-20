@@ -114,6 +114,11 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
+        final Preference preference = getItem(position);
+        if (AdaptivePreferenceCardHelper.hasAdaptiveCardLayout(preference)) {
+            holder.setDividerAllowedAbove(false);
+            holder.setDividerAllowedBelow(false);
+        }
         updateBackground(holder, position);
     }
 

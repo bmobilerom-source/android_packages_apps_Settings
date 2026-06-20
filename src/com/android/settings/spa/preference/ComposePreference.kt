@@ -54,7 +54,9 @@ open class ComposePreference @JvmOverloads constructor(
     }
 
     init {
-        layoutResource = R.layout.preference_compose
+        if (layoutResource == 0 || layoutResource == androidx.preference.R.layout.preference) {
+            layoutResource = R.layout.preference_compose
+        }
         isSelectable = false
     }
 
@@ -63,7 +65,12 @@ open class ComposePreference @JvmOverloads constructor(
         holder.isDividerAllowedAbove = false
         holder.isDividerAllowedBelow = false
 
-        (holder.itemView as ComposeView).apply {
+        val composeView = when (val itemView = holder.itemView) {
+            is ComposeView -> itemView
+            else -> itemView.findViewById(R.id.compose_view)
+        } ?: return
+
+        composeView.apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 SettingsTheme {

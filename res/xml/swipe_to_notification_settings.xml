@@ -30,6 +30,7 @@
         android:key="gesture_swipe_down_fingerprint"
         android:title="@string/fingerprint_swipe_for_notifications_title"
         android:summary="@string/fingerprint_swipe_for_notifications_summary"
+        settings:layout="@layout/adaptive_preference_card"
         app:keywords="@string/keywords_gesture"
         app:controller="com.android.settings.gestures.SwipeToNotificationPreferenceController" />
 

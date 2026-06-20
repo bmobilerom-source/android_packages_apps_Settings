@@ -30,6 +30,7 @@
         android:key="gesture_tap"
         android:title="@string/ambient_display_tap_screen_title"
         android:summary="@string/ambient_display_tap_screen_summary"
+        settings:layout="@layout/adaptive_preference_card"
         app:keywords="@string/keywords_gesture"
         app:controller="com.android.settings.gestures.TapScreenGesturePreferenceController" />
 
