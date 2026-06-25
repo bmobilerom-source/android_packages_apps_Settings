@@ -54,7 +54,7 @@
             android:max="100"
             android:dependency="ambient_customization_enable"
             android:order="15"
-            settings:layout="@layout/adaptive_preference_card_seekbar" />
+            settings:layout="@layout/adaptive_preference_card_seekbar_middle" />
 
         <SwitchPreferenceCompat
             android:key="ambient_text_animation"

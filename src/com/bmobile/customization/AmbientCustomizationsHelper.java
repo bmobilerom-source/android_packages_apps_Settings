@@ -40,7 +40,7 @@ public final class AmbientCustomizationsHelper {
     private AmbientCustomizationsHelper() {
     }
 
-    /** Enable Always-on display defaults the first time ambient customization is opened. */
+    /** Enable doze settings when the user turns on the ambient display master switch. */
     public static void ensureAmbientDefaults(Context context) {
         if (context == null) {
             return;

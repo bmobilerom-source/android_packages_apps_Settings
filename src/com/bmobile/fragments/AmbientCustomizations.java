@@ -74,9 +74,11 @@ public class AmbientCustomizations extends SettingsPreferenceFragment
         }
 
         if (mAmbientTextSize != null) {
+            mAmbientTextSize.setLayoutResource(R.layout.adaptive_preference_card_seekbar_middle);
             mAmbientTextSize.setProgress(
                     AmbientCustomizationsHelper.getAmbientTextSize(getContext()));
             mAmbientTextSize.setOnPreferenceChangeListener(this);
+            updateTextSizeSummary(mAmbientTextSize.getProgress());
         }
 
         if (mAmbientText != null) {
@@ -163,6 +165,7 @@ public class AmbientCustomizations extends SettingsPreferenceFragment
                 return true;
             } else if (preference == mAmbientTextSize) {
                 AmbientCustomizationsHelper.setAmbientTextSize(getContext(), (Integer) newValue);
+                updateTextSizeSummary((Integer) newValue);
                 updatePreview();
                 return true;
             } else if (preference == mAmbientText) {
@@ -185,6 +188,13 @@ public class AmbientCustomizations extends SettingsPreferenceFragment
             return false;
         }
         return false;
+    }
+
+    private void updateTextSizeSummary(int size) {
+        if (mAmbientTextSize != null) {
+            mAmbientTextSize.setSummary(
+                    getString(R.string.ambient_text_size_summary_value, size));
+        }
     }
 
     private void updatePreview() {
