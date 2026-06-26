@@ -72,7 +72,7 @@ public final class KsFunDashboardHelper {
         items.add(new KidsSafeGridAdapter.CardItem(type,
                 R.string.header_category_system,
                 R.string.system_dashboard_summary,
-                RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
+                RestrictedDashboardContentHelper.KS_SYSTEM_GRID_FRAGMENT,
                 R.drawable.ic_settings_system_dashboard_filled));
 
         items.add(new KidsSafeGridAdapter.CardItem(type,

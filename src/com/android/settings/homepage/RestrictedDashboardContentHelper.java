@@ -42,6 +42,10 @@ public final class RestrictedDashboardContentHelper {
 
     public static final String SYSTEM_GRID_FRAGMENT =
             "com.bmobile.fragments.SystemGrid";
+    public static final String YR_SYSTEM_GRID_FRAGMENT =
+            "com.bmobile.fragments.YrSystemGrid";
+    public static final String KS_SYSTEM_GRID_FRAGMENT =
+            "com.bmobile.fragments.KsSystemGrid";
     public static final String SECURITY_PRIVACY_GRID_FRAGMENT =
             "com.bmobile.fragments.SecurityPrivacyGrid";
     public static final String YR_SECURITY_PRIVACY_GRID_FRAGMENT =
