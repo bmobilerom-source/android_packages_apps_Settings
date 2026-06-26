@@ -44,6 +44,8 @@ public final class RestrictedDashboardContentHelper {
             "com.bmobile.fragments.SystemGrid";
     public static final String SECURITY_PRIVACY_GRID_FRAGMENT =
             "com.bmobile.fragments.SecurityPrivacyGrid";
+    public static final String YR_SECURITY_PRIVACY_GRID_FRAGMENT =
+            "com.bmobile.fragments.YrSecurityPrivacyGrid";
     public static final String PRIVACY_CONTROLS_FRAGMENT =
             "com.android.settings.privacy.PrivacyControlsFragment";
 

@@ -1247,7 +1247,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 R.drawable.ic_settings_privacy_filled));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.security_settings_title, R.string.security_dashboard_summary,
-                RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT,
+                DashboardStyleHelper.getSecurityGridFragmentClass(YR_EXPRESSIVE_STYLE),
                 R.drawable.ic_settings_security_filled));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.location_settings_title,

@@ -219,6 +219,16 @@ public class DashboardStyleHelper {
         return "com.bmobile.fragments.DisplayPageGrid";
     }
 
+
+    /** Security grid fragment for {@code style} — YR styles use the reduced grid. */
+    @NonNull
+    public static String getSecurityGridFragmentClass(int style) {
+        if (isYrStyle(style)) {
+            return RestrictedDashboardContentHelper.YR_SECURITY_PRIVACY_GRID_FRAGMENT;
+        }
+        return RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT;
+    }
+
     /**
      * Resolves the user-visible label for a dashboard style id.
      */

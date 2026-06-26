@@ -22,6 +22,12 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
 
+import android.provider.Settings;
+
+import android.os.UserHandle;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+
 import java.util.List;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -94,11 +100,31 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
     private final android.app.Activity activity;
     private final List<CardItem> items;
     private final int sourceMetrics;
+    private final Runnable headerClickListener;
 
-    SecurityPrivacyGridAdapter(android.app.Activity activity, List<CardItem> items, int sourceMetrics) {
+    SecurityPrivacyGridAdapter(android.app.Activity activity, List<CardItem> items,
+            int sourceMetrics) {
+        this(activity, items, sourceMetrics, null);
+    }
+
+    SecurityPrivacyGridAdapter(android.app.Activity activity, List<CardItem> items,
+            int sourceMetrics, Runnable headerClickListener) {
         this.activity = activity;
         this.items = items;
         this.sourceMetrics = sourceMetrics;
+        this.headerClickListener = headerClickListener;
+    }
+
+    int getSpanSizeForPosition(int position) {
+        if (position >= 0 && position < items.size()) {
+            CardItem item = items.get(position);
+            if (item != null
+                    && (item.cardType == CARD_TYPE_WIDE
+                    || item.cardType == CARD_TYPE_SECURITY_HEADER)) {
+                return 2;
+            }
+        }
+        return 1;
     }
 
     @NonNull
@@ -162,18 +188,24 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
             
             // Set title and summary
             if (holder.titleView != null) {
-                holder.titleView.setText(item.titleResId);
-            }
-            if (holder.summaryView != null) {
-                // For toggle cards, update summary based on current state
                 if (item.isToggle && item.toggleKey != null) {
                     boolean isEnabled = isToggleEnabled(item.toggleKey);
-                    String summary = activity.getString(item.summaryResId);
-                    String state = isEnabled ? activity.getString(android.R.string.yes) : activity.getString(android.R.string.no);
-                    holder.summaryView.setText(summary + " • " + state);
-                    holder.summaryView.setVisibility(View.GONE);
+                    int stateLabelRes = isEnabled ? R.string.securitygrid_toggle_on
+                            : R.string.securitygrid_toggle_off;
+                    holder.titleView.setText(activity.getString(item.titleResId) + " · "
+                            + activity.getString(stateLabelRes));
+                    holder.titleView.setTextColor(isEnabled
+                            ? activity.getColor(R.color.securitygrid_toggle_on_text)
+                            : resolvePrimaryTextColor());
+                } else {
+                    holder.titleView.setText(item.titleResId);
+                    holder.titleView.setTextColor(resolvePrimaryTextColor());
+                }
+            }
+            if (holder.summaryView != null) {
+                if (item.isToggle && item.toggleKey != null) {
+                    bindToggleSummary(holder, item, isToggleEnabled(item.toggleKey));
                 } else if (item.summaryResId != 0) {
-                    // Show summary if it exists
                     holder.summaryView.setText(item.summaryResId);
                     holder.summaryView.setVisibility(View.GONE);
                 } else {
@@ -240,57 +272,46 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
                 // TextClock is already in the layout, it will update automatically
             }
             
-            // Handle Security Header card - non-clickable, just displays security info
+            // Handle Security Header card — opens Parent top-level dashboard (credential-gated in fragment)
             if (item.cardType == CARD_TYPE_SECURITY_HEADER) {
-                // Make it non-clickable since it's just informational
-                holder.itemView.setClickable(false);
-                holder.itemView.setFocusable(false);
-                // The xd_about_phone_header layout will be populated by SecurityInfoHeaderController
-                // which should be initialized in the fragment
+                holder.itemView.setClickable(true);
+                holder.itemView.setFocusable(true);
+                holder.itemView.setOnClickListener(v -> {
+                    if (headerClickListener != null) {
+                        headerClickListener.run();
+                    }
+                });
             }
             
             // Ensure all cards are visible (no placeholder cards)
             holder.itemView.setVisibility(View.VISIBLE);
+
+            // Reset card chrome before per-type handling (RecyclerView recycle safety)
+            if (!item.isToggle) {
+                holder.itemView.setBackgroundResource(R.drawable.adaptive_preference_card_background);
+                holder.itemView.setBackgroundTintList(null);
+            }
             
             // Handle toggle cards
             if (item.isToggle && item.toggleKey != null) {
-                // Make sure card is clickable
                 holder.itemView.setClickable(true);
                 holder.itemView.setFocusable(true);
-                
-                // Update card appearance based on toggle state
+
                 boolean isEnabled = isToggleEnabled(item.toggleKey);
-                updateToggleCardAppearance(holder.itemView, isEnabled);
-                
-                // Update summary with current state
-                if (holder.summaryView != null) {
-                    String summary = activity.getString(item.summaryResId);
-                    String state = isEnabled ? activity.getString(android.R.string.yes) : activity.getString(android.R.string.no);
-                    holder.summaryView.setText(summary + " • " + state);
-                    holder.summaryView.setVisibility(View.GONE);
-                }
-                
-                // Set click listener to toggle state
+                applyToggleCardVisual(holder, isEnabled);
+                bindToggleSummary(holder, item, isEnabled);
+
                 holder.itemView.setOnClickListener(v -> {
                     Log.d("SecurityPrivacyGridAdapter", "Toggle card clicked: " + item.toggleKey);
-                    toggleStatusbarFeature(item.toggleKey);
-                    
-                    // Small delay to ensure Settings write completes
-                    holder.itemView.postDelayed(() -> {
-                        // Refresh the card appearance
-                        boolean newState = isToggleEnabled(item.toggleKey);
-                        updateToggleCardAppearance(holder.itemView, newState);
-                        
-                        // Update summary
-                        if (holder.summaryView != null) {
-                            String summary = activity.getString(item.summaryResId);
-                            String state = newState ? activity.getString(android.R.string.yes) : activity.getString(android.R.string.no);
-                            holder.summaryView.setText(summary + " • " + state);
+                    if (!toggleStatusbarFeature(item.toggleKey)) {
+                        return;
+                    }
+                    holder.itemView.post(() -> {
+                        int toggledPosition = holder.getBindingAdapterPosition();
+                        if (toggledPosition != RecyclerView.NO_POSITION) {
+                            notifyItemChanged(toggledPosition);
                         }
-                        
-                        // Notify adapter to refresh this item
-                        notifyItemChanged(holder.getAdapterPosition());
-                    }, 100);
+                    });
                 });
             } else if (item.cardType != CARD_TYPE_SECURITY_HEADER && item.destFragment != null && !item.destFragment.isEmpty()) {
                 // Set click listener for regular cards - skip for security header (non-clickable)
@@ -306,11 +327,13 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
-            } else if (item.cardType != CARD_TYPE_SECURITY_HEADER && (item.destFragment == null || item.destFragment.isEmpty())) {
-                // Card has no destination - make it non-clickable
+            } else if (item.cardType != CARD_TYPE_SECURITY_HEADER && !item.isToggle
+                    && (item.destFragment == null || item.destFragment.isEmpty())) {
+                // Card has no destination - make it non-clickable (toggle cards handled above)
                 holder.itemView.setClickable(false);
                 holder.itemView.setFocusable(false);
-                Log.w("SecurityPrivacyGridAdapter", "Card has no destination: " + activity.getString(item.titleResId));
+                Log.w("SecurityPrivacyGridAdapter", "Card has no destination: "
+                        + activity.getString(item.titleResId));
             }
         } catch (Exception e) {
             Log.e("SecurityPrivacyGridAdapter", "Error in onBindViewHolder at position " + position, e);
@@ -498,146 +521,139 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
             Toast.LENGTH_SHORT).show();
     }
     
+    private void bindToggleSummary(@NonNull CardVH holder, @NonNull CardItem item, boolean isEnabled) {
+        if (holder.summaryView == null) {
+            return;
+        }
+        int stateLabelRes = isEnabled ? R.string.securitygrid_toggle_on : R.string.securitygrid_toggle_off;
+        int detailRes = getToggleDetailStringRes(item.toggleKey, isEnabled);
+        holder.summaryView.setText(activity.getString(stateLabelRes) + " — "
+                + activity.getString(detailRes));
+        holder.summaryView.setVisibility(View.VISIBLE);
+        holder.summaryView.setTextColor(isEnabled
+                ? activity.getColor(R.color.securitygrid_toggle_on_text)
+                : resolveSecondaryTextColor());
+        if (holder.titleView != null) {
+            CharSequence title = activity.getString(item.titleResId);
+            holder.itemView.setContentDescription(title + ", "
+                    + activity.getString(stateLabelRes));
+        }
+    }
+
+    private int getToggleDetailStringRes(String toggleKey, boolean isEnabled) {
+        if (Settings.System.SECURE_LOCKSCREEN_QS_DISABLED.equals(toggleKey)) {
+            return isEnabled ? R.string.securitygrid_disable_qs_state_on
+                    : R.string.securitygrid_disable_qs_state_off;
+        }
+        if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
+            return isEnabled ? R.string.securitygrid_window_ignore_secure_state_on
+                    : R.string.securitygrid_window_ignore_secure_state_off;
+        }
+        return isEnabled ? R.string.securitygrid_toggle_on : R.string.securitygrid_toggle_off;
+    }
+
+    private void applyToggleCardVisual(@NonNull CardVH holder, boolean isEnabled) {
+        holder.itemView.setBackgroundResource(R.drawable.adaptive_preference_card_background);
+        if (isEnabled) {
+            holder.itemView.setBackgroundTintList(ColorStateList.valueOf(
+                    activity.getColor(R.color.securitygrid_toggle_on_card_tint)));
+        } else {
+            holder.itemView.setBackgroundTintList(null);
+        }
+    }
+
+    private int resolveSecondaryTextColor() {
+        android.util.TypedValue typedValue = new android.util.TypedValue();
+        if (activity.getTheme().resolveAttribute(android.R.attr.textColorSecondary,
+                typedValue, true)) {
+            return typedValue.data;
+        }
+        return Color.GRAY;
+    }
+
+    private int resolvePrimaryTextColor() {
+        android.util.TypedValue typedValue = new android.util.TypedValue();
+        if (activity.getTheme().resolveAttribute(android.R.attr.textColorPrimary,
+                typedValue, true)) {
+            return typedValue.data;
+        }
+        return Color.BLACK;
+    }
+
     /**
-     * Check if a toggle is enabled based on Settings key
+     * Check if a toggle is enabled based on Settings key.
+     * Disable QS lives in {@link Settings.System}; window ignore secure in {@link Settings.Global}.
      */
     private boolean isToggleEnabled(String toggleKey) {
         try {
-            // Some settings are in Global, others in Secure
-            if ("window_ignore_secure".equals(toggleKey) || "no_storage_restrict".equals(toggleKey)) {
-                return android.provider.Settings.Global.getInt(activity.getContentResolver(), toggleKey, 0) == 1;
-            } else {
-                return android.provider.Settings.Secure.getInt(activity.getContentResolver(), toggleKey, 0) == 1;
+            if (Settings.System.SECURE_LOCKSCREEN_QS_DISABLED.equals(toggleKey)) {
+                return Settings.System.getIntForUser(activity.getContentResolver(), toggleKey,
+                        0, UserHandle.USER_CURRENT) == 1;
             }
+            if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
+                return Settings.Global.getInt(activity.getContentResolver(), toggleKey, 0) == 1;
+            }
+            return Settings.Secure.getIntForUser(activity.getContentResolver(), toggleKey,
+                    0, UserHandle.USER_CURRENT) == 1;
         } catch (Exception e) {
             Log.e("SecurityPrivacyGridAdapter", "Error reading toggle state for " + toggleKey, e);
             return false;
         }
     }
-    
+
     /**
-     * Toggle a feature on/off
+     * Toggle a feature on/off using the correct Settings namespace for each key.
+     * @return true when the write succeeded
      */
-    private void toggleStatusbarFeature(String toggleKey) {
+    private boolean toggleStatusbarFeature(String toggleKey) {
         try {
             boolean currentState = isToggleEnabled(toggleKey);
             int newState = currentState ? 0 : 1;
-            
-            // Write to correct Settings location (Global for some, Secure for others)
+
             boolean result;
-            if ("window_ignore_secure".equals(toggleKey) || "no_storage_restrict".equals(toggleKey)) {
-                result = android.provider.Settings.Global.putInt(activity.getContentResolver(), toggleKey, newState);
-                Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to " + (newState == 1 ? "enabled" : "disabled") + " (Global, result: " + result + ")");
+            if (Settings.System.SECURE_LOCKSCREEN_QS_DISABLED.equals(toggleKey)) {
+                result = Settings.System.putIntForUser(activity.getContentResolver(), toggleKey,
+                        newState, UserHandle.USER_CURRENT);
+                Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to "
+                        + newState + " (System, result: " + result + ")");
+            } else if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
+                result = Settings.Global.putInt(activity.getContentResolver(), toggleKey, newState);
+                Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to "
+                        + newState + " (Global, result: " + result + ")");
             } else {
-                result = android.provider.Settings.Secure.putInt(activity.getContentResolver(), toggleKey, newState);
-                Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to " + (newState == 1 ? "enabled" : "disabled") + " (Secure, result: " + result + ")");
+                result = Settings.Secure.putIntForUser(activity.getContentResolver(), toggleKey,
+                        newState, UserHandle.USER_CURRENT);
+                Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to "
+                        + newState + " (Secure, result: " + result + ")");
             }
-            
-            // Verify the write was successful
+
             if (!result) {
                 Log.e("SecurityPrivacyGridAdapter", "Failed to write toggle state! putInt returned false");
-                // Show error toast
-                Toast.makeText(activity, "Failed to update setting", Toast.LENGTH_SHORT).show();
-                return;
+                Toast.makeText(activity, R.string.securitygrid_toggle_failed, Toast.LENGTH_SHORT).show();
+                return false;
             }
-            
-            // Verify the value was actually written
+
             int verifyState;
-            if ("window_ignore_secure".equals(toggleKey) || "no_storage_restrict".equals(toggleKey)) {
-                verifyState = android.provider.Settings.Global.getInt(activity.getContentResolver(), toggleKey, -1);
+            if (Settings.System.SECURE_LOCKSCREEN_QS_DISABLED.equals(toggleKey)) {
+                verifyState = Settings.System.getIntForUser(activity.getContentResolver(), toggleKey,
+                        -1, UserHandle.USER_CURRENT);
+            } else if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
+                verifyState = Settings.Global.getInt(activity.getContentResolver(), toggleKey, -1);
             } else {
-                verifyState = android.provider.Settings.Secure.getInt(activity.getContentResolver(), toggleKey, -1);
+                verifyState = Settings.Secure.getIntForUser(activity.getContentResolver(), toggleKey,
+                        -1, UserHandle.USER_CURRENT);
             }
             if (verifyState != newState) {
-                Log.e("SecurityPrivacyGridAdapter", "Failed to write toggle state! Expected " + newState + " but got " + verifyState);
-                // Show error toast
-                Toast.makeText(activity, "Failed to update setting", Toast.LENGTH_SHORT).show();
-                return;
+                Log.e("SecurityPrivacyGridAdapter", "Failed to write toggle state! Expected "
+                        + newState + " but got " + verifyState);
+                Toast.makeText(activity, R.string.securitygrid_toggle_failed, Toast.LENGTH_SHORT).show();
+                return false;
             }
-            
-            // Broadcast change so SystemUI/framework can respond
-            String action = getBroadcastActionForToggle(toggleKey);
-            if (action != null) {
-                Intent intent = new Intent(action);
-                intent.putExtra("enabled", newState == 1);
-                intent.putExtra("toggle_key", toggleKey);
-                activity.sendBroadcast(intent);
-                Log.d("SecurityPrivacyGridAdapter", "Broadcast sent: " + action);
-            }
-            
-            // Show confirmation toast
-            String message = toggleKey + " " + (newState == 1 ? "enabled" : "disabled");
-            Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
+            return true;
         } catch (Exception e) {
             Log.e("SecurityPrivacyGridAdapter", "Error toggling " + toggleKey, e);
-            Toast.makeText(activity, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
-    }
-    
-    /**
-     * Get the broadcast action for a specific toggle key
-     */
-    private String getBroadcastActionForToggle(String toggleKey) {
-        if ("secure_lockscreen_qs_disabled".equals(toggleKey)) {
-            return "com.android.settings.DISABLE_QS_TOGGLE_CHANGED";
-        } else if ("no_storage_restrict".equals(toggleKey)) {
-            return "com.android.settings.DISABLE_SAF_TOGGLE_CHANGED";
-        } else if ("window_ignore_secure".equals(toggleKey)) {
-            return "com.android.settings.WINDOW_IGNORE_SECURE_TOGGLE_CHANGED";
-        } else if ("statusbar_enabled".equals(toggleKey)) {
-            return "com.android.settings.STATUSBAR_TOGGLE_CHANGED";
-        }
-        return null;
-    }
-    
-    /**
-     * Update card appearance based on toggle state
-     * When enabled: green border and brighter background
-     * When disabled: normal appearance
-     */
-    private void updateToggleCardAppearance(View cardView, boolean isEnabled) {
-        try {
-            // Create a more visible visual indicator
-            if (isEnabled) {
-                // Enabled: Add green border and brighter background
-                cardView.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                    android.graphics.Color.argb(40, 76, 175, 80))); // Light green background tint
-                
-                // Add border using padding and background
-                android.graphics.drawable.GradientDrawable border = new android.graphics.drawable.GradientDrawable();
-                border.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
-                border.setCornerRadius(12f); // Match card corner radius
-                border.setColor(android.graphics.Color.argb(40, 76, 175, 80)); // Light green background
-                border.setStroke(3, android.graphics.Color.rgb(76, 175, 80)); // Green border
-                cardView.setBackground(border);
-                
-                // Increase elevation
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-                    cardView.setElevation(8f);
-                }
-            } else {
-                // Disabled: Normal appearance
-                // Reset to default card background
-                cardView.setBackgroundResource(R.drawable.custom_preference_background);
-                
-                // Reset elevation
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-                    cardView.setElevation(0f);
-                }
-            }
-            
-            // Also update title text color for better visibility
-            TextView titleView = cardView.findViewById(android.R.id.title);
-            if (titleView != null) {
-                if (isEnabled) {
-                    titleView.setTextColor(android.graphics.Color.rgb(76, 175, 80)); // Green text when enabled
-                } else {
-                    titleView.setTextColor(activity.getResources().getColor(
-                        com.android.settings.R.color.mtx_text_color_primary, null)); // Default text color
-                }
-            }
-        } catch (Exception e) {
-            Log.e("SecurityPrivacyGridAdapter", "Error updating toggle card appearance", e);
+            Toast.makeText(activity, R.string.securitygrid_toggle_failed, Toast.LENGTH_SHORT).show();
+            return false;
         }
     }
 }
