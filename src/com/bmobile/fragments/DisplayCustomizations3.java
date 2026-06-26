@@ -26,6 +26,8 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.bmobile.customization.AnimatorDurationScaleController;
+import com.bmobile.customization.ChargingAnimationPreferenceController;
+import com.bmobile.customization.ScreenOffAnimationStyleController;
 import com.bmobile.customization.TransitionAnimationScaleController;
 import com.bmobile.customization.WindowAnimationScaleController;
 
@@ -63,6 +65,9 @@ public class DisplayCustomizations3 extends DashboardFragment {
         controllers.add(new WindowAnimationScaleController(context));
         controllers.add(new TransitionAnimationScaleController(context));
         controllers.add(new AnimatorDurationScaleController(context));
+        controllers.add(new ChargingAnimationPreferenceController(context, "charging_animation_enabled"));
+        controllers.add(new ScreenOffAnimationStyleController(context, "screen_off_animation_style"));
+        // TODO(dev): QS tile animation hidden in display_customizations3.xml — re-add controller when enabled.
         return controllers;
     }
 
