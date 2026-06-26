@@ -1540,7 +1540,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         final int type = com.bmobile.fragments.FunDisplaySettingsAdapter.CARD_TYPE_STANDARD;
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.header_category_system, R.string.system_dashboard_summary,
-                RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
+                RestrictedDashboardContentHelper.YR_SYSTEM_GRID_FRAGMENT,
                 R.drawable.ic_settings_system_dashboard_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.network_dashboard_title, R.string.summary_placeholder,

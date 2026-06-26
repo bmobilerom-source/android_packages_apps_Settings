@@ -40,7 +40,21 @@ public class SystemGrid extends SettingsPreferenceFragment implements
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        setupSystemGrid();
+    }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        setupSystemGrid();
+    }
+
+    @Override
+    protected boolean shouldApplyAdaptivePreferenceCards() {
+        return false;
+    }
+
+    private void setupSystemGrid() {
         PreferenceScreen screen = getPreferenceScreen();
         if (screen == null) {
             return;
@@ -124,6 +138,7 @@ public class SystemGrid extends SettingsPreferenceFragment implements
                 "url:" + getString(R.string.branding_website_url)));
         items.add(new SystemGridAdapter.CardItem(
                 SystemGridAdapter.CARD_RESET,
+                0,
                 R.string.reset_dashboard_title,
                 R.string.system_reset_summary,
                 "com.android.settings.system.ResetDashboardFragment"));
@@ -135,11 +150,14 @@ public class SystemGrid extends SettingsPreferenceFragment implements
         layoutManager.setSpanSizeLookup(new androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                return adapter.getItemViewType(position) == SystemGridAdapter.CARD_RESET ? 2 : 1;
+                return adapter.getItemViewType(position) == SystemGridAdapter.CARD_RESET
+                        ? 2 : 1;
             }
         });
         rv.setLayoutManager(layoutManager);
-        rv.setAdapter(adapter);
+        if (rv.getAdapter() == null) {
+            rv.setAdapter(adapter);
+        }
     }
 
     @Override

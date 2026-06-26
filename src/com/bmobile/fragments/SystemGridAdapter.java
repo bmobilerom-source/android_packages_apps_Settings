@@ -23,6 +23,12 @@ import java.util.List;
 
 class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
 
+    private static final String TAG = "SystemGridAdapter";
+    private static final String EMERGENCY_INFO_PACKAGE = "com.android.emergency";
+    private static final String SAFEALERT_SETTINGS_ACTIVITY =
+            "com.bmobile.safealert.ui.SafeAlertSettingsActivity";
+    private static final String ACTION_OPEN_SETTINGS = "com.bmobile.safealert.OPEN_SETTINGS";
+
     static final int CARD_ALTERNATING = 0;
     static final int CARD_RESET = 2;
     static final int CARD_SYSTEM_FEATURES = 3;
@@ -129,6 +135,8 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
             } else {
                 showUnavailableToast();
             }
+        } else if (item.destFragment.startsWith("safealert:")) {
+            launchSafeAlert();
         } else if (item.destFragment.contains("com.android.systemui.tuner.TunerActivity")) {
             launchComponent("com.android.systemui",
                     "com.android.systemui.tuner.TunerActivity");
@@ -175,6 +183,33 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
                         + item.destFragment, e);
                 showUnavailableToast();
             }
+        }
+    }
+
+    private void launchSafeAlert() {
+        if (!isEmergencyInfoInstalled()) {
+            Toast.makeText(context, R.string.bmobile_safealert_not_installed,
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            Intent intent = new Intent(ACTION_OPEN_SETTINGS);
+            intent.setClassName(EMERGENCY_INFO_PACKAGE, SAFEALERT_SETTINGS_ACTIVITY);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to open SafeAlert", e);
+            Toast.makeText(context, R.string.bmobile_safealert_open_failed,
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private boolean isEmergencyInfoInstalled() {
+        try {
+            context.getPackageManager().getPackageInfo(EMERGENCY_INFO_PACKAGE, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
         }
     }
 

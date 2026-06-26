@@ -141,7 +141,7 @@
         settings:highlightableMenuKey="@string/menu_key_system"/>
 
     <com.android.settings.widget.HomepagePreference
-        android:fragment="com.bmobile.fragments.SystemGrid"
+        android:fragment="com.bmobile.fragments.YrSystemGrid"
         android:key="top_level_system"
         android:order="10"
         android:title="@string/header_category_system"

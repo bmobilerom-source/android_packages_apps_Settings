@@ -241,8 +241,10 @@ import com.bmobile.fragments.QsHeader;
 import com.bmobile.fragments.FunDisplaySettings;
 import com.bmobile.fragments.HomepageWidgetsFragment;
 import com.bmobile.fragments.KsDisplayPageGrid;
+import com.bmobile.fragments.KsSystemGrid;
 import com.bmobile.fragments.SystemGrid;
 import com.bmobile.fragments.YrDisplayPageGrid;
+import com.bmobile.fragments.YrSystemGrid;
 
 public class SettingsGateway {
 
@@ -456,6 +458,8 @@ public class SettingsGateway {
             KsDisplayPageGrid.class.getName(),
             YrDisplayPageGrid.class.getName(),
             SystemGrid.class.getName(),
+            YrSystemGrid.class.getName(),
+            KsSystemGrid.class.getName(),
             BMobileExpressiveSettings.class.getName(),
             KidsSafeUserInfoFragment.class.getName(),
             HomepageWidgetsFragment.class.getName(),
@@ -478,8 +482,6 @@ public class SettingsGateway {
             com.bmobile.fragments.SystemOptimizationSettings.class.getName(),
             com.bmobile.fragments.DeviceTweaksSettings.class.getName(),
             com.bmobile.fragments.AutoRebootSettings.class.getName(),
-            com.bmobile.fragments.PocketModeSettings.class.getName(),
-            com.bmobile.fragments.YrSecurityPrivacyGrid.class.getName(),
             DisplayCustomizationsSettings.class.getName(),
             DisplayCustomizations3.class.getName(),
             MonetColorSettings.class.getName(),
