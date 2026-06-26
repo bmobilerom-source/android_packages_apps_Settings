@@ -3,10 +3,20 @@
 <resources>
     <string name="securitygrid_title">BMobile Security</string>
     <string name="securitygrid_summary">Security, privacy, and device protection</string>
+    <string name="yr_securitygrid_title">Security</string>
+    <string name="yr_securitygrid_summary">Fingerprint and pocket protection</string>
     <string name="securitygrid_unavailable">This feature is not available on this device</string>
+    <string name="securitygrid_toggle_failed">Could not update setting</string>
+    <string name="securitygrid_toggle_on">On</string>
+    <string name="securitygrid_toggle_off">Off</string>
+    <string name="securitygrid_disable_qs_state_on">Quick Settings blocked on lockscreen</string>
+    <string name="securitygrid_disable_qs_state_off">Quick Settings allowed on lockscreen</string>
+    <string name="securitygrid_window_ignore_secure_state_on">Secure flag ignored for windows</string>
+    <string name="securitygrid_window_ignore_secure_state_off">Secure flag enforced for windows</string>
 
     <string name="securitygrid_fingerprint_title">Fingerprint</string>
     <string name="securitygrid_fingerprint_summary">Manage fingerprint settings</string>
+    <string name="securitygrid_screen_lock_summary">Choose PIN, pattern, password, or none</string>
     <string name="securitygrid_pocket_mode_title">Pocket Mode</string>
     <string name="securitygrid_pocket_mode_summary">Prevent accidental touches in pocket</string>
     <string name="securitygrid_special_access_title">Special Access</string>
@@ -32,6 +42,8 @@
     <string name="securitygrid_header_api_level_summary">—</string>
     <string name="securitygrid_header_kernel_version">Kernel version</string>
     <string name="securitygrid_header_kernel_version_summary">—</string>
+    <string name="securitygrid_header_confirm_credential_title">Confirm device credentials</string>
+    <string name="securitygrid_header_confirm_credential_description">Enter your PIN, pattern, or password to open the Parent dashboard</string>
 
     <string name="securitygrid_pocket_page_title">Pocket Mode</string>
     <string name="securitygrid_pocket_intro_title">Prevent Accidental Touches</string>

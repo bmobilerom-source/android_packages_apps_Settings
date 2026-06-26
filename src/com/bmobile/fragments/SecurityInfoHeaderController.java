@@ -18,13 +18,10 @@
 package com.bmobile.fragments;
 
 import android.content.Context;
-import android.app.WallpaperManager;
-import android.content.res.Resources;
 import android.os.Build;
 import android.os.SystemProperties;
 import android.util.Log;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.preference.PreferenceScreen;
@@ -81,20 +78,10 @@ public class SecurityInfoHeaderController extends AbstractPreferenceController {
             return;
         }
 
-        // Apply current wallpaper to the illustration card background without breaking layout
-        try {
-            ImageView wallpaperView = view.findViewById(R.id.securitygrid_header_wallpaper);
-            if (wallpaperView != null) {
-                WallpaperManager wm = WallpaperManager.getInstance(mContext);
-                if (wm != null) {
-                    wallpaperView.setImageDrawable(wm.getDrawable());
-                }
-            }
-        } catch (Exception e) {
-            Log.w(TAG, "Failed to apply wallpaper to header illustration", e);
-        }
+        populateHeaderTextFields(view);
+    }
 
-        // Android Version
+    private void populateHeaderTextFields(View view) {
         TextView androidVersionTitle = view.findViewById(R.id.securitygrid_header_device);
         TextView androidVersionDesc = view.findViewById(R.id.securitygrid_header_device_desc);
         if (androidVersionTitle != null && androidVersionDesc != null) {
@@ -104,21 +91,17 @@ public class SecurityInfoHeaderController extends AbstractPreferenceController {
             androidVersionDesc.setText(version);
         }
 
-        // Security Patch Level
         TextView patchLevelTitle = view.findViewById(R.id.securitygrid_header_patch);
         TextView patchLevelDesc = view.findViewById(R.id.securitygrid_header_patch_desc);
         if (patchLevelTitle != null && patchLevelDesc != null) {
             patchLevelTitle.setText(R.string.securitygrid_header_patch_level);
-            // Prefer the real system property; if missing, use the known patch date for this build.
             String patchLevel = SystemProperties.get("ro.build.version.security_patch", null);
             if (patchLevel == null || patchLevel.isEmpty()) {
-                // AOSP format is YYYY-MM-DD; this ROM is built on August 1, 2025.
                 patchLevel = "2025-08-01";
             }
             patchLevelDesc.setText(patchLevel);
         }
 
-        // Build Number
         TextView buildNumberTitle = view.findViewById(R.id.securitygrid_header_build);
         TextView buildNumberDesc = view.findViewById(R.id.securitygrid_header_build_desc);
         if (buildNumberTitle != null && buildNumberDesc != null) {
@@ -130,16 +113,13 @@ public class SecurityInfoHeaderController extends AbstractPreferenceController {
             buildNumberDesc.setText(buildNumber);
         }
 
-        // API Level
         TextView apiLevelTitle = view.findViewById(R.id.securitygrid_header_api);
         TextView apiLevelDesc = view.findViewById(R.id.securitygrid_header_api_desc);
         if (apiLevelTitle != null && apiLevelDesc != null) {
             apiLevelTitle.setText(R.string.securitygrid_header_api_level);
-            String apiLevel = String.valueOf(Build.VERSION.SDK_INT);
-            apiLevelDesc.setText(apiLevel);
+            apiLevelDesc.setText(String.valueOf(Build.VERSION.SDK_INT));
         }
 
-        // Kernel Version
         TextView kernelTitle = view.findViewById(R.id.securitygrid_header_kernel);
         TextView kernelDesc = view.findViewById(R.id.securitygrid_header_kernel_desc);
         if (kernelTitle != null && kernelDesc != null) {
@@ -161,80 +141,12 @@ public class SecurityInfoHeaderController extends AbstractPreferenceController {
             return;
         }
 
-        // Find the container view (root of securitygrid_header)
         View container = view.findViewById(R.id.securitygrid_header_container);
         if (container == null) {
-            // If container not found, use the view itself
             container = view;
         }
 
-        // Apply current wallpaper to the illustration card background
-        try {
-            ImageView wallpaperView = container.findViewById(R.id.securitygrid_header_wallpaper);
-            if (wallpaperView != null) {
-                WallpaperManager wm = WallpaperManager.getInstance(mContext);
-                if (wm != null) {
-                    wallpaperView.setImageDrawable(wm.getDrawable());
-                }
-            }
-        } catch (Exception e) {
-            Log.w(TAG, "Failed to apply wallpaper to header illustration", e);
-        }
-
-        // Android Version
-        TextView androidVersionTitle = container.findViewById(R.id.securitygrid_header_device);
-        TextView androidVersionDesc = container.findViewById(R.id.securitygrid_header_device_desc);
-        if (androidVersionTitle != null && androidVersionDesc != null) {
-            androidVersionTitle.setText(R.string.securitygrid_header_android_version);
-            String version = SystemProperties.get("ro.build.version.release_or_codename",
-                    Build.VERSION.RELEASE);
-            androidVersionDesc.setText(version);
-        }
-
-        // Security Patch Level
-        TextView patchLevelTitle = container.findViewById(R.id.securitygrid_header_patch);
-        TextView patchLevelDesc = container.findViewById(R.id.securitygrid_header_patch_desc);
-        if (patchLevelTitle != null && patchLevelDesc != null) {
-            patchLevelTitle.setText(R.string.securitygrid_header_patch_level);
-            String patchLevel = SystemProperties.get("ro.build.version.security_patch", null);
-            if (patchLevel == null || patchLevel.isEmpty()) {
-                patchLevel = "2025-08-01";
-            }
-            patchLevelDesc.setText(patchLevel);
-        }
-
-        // Build Number
-        TextView buildNumberTitle = container.findViewById(R.id.securitygrid_header_build);
-        TextView buildNumberDesc = container.findViewById(R.id.securitygrid_header_build_desc);
-        if (buildNumberTitle != null && buildNumberDesc != null) {
-            buildNumberTitle.setText(R.string.securitygrid_header_build_number);
-            String buildNumber = Build.DISPLAY;
-            if (buildNumber == null || buildNumber.isEmpty()) {
-                buildNumber = Build.ID;
-            }
-            buildNumberDesc.setText(buildNumber);
-        }
-
-        // API Level
-        TextView apiLevelTitle = container.findViewById(R.id.securitygrid_header_api);
-        TextView apiLevelDesc = container.findViewById(R.id.securitygrid_header_api_desc);
-        if (apiLevelTitle != null && apiLevelDesc != null) {
-            apiLevelTitle.setText(R.string.securitygrid_header_api_level);
-            String apiLevel = String.valueOf(Build.VERSION.SDK_INT);
-            apiLevelDesc.setText(apiLevel);
-        }
-
-        // Kernel Version
-        TextView kernelTitle = container.findViewById(R.id.securitygrid_header_kernel);
-        TextView kernelDesc = container.findViewById(R.id.securitygrid_header_kernel_desc);
-        if (kernelTitle != null && kernelDesc != null) {
-            kernelTitle.setText(R.string.securitygrid_header_kernel_version);
-            CharSequence kernelVersion = DeviceInfoUtils.getFormattedKernelVersion(mContext);
-            if (kernelVersion == null || kernelVersion.length() == 0) {
-                kernelVersion = mContext.getString(R.string.securitygrid_header_kernel_version_summary);
-            }
-            kernelDesc.setText(kernelVersion);
-        }
+        populateHeaderTextFields(container);
     }
 }
 

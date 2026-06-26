@@ -20,6 +20,7 @@ package com.bmobile.fragments;
 
 import com.android.internal.logging.nano.MetricsProto;
 
+import android.app.Activity;
 import android.os.Bundle;
 import android.content.Context;
 import android.content.Intent;
@@ -39,6 +40,7 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import android.provider.Settings;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.homepage.CustomDashboardLauncher;
 import java.util.Locale;
 import android.text.TextUtils;
 import android.view.View;
@@ -49,6 +51,8 @@ import java.util.ArrayList;
 public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
         OnPreferenceChangeListener {
 
+    private static final int REQUEST_CODE_SECURITY_HEADER_CREDENTIAL = 2001;
+
     /**
      * BMobile Security Grid — portable card dashboard.
      * Launch: Settings → Security, or
@@ -58,15 +62,92 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         try {
+            ensurePocketModeDefaultsOnce();
             addPreferencesFromResource(R.xml.securitygrid_settings);
         } catch (Exception e) {
             android.util.Log.e("SecurityPrivacyGrid", "Error in onCreate", e);
         }
     }
 
+    private static final String POCKET_MODE_DEFAULTS_INITIALIZED = "pocket_mode_defaults_initialized";
+
+    /**
+     * Pocket Mode defaults to off on first run only; user can enable it later from the grid card.
+     */
+    private void ensurePocketModeDefaultsOnce() {
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        ContentResolver resolver = context.getContentResolver();
+        try {
+            if (Settings.Secure.getIntForUser(resolver, POCKET_MODE_DEFAULTS_INITIALIZED, 0,
+                    UserHandle.USER_CURRENT) == 1) {
+                return;
+            }
+            final String[] pocketKeys = {
+                    "pocket_mode_enabled",
+                    "always_on_pocket_mode_enabled",
+                    "pocket_mode_disable_dt2w",
+                    "pocket_mode_disable_fingerprint",
+                    "pocket_mode_disable_lift_to_wake",
+            };
+            for (String key : pocketKeys) {
+                Settings.Secure.putIntForUser(resolver, key, 0, UserHandle.USER_CURRENT);
+            }
+            Settings.Secure.putIntForUser(resolver, POCKET_MODE_DEFAULTS_INITIALIZED, 1,
+                    UserHandle.USER_CURRENT);
+        } catch (Exception e) {
+            android.util.Log.w("SecurityPrivacyGrid", "Could not initialize pocket mode defaults", e);
+        }
+    }
+
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        setupSecurityGrid();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        setupSecurityGrid();
+    }
+
+    @Override
+    protected boolean shouldApplyAdaptivePreferenceCards() {
+        return false;
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_CODE_SECURITY_HEADER_CREDENTIAL
+                && AutoRebootPinHelper.isCredentialConfirmed(resultCode)) {
+            launchParentSecurityDashboard();
+        }
+    }
+
+    private void onSecurityHeaderClicked() {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        if (AutoRebootPinHelper.isDeviceSecure(activity)) {
+            AutoRebootPinHelper.launchCredentialConfirmation(activity,
+                    REQUEST_CODE_SECURITY_HEADER_CREDENTIAL,
+                    R.string.securitygrid_header_confirm_credential_title,
+                    R.string.securitygrid_header_confirm_credential_description);
+        } else {
+            launchParentSecurityDashboard();
+        }
+    }
+
+    private void launchParentSecurityDashboard() {
+        CustomDashboardLauncher.launchParentDashboard(getActivity());
+    }
+
+    private void setupSecurityGrid() {
         try {
             PreferenceScreen screen = getPreferenceScreen();
             if (screen == null) {
@@ -95,93 +176,80 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
             if (activity == null) {
                 return;
             }
-            
-            androidx.recyclerview.widget.GridLayoutManager layoutManager = 
-                    new androidx.recyclerview.widget.GridLayoutManager(context, 2);
-            rv.setLayoutManager(layoutManager);
 
             java.util.List<SecurityPrivacyGridAdapter.CardItem> items = new java.util.ArrayList<>();
-            
+
             // Row 1: Security Header (wide, spans 2 columns, non-clickable)
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SECURITY_HEADER,
-                    R.string.securitygrid_header_android_version, // Title not used, but required
-                    R.string.securitygrid_header_android_version_summary, // Summary not used, but required
-                    null, // No destination - this is just a display card
+                    R.string.securitygrid_header_android_version,
+                    R.string.securitygrid_header_android_version_summary,
+                    null,
                     null));
-            
-            // Row 2: Fingerprint (left), empty space (right - was LockScreen)
+
+            // Row 2: Fingerprint (left), Pocket Mode (right) — off by default, user can enable later
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_fingerprint_title,
-                    R.string.securitygrid_fingerprint_summary,
-                    "com.android.settings.biometrics.fingerprint.FingerprintSettings$FingerprintSettingsFragment",
+                    R.string.securitygrid_screen_lock_summary,
+                    "com.android.settings.password.ChooseLockGeneric$ChooseLockGenericFragment",
                     null));
-            
-            // Row 3: Pocket Mode (left), Special Access (right)
+
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_pocket_mode_title,
                     R.string.securitygrid_pocket_mode_summary,
                     "com.bmobile.fragments.PocketModeSettings",
                     null));
-            
+
+            // Row 3: Auto Reboot (left), Special Access (right)
+            items.add(new SecurityPrivacyGridAdapter.CardItem(
+                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
+                    R.string.auto_reboot_title,
+                    R.string.auto_reboot_summary,
+                    "com.bmobile.fragments.AutoRebootSettings",
+                    null));
+
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_BUTTON,
                     R.string.securitygrid_special_access_title,
                     R.string.securitygrid_special_access_summary,
                     "com.android.settings.applications.specialaccess.SpecialAccessSettings",
                     null));
-            
-            // Row 4: Disable QS (left, toggle), empty space (right - Time Display removed)
+
+            // Row 4: Disable QS toggle (left), Window ignore secure toggle (right)
             items.add(new SecurityPrivacyGridAdapter.CardItem(
-                    SecurityPrivacyGridAdapter.CARD_TYPE_BUTTON,
+                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_disable_qs_title,
                     R.string.securitygrid_disable_qs_summary,
-                    null, // No destination fragment for toggle
-                    null, // No icon
-                    true, // Is toggle
-                    "secure_lockscreen_qs_disabled")); // Toggle key
-            
-            // Row 5: Lockscreen (wide, spans 2 columns)
-            items.add(new SecurityPrivacyGridAdapter.CardItem(
-                    SecurityPrivacyGridAdapter.CARD_TYPE_WIDE,
-                    R.string.securitygrid_lockscreen_title,
-                    R.string.securitygrid_lockscreen_summary,
-                    "com.android.settings.security.LockscreenDashboardFragment",
-                    null));
-            
-            // Row 6: Timeout (left), Disable SAF (right, toggle)
-            items.add(new SecurityPrivacyGridAdapter.CardItem(
-                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
-                    R.string.securitygrid_timeout_title,
-                    R.string.securitygrid_timeout_summary,
-                    "com.android.settings.display.ScreenTimeoutSettings",
-                    null)); // No icon
-            
-            items.add(new SecurityPrivacyGridAdapter.CardItem(
-                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
-                    R.string.securitygrid_disable_saf_title,
-                    R.string.securitygrid_disable_saf_summary,
-                    null, // No destination fragment for toggle
-                    null, // No icon
-                    true, // Is toggle
-                    "no_storage_restrict")); // Toggle key
-            
-            // Row 7: Window Ignore Secure (left, toggle), Miscellaneous (right)
+                    null,
+                    null,
+                    true,
+                    android.provider.Settings.System.SECURE_LOCKSCREEN_QS_DISABLED));
+
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_window_ignore_secure_title,
                     R.string.securitygrid_window_ignore_secure_summary,
-                    null, // No destination fragment for toggle
-                    null, // No icon
-                    true, // Is toggle
-                    "window_ignore_secure")); // Toggle key
+                    null,
+                    null,
+                    true,
+                    android.provider.Settings.Global.WINDOW_IGNORE_SECURE));
             
+            androidx.recyclerview.widget.GridLayoutManager layoutManager =
+                    new androidx.recyclerview.widget.GridLayoutManager(context, 2);
 
-            // REMOVED: Cell Security card
-
-            SecurityPrivacyGridAdapter adapter = new SecurityPrivacyGridAdapter(activity, items, getMetricsCategory());
+            SecurityPrivacyGridAdapter adapter =
+                    new SecurityPrivacyGridAdapter(activity, items, getMetricsCategory(),
+                            this::onSecurityHeaderClicked);
+            layoutManager.setSpanSizeLookup(
+                    new androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
+                        @Override
+                        public int getSpanSize(int position) {
+                            return adapter.getSpanSizeForPosition(position);
+                        }
+                    });
+            rv.setLayoutManager(layoutManager);
             rv.setAdapter(adapter);
             
             // Initialize SecurityInfoHeaderController for the security header card

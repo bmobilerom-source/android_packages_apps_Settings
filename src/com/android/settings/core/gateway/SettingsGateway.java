@@ -478,6 +478,8 @@ public class SettingsGateway {
             com.bmobile.fragments.SystemOptimizationSettings.class.getName(),
             com.bmobile.fragments.DeviceTweaksSettings.class.getName(),
             com.bmobile.fragments.AutoRebootSettings.class.getName(),
+            com.bmobile.fragments.PocketModeSettings.class.getName(),
+            com.bmobile.fragments.YrSecurityPrivacyGrid.class.getName(),
             DisplayCustomizationsSettings.class.getName(),
             DisplayCustomizations3.class.getName(),
             MonetColorSettings.class.getName(),

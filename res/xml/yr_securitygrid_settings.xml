@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 BashaMobile — YR Security Grid -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/yr_securitygrid_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="yr_securitygrid_lottie"
+        settings:searchable="false"
+        android:order="-1000"
+        app:lottie_rawRes="@raw/security" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="securitygrid_recycler_pref"
+        android:selectable="false"
+        android:layout="@layout/securitygrid_two_column_grid" />
+</PreferenceScreen>

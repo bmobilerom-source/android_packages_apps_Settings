@@ -55,6 +55,16 @@ public class AutoRebootPinHelper {
      * This ensures only authorized users can modify auto reboot settings.
      */
     public static void launchCredentialConfirmation(Activity activity, int requestCode) {
+        launchCredentialConfirmation(activity, requestCode,
+                com.android.settings.R.string.auto_reboot_confirm_credential_title,
+                com.android.settings.R.string.auto_reboot_confirm_credential_description);
+    }
+
+    /**
+     * Launch device credential confirmation with custom title and description.
+     */
+    public static void launchCredentialConfirmation(Activity activity, int requestCode,
+            int titleResId, int descriptionResId) {
         if (activity == null) {
             Log.e(TAG, "Activity is null, cannot launch credential confirmation");
             return;
@@ -67,22 +77,18 @@ public class AutoRebootPinHelper {
                 return;
             }
 
-            // Check if device has a lock screen set up
             if (!km.isKeyguardSecure()) {
-                Log.d(TAG, "Device does not have a secure lock screen - allowing without verification");
-                // No lock screen means we can't verify, but we should still allow
-                // The calling code should handle this case
+                Log.d(TAG, "Device does not have a secure lock screen - skipping verification");
                 return;
             }
 
-            // Launch ConfirmDeviceCredentialActivity for PIN/Password/Pattern verification
             Intent intent = new Intent();
             intent.setClassName("com.android.settings",
                     ConfirmDeviceCredentialActivity.class.getName());
             intent.putExtra(android.app.KeyguardManager.EXTRA_TITLE,
-                    activity.getString(com.android.settings.R.string.auto_reboot_confirm_credential_title));
+                    activity.getString(titleResId));
             intent.putExtra(android.app.KeyguardManager.EXTRA_DESCRIPTION,
-                    activity.getString(com.android.settings.R.string.auto_reboot_confirm_credential_description));
+                    activity.getString(descriptionResId));
             intent.putExtra(android.app.KeyguardManager.EXTRA_DISALLOW_BIOMETRICS_IF_POLICY_EXISTS, false);
 
             activity.startActivityForResult(intent, requestCode);
@@ -96,6 +102,15 @@ public class AutoRebootPinHelper {
      */
     public static boolean isCredentialConfirmed(int resultCode) {
         return resultCode == Activity.RESULT_OK;
+    }
+
+    /** True when the device has a PIN, pattern, or password configured. */
+    public static boolean isDeviceSecure(Context context) {
+        if (context == null) {
+            return false;
+        }
+        KeyguardManager km = context.getSystemService(KeyguardManager.class);
+        return km != null && km.isKeyguardSecure();
     }
 
     /**

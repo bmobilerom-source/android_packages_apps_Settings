@@ -151,7 +151,7 @@
     -->
 
     <com.android.settings.widget.HomepagePreference
-        android:fragment="com.bmobile.fragments.SecurityPrivacyGrid"
+        android:fragment="com.bmobile.fragments.YrSecurityPrivacyGrid"
         android:icon="@drawable/ic_settings_security_filled"
         android:key="top_level_security"
         android:order="-50"

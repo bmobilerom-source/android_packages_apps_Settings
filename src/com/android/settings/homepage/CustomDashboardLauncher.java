@@ -87,6 +87,24 @@ public final class CustomDashboardLauncher {
     }
 
     /**
+     * Parent top-level homepage: style id 0 ({@code top_level_settings.xml}), labeled
+     * {@link com.android.settings.R.string#dashboard_style_top_level_settings} ("Parent").
+     */
+    public static final int PARENT_DASHBOARD_STYLE = 0;
+
+    /**
+     * Opens the Parent Settings homepage (dashboard style 0) and clears the sub-settings stack.
+     */
+    public static void launchParentDashboard(@Nullable Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        DashboardSystemKeys.putDashboardStyle(
+                activity.getContentResolver(), PARENT_DASHBOARD_STYLE);
+        reopenSettingsHome(activity);
+    }
+
+    /**
      * After changing style inside Custom Dashboard, reopen Settings home so the new layout applies.
      */
     public static void reopenSettingsHome(@Nullable Activity activity) {

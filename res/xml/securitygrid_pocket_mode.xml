@@ -29,34 +29,39 @@
         android:title="@string/securitygrid_pocket_lock_title"
         android:summary="@string/securitygrid_pocket_lock_summary"
         android:defaultValue="false"
-        android:order="0" />
+        android:order="0"
+        settings:layout="@layout/adaptive_preference_card_top_switch" />
 
     <com.android.settingslib.RestrictedSwitchPreference
         android:key="always_on_pocket_mode"
         android:title="@string/securitygrid_pocket_always_on_title"
         android:summary="@string/securitygrid_pocket_always_on_summary"
         android:defaultValue="false"
-        android:order="1" />
+        android:order="1"
+        settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
     <com.android.settingslib.RestrictedSwitchPreference
         android:key="pocket_mode_disable_dt2w"
         android:title="@string/securitygrid_pocket_disable_dt2w_title"
         android:summary="@string/securitygrid_pocket_disable_dt2w_summary"
         android:defaultValue="true"
-        android:order="2" />
+        android:order="2"
+        settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
     <com.android.settingslib.RestrictedSwitchPreference
         android:key="pocket_mode_disable_fingerprint"
         android:title="@string/securitygrid_pocket_disable_fingerprint_title"
         android:summary="@string/securitygrid_pocket_disable_fingerprint_summary"
         android:defaultValue="true"
-        android:order="3" />
+        android:order="3"
+        settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
     <com.android.settingslib.RestrictedSwitchPreference
         android:key="pocket_mode_disable_lift_to_wake"
         android:title="@string/securitygrid_pocket_disable_lift_title"
         android:summary="@string/securitygrid_pocket_disable_lift_summary"
         android:defaultValue="true"
-        android:order="4" />
+        android:order="4"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch" />
 
 </PreferenceScreen>
