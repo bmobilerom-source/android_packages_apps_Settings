@@ -11,9 +11,44 @@
         <item>@string/default_system_animation_style</item>
         <item>@string/pie_system_animation_style</item>
         <item>@string/scale_system_animation_style</item>
+        <item>@string/ios_system_animation_style</item>
+        <item>@string/fade_system_animation_style</item>
+        <item>@string/zoom_system_animation_style</item>
+        <item>@string/instant_system_animation_style</item>
+        <item>@string/legacy_system_animation_style</item>
     </string-array>
 
     <string-array name="system_animation_styles_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+
+    <string-array name="screen_off_animation_styles_entries">
+        <item>@string/screen_off_animation_stock</item>
+        <item>@string/screen_off_animation_slow</item>
+        <item>@string/screen_off_animation_fast</item>
+    </string-array>
+
+    <string-array name="screen_off_animation_styles_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <!-- TODO(dev): QS tile animation arrays — pref hidden in display_customizations3.xml until UX is finalized. -->
+    <string-array name="qs_tile_animation_styles_entries">
+        <item>@string/qs_tile_animation_stock</item>
+        <item>@string/qs_tile_animation_minimal</item>
+        <item>@string/qs_tile_animation_bounce</item>
+    </string-array>
+
+    <string-array name="qs_tile_animation_styles_values" translatable="false">
         <item>0</item>
         <item>1</item>
         <item>2</item>

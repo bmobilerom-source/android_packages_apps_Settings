@@ -21,6 +21,11 @@
     <string name="default_system_animation_style">Stock</string>
     <string name="pie_system_animation_style">Slide up (Pie)</string>
     <string name="scale_system_animation_style">Scale &amp; slide</string>
+    <string name="ios_system_animation_style">iOS slide</string>
+    <string name="fade_system_animation_style">Fade</string>
+    <string name="zoom_system_animation_style">Zoom</string>
+    <string name="instant_system_animation_style">Instant</string>
+    <string name="legacy_system_animation_style">Legacy rotate</string>
 
     <!-- Animation settings page -->
     <string name="animation_style_category">Transition style</string>
@@ -34,4 +39,19 @@
     <string name="animation_scale_double">2×</string>
     <string name="animation_scale_five">5×</string>
     <string name="animation_scale_ten">10×</string>
+
+    <!-- SystemUI animation effects (crDroid / Pixel-inspired) -->
+    <string name="animation_effects_category">System effects</string>
+    <string name="charging_animation_title">Charging animation</string>
+    <string name="charging_animation_summary">Show wireless charging ripple when plugged in</string>
+    <string name="screen_off_animation_style_title">Screen-off animation</string>
+    <string name="screen_off_animation_style_summary">How the display fades when the screen turns off</string>
+    <string name="screen_off_animation_stock">Stock</string>
+    <string name="screen_off_animation_slow">Slow fade</string>
+    <string name="screen_off_animation_fast">Fast fade</string>
+    <string name="qs_tile_animation_style_title">QS tile animation</string>
+    <string name="qs_tile_animation_style_summary">Quick Settings tile press feedback</string>
+    <string name="qs_tile_animation_stock">Stock bounce</string>
+    <string name="qs_tile_animation_minimal">Minimal</string>
+    <string name="qs_tile_animation_bounce">Extra bounce</string>
 </resources>

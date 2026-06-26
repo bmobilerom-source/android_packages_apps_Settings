@@ -80,4 +80,38 @@
             settings:layout="@layout/adaptive_preference_card_bottom" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="animation_effects_category"
+        android:title="@string/animation_effects_category">
+
+        <SwitchPreferenceCompat
+            android:key="charging_animation_enabled"
+            android:title="@string/charging_animation_title"
+            android:summary="@string/charging_animation_summary"
+            android:defaultValue="true"
+            settings:layout="@layout/adaptive_preference_card_top" />
+
+        <ListPreference
+            android:key="screen_off_animation_style"
+            android:title="@string/screen_off_animation_style_title"
+            android:entries="@array/screen_off_animation_styles_entries"
+            android:entryValues="@array/screen_off_animation_styles_values"
+            android:defaultValue="0"
+            android:summary="%s"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
+
+        <!-- TODO(dev): QS tile press animation — re-enable when tile physics UX is finalized.
+             Wiring exists: Settings key qs_tile_animation_style,
+             QsTileAnimationStyleController, SystemAnimationEffects + QSTileAdvancedPhysicsHandler.
+        <ListPreference
+            android:key="qs_tile_animation_style"
+            android:title="@string/qs_tile_animation_style_title"
+            android:entries="@array/qs_tile_animation_styles_entries"
+            android:entryValues="@array/qs_tile_animation_styles_values"
+            android:defaultValue="0"
+            android:summary="%s"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
+        -->
+    </PreferenceCategory>
+
 </PreferenceScreen>
