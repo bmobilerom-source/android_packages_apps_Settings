@@ -13,6 +13,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 
 /** YR-branded dashboard picker (YR Study, YR School, YR Social, YR Expressive). */
 public class YrCustomDashboardSettings extends BrandDashboardSettings {
@@ -81,5 +82,10 @@ public class YrCustomDashboardSettings extends BrandDashboardSettings {
     @Override
     protected String getDisplayPageGridFragmentClass() {
         return "com.bmobile.fragments.YrDisplayPageGrid";
+    }
+
+    @Override
+    protected String getSystemGridFragmentClass() {
+        return RestrictedDashboardContentHelper.YR_SYSTEM_GRID_FRAGMENT;
     }
 }

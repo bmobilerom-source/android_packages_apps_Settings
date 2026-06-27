@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 
 import com.android.settings.R;
 import com.android.settings.homepage.DashboardStyleHelper;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 
 /** BMobile-branded dashboard picker (Kathaleya, Cards, Home, Expressive, Icons, DynamicTabs, Neo). */
 public class BMobileDashboardSettings extends BrandDashboardSettings {
@@ -48,5 +49,10 @@ public class BMobileDashboardSettings extends BrandDashboardSettings {
     @Override
     protected String getDisplayPageGridFragmentClass() {
         return "com.bmobile.fragments.BmobileDisplayPageGrid";
+    }
+
+    @Override
+    protected String getSystemGridFragmentClass() {
+        return RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT;
     }
 }

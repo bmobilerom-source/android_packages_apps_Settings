@@ -94,10 +94,6 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
 
     private static final String FRAGMENT_NETWORK =
             "com.android.settings.network.NetworkDashboardFragment";
-    private static final String FRAGMENT_DISPLAY_PAGE_GRID =
-            "com.bmobile.fragments.DisplayPageGrid";
-    private static final String FRAGMENT_SYSTEM =
-            RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT;
 
     private static final String KEY_AFTERLABS_TAB_STRIP = "afterlabs_tab_strip";
     private static final String SAVE_AFTERLABS_TAB_INDEX = "afterlabs_tab_index";
@@ -341,8 +337,11 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
 
                     @Override
                     public void onSystemSelected() {
+                        final int style = DashboardStyleHelper.getDashboardStyle(requireContext());
+                        final String systemFragment =
+                                DashboardStyleHelper.getBrandSystemGridFragmentClass(style);
                         launchTopLevelPage(TopLevelDashboardBottomBarHelper.KEY_SYSTEM,
-                                FRAGMENT_SYSTEM, R.string.header_category_system);
+                                systemFragment, R.string.header_category_system);
                     }
 
                     @Override
@@ -1082,7 +1081,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.header_category_system,
                     R.string.system_dashboard_summary,
-                    RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
+                    DashboardStyleHelper.getBrandSystemGridFragmentClass(BMOBILE_EXPRESSIVE_STYLE),
                     R.drawable.ic_settings_system_dashboard_filled));
             
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
@@ -1254,6 +1253,11 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 R.string.location_settings_loading_app_permission_stats,
                 "com.android.settings.location.LocationSettings",
                 R.drawable.ic_settings_location_filled));
+        items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
+                R.string.header_category_system,
+                R.string.system_dashboard_summary,
+                DashboardStyleHelper.getBrandSystemGridFragmentClass(YR_EXPRESSIVE_STYLE),
+                R.drawable.ic_settings_system_dashboard_filled));
     }
 
     /**
@@ -1505,7 +1509,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.header_category_system,
                     R.string.system_dashboard_summary,
-                    RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
+                    DashboardStyleHelper.getBrandSystemGridFragmentClass(FUN_DISPLAY_STYLE),
                     R.drawable.ic_settings_system_dashboard_filled));
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.power_usage_summary_title,
@@ -1540,7 +1544,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         final int type = com.bmobile.fragments.FunDisplaySettingsAdapter.CARD_TYPE_STANDARD;
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.header_category_system, R.string.system_dashboard_summary,
-                RestrictedDashboardContentHelper.YR_SYSTEM_GRID_FRAGMENT,
+                DashboardStyleHelper.getBrandSystemGridFragmentClass(AFTERLABS_GRID_STYLE),
                 R.drawable.ic_settings_system_dashboard_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.network_dashboard_title, R.string.summary_placeholder,

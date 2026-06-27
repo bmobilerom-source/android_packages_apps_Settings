@@ -31,8 +31,7 @@
         android:summary="@string/bmobile_ad_services_summary"
         settings:controller="com.bmobile.fragments.AdServicesPreferenceController"
         settings:layout="@layout/adaptive_preference_card_middle" />
-  
-           <!-- Enhanced Location Privacy & Status -->
+
         <Preference
             android:key="enhanced_location_features"
             android:title="@string/location_privacy_dashboard_title"
@@ -41,12 +40,29 @@
             android:order="4"
             settings:layout="@layout/adaptive_preference_card_middle"
             android:fragment="com.android.settings.location.BLocationSettings"/>
+    <PreferenceCategory
+        android:key="bmobile_safealert_category"
+        android:title="@string/bmobile_safealert_category"
+        android:order="200">
+        <Preference
+            android:key="bmobile_safealert_sos_mode"
+            android:title="@string/bmobile_safealert_sos_mode_title"
+            android:summary="@string/bmobile_safealert_sos_mode_summary"
+            settings:controller="com.bmobile.fragments.SafeAlertTestPreferenceController"
+            settings:layout="@layout/adaptive_preference_card_middle" />
+        <Preference
+            android:key="bmobile_safealert_settings"
+            android:title="@string/bmobile_safealert_settings_title"
+            android:summary="@string/bmobile_safealert_settings_summary"
+            settings:controller="com.bmobile.fragments.SafeAlertTestPreferenceController"
+            settings:layout="@layout/adaptive_preference_card_middle" />
+    </PreferenceCategory>
     <Preference
         android:key="dav"
         android:title="@string/dav_title"
         android:summary="@string/dav_summary"
         android:order="220"
-        settings:layout="@layout/system_features_preference_card">
+        settings:layout="@layout/adaptive_preference_card_bottom">
             <intent
                 android:action="android.intent.action.MAIN"
                 android:targetPackage="at.bitfire.davdroid"
