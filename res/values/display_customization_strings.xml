@@ -119,6 +119,8 @@
     <string name="lockscreen_clock_tagline_dialog_title">Edit clock tagline</string>
     <string name="lockscreen_clock_tagline_default">LineageOS</string>
 
+    <string name="active_edge_title">Active Edge</string>
+
     <string name="lockscreen_device_controls_title">Device controls</string>
     <string name="display_customization_device_controls_off">Not shown on lock screen</string>
     <string name="device_controls_page_summary_no_feature">Gestures, shortcuts, and rotation</string>

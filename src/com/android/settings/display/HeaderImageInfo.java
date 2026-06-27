@@ -18,6 +18,10 @@ package com.android.settings.display;
 
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 
@@ -26,6 +30,7 @@ import android.util.Log;
  */
 public class HeaderImageInfo {
     private static final String TAG = "HeaderImageInfo";
+    private static final int DEFAULT_THUMBNAIL_WIDTH_PX = 200;
 
     private final String mName;
     private final String mPackageName;
@@ -33,6 +38,7 @@ public class HeaderImageInfo {
     private final String mUri;
     private final boolean mIsCustom;
     private Drawable mCachedDrawable;
+    private int mCachedTargetWidthPx;
 
     public HeaderImageInfo(String name, String packageName, int drawableResId, String uri,
             boolean isCustom) {
@@ -47,8 +53,15 @@ public class HeaderImageInfo {
         return mName;
     }
 
-    public Drawable getThumbnail(Context context) {
-        if (mCachedDrawable != null) {
+    /**
+     * Returns a downsampled thumbnail suitable for grid cells. Full-resolution assets are
+     * decoded with {@link BitmapFactory.Options#inSampleSize} to reduce memory and scroll jank.
+     */
+    public Drawable getThumbnail(Context context, int targetWidthPx) {
+        if (targetWidthPx <= 0) {
+            targetWidthPx = DEFAULT_THUMBNAIL_WIDTH_PX;
+        }
+        if (mCachedDrawable != null && mCachedTargetWidthPx == targetWidthPx) {
             return mCachedDrawable;
         }
         if (mDrawableResId == 0) {
@@ -56,14 +69,38 @@ public class HeaderImageInfo {
         }
         try {
             final PackageManager pm = context.getPackageManager();
-            final Drawable drawable = pm.getResourcesForApplication(mPackageName)
-                    .getDrawable(mDrawableResId, null);
-            mCachedDrawable = drawable;
-            return drawable;
+            final Resources res = pm.getResourcesForApplication(mPackageName);
+            final BitmapFactory.Options boundsOpts = new BitmapFactory.Options();
+            boundsOpts.inJustDecodeBounds = true;
+            BitmapFactory.decodeResource(res, mDrawableResId, boundsOpts);
+
+            final BitmapFactory.Options decodeOpts = new BitmapFactory.Options();
+            decodeOpts.inSampleSize = calculateInSampleSize(
+                    boundsOpts.outWidth, boundsOpts.outHeight, targetWidthPx);
+            decodeOpts.inPreferredConfig = Bitmap.Config.RGB_565;
+
+            final Bitmap bitmap = BitmapFactory.decodeResource(res, mDrawableResId, decodeOpts);
+            if (bitmap == null) {
+                return null;
+            }
+            mCachedDrawable = new BitmapDrawable(context.getResources(), bitmap);
+            mCachedTargetWidthPx = targetWidthPx;
+            return mCachedDrawable;
         } catch (Exception e) {
             Log.w(TAG, "Failed to load thumbnail: " + mPackageName + " resId=" + mDrawableResId, e);
             return null;
         }
+    }
+
+    private static int calculateInSampleSize(int width, int height, int reqWidth) {
+        int inSampleSize = 1;
+        if (width > reqWidth) {
+            final int halfWidth = width / 2;
+            while (halfWidth / inSampleSize >= reqWidth) {
+                inSampleSize *= 2;
+            }
+        }
+        return inSampleSize;
     }
 
     public String getUri() {

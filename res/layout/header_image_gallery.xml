@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="?android:attr/colorBackground">
+    android:background="?android:attr/colorBackground"
+    android:clipChildren="true">
 
     <!-- Toolbar -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/gallery_toolbar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="16dp"
-        android:background="?android:attr/colorPrimary">
+        android:background="?android:attr/colorPrimary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:layout_width="0dp"
@@ -33,13 +39,18 @@
 
     </LinearLayout>
 
-    <!-- Preview Section -->
+    <!-- Fixed preview strip — stays above the scrolling grid -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/preview_section"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp"
-        android:background="?android:attr/colorBackground">
+        android:background="?android:attr/colorBackground"
+        android:elevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gallery_toolbar">
 
         <TextView
             android:layout_width="wrap_content"
@@ -66,26 +77,18 @@
 
     </LinearLayout>
 
-    <!-- Image Grid -->
-    <com.android.settings.display.HeaderImageGridRecyclerView
-        android:id="@+id/image_grid"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp"
-        android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:scrollbars="vertical"
-        android:scrollbarStyle="outsideOverlay"
-        android:nestedScrollingEnabled="true" />
-
     <!-- Bottom Buttons -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/gallery_buttons"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="16dp"
-        android:background="?android:attr/colorBackground">
+        android:background="?android:attr/colorBackground"
+        android:elevation="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <Button
             android:id="@+id/btn_none"
@@ -109,4 +112,21 @@
 
     </LinearLayout>
 
-</LinearLayout>
+    <!-- Image Grid — clipped to the region below preview, above buttons -->
+    <com.android.settings.display.HeaderImageGridRecyclerView
+        android:id="@+id/image_grid"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="16dp"
+        android:clipToPadding="true"
+        android:clipChildren="true"
+        android:overScrollMode="never"
+        android:scrollbars="vertical"
+        android:scrollbarStyle="insideOverlay"
+        android:nestedScrollingEnabled="true"
+        app:layout_constraintBottom_toTopOf="@id/gallery_buttons"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/preview_section" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

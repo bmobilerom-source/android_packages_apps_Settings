@@ -35,11 +35,13 @@ import java.util.List;
 public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.ViewHolder> {
 
     private static final Object PAYLOAD_SELECTION = new Object();
+    private static final int GRID_SPAN_COUNT = 3;
 
     private final Context mContext;
     private final List<HeaderImageInfo> mImages;
     private final OnImageSelectedListener mListener;
     private int mSelectedPosition = -1;
+    private int mThumbnailTargetWidthPx;
 
     public interface OnImageSelectedListener {
         void onImageSelected(HeaderImageInfo imageInfo, int position);
@@ -50,6 +52,10 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
         mContext = context;
         mImages = images;
         mListener = listener;
+    }
+
+    public void setThumbnailTargetWidthPx(int targetWidthPx) {
+        mThumbnailTargetWidthPx = targetWidthPx;
     }
 
     @NonNull
@@ -72,7 +78,8 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         HeaderImageInfo imageInfo = mImages.get(position);
-        holder.thumbnailView.setImageDrawable(imageInfo.getThumbnail(mContext));
+        final int targetWidth = resolveThumbnailTargetWidth(holder.itemView);
+        holder.thumbnailView.setImageDrawable(imageInfo.getThumbnail(mContext, targetWidth));
         holder.updateSelection(position == mSelectedPosition);
     }
 
@@ -84,6 +91,12 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
             return;
         }
         onBindViewHolder(holder, position);
+    }
+
+    @Override
+    public void onViewRecycled(@NonNull ViewHolder holder) {
+        holder.thumbnailView.setImageDrawable(null);
+        super.onViewRecycled(holder);
     }
 
     @Override
@@ -104,6 +117,17 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
 
     public int getSelectedPosition() {
         return mSelectedPosition;
+    }
+
+    private int resolveThumbnailTargetWidth(@NonNull View itemView) {
+        if (mThumbnailTargetWidthPx > 0) {
+            return mThumbnailTargetWidthPx;
+        }
+        final View parent = (View) itemView.getParent();
+        if (parent != null && parent.getWidth() > 0) {
+            return parent.getWidth() / GRID_SPAN_COUNT;
+        }
+        return itemView.getResources().getDisplayMetrics().widthPixels / GRID_SPAN_COUNT;
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

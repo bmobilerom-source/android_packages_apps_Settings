@@ -26,7 +26,6 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 
@@ -50,6 +49,113 @@ public class HeaderImageGalleryActivity extends Activity {
     private static final String TAG = "HeaderImageGalleryActivity";
     private static final String SYSUI_PACKAGE_NAME = "com.android.systemui";
     private static final int MAX_HEADER_IMAGES = 200;
+    private static final int GRID_SPAN_COUNT = 3;
+
+    /** Unicorn pack (qs_header_image_101..130). */
+    private static final String[] UNICORN_HEADER_TITLES = {
+            "Unicorn · Vaporwave Flight",
+            "Unicorn · Float Reflection",
+            "Unicorn · Pool Inflatable",
+            "Unicorn · LEGO Pink",
+            "Unicorn · LEGO Classic",
+            "Unicorn · Ceramic Gold",
+            "Unicorn · Yellow Horn",
+            "Unicorn · Golden Statue",
+            "Unicorn · Keyboard Performer",
+            "Unicorn · Hat Walk",
+            "Unicorn · Float on Water",
+            "Unicorn · Pool Center",
+            "Unicorn · Teal Floater",
+            "Unicorn · Rainbow Cake",
+            "Unicorn · Pink Cake",
+            "Unicorn · Horse Cake",
+            "Unicorn · Happy Sign",
+            "Unicorn · Lollipops",
+            "Unicorn · Cloud Cake",
+            "Unicorn · Rainbow Dash",
+            "Unicorn · Neon Sign",
+            "Unicorn · Pink Plush",
+            "Unicorn · Balloons",
+            "Unicorn · MLP Plush",
+            "Unicorn · Pastel Bubbles",
+            "Unicorn · Rainbow Gradient",
+            "Unicorn · Ice Cream",
+            "Unicorn · Horses Cake",
+            "Unicorn · Desserts",
+            "Unicorn · Toy Shop",
+    };
+
+    /** Mixed pack (qs_header_image_131..150). */
+    private static final String[] MIXED_HEADER_TITLES = {
+            "Aurora Ocean",
+            "Aurora Mountains",
+            "Aurora Waterfall",
+            "Coastal City",
+            "Night Mountain",
+            "Twilight Peak",
+            "City Lights",
+            "Blue Nebula",
+            "Desert Dunes",
+            "Ocean Horizon",
+            "Forest Path",
+            "Jungle Falls",
+            "Morning Mist",
+            "Tokyo Street",
+            "Beach Sunset",
+            "Northern Lights",
+            "Sunset Pier",
+            "Minimal Gradient",
+            "Lake Mirror",
+            "Aurora Lights",
+    };
+
+    /** Pack 3 (qs_header_image_151..170). */
+    private static final String[] PACK3_HEADER_TITLES = {
+            "Cherry Blossom Night",
+            "Neon Rain",
+            "Coffee Shop Neon",
+            "Modern Office",
+            "Seoul Night Street",
+            "Snow Mountain",
+            "Galaxy",
+            "Wildflowers",
+            "Bamboo Grove",
+            "Cozy Desk",
+            "Autumn Road",
+            "Starry Camp",
+            "Pink Sky",
+            "Green Hills",
+            "Coastal Road",
+            "Fluid Abstract",
+            "Chinese Lantern",
+            "Rain Window",
+            "Golden Wheat",
+            "Neon Alley",
+    };
+
+    /** UK pack (qs_header_image_171..190). */
+    private static final String[] UK_HEADER_TITLES = {
+            "UK · London Skyline",
+            "UK · Tower Bridge Night",
+            "UK · London Eye",
+            "UK · Red Bus & Big Ben",
+            "UK · Westminster Bus",
+            "UK · Oxford Street",
+            "UK · Classic Red Bus",
+            "UK · Stonehenge",
+            "UK · Edinburgh",
+            "UK · Scottish Highlands",
+            "UK · Oxford University",
+            "UK · Bath",
+            "UK · Cotswolds",
+            "UK · York Minster",
+            "UK · Giant's Causeway",
+            "UK · Lake District",
+            "UK · Cornwall Coast",
+            "UK · Snowdonia",
+            "UK · British Pub",
+            "UK · English Forest",
+    };
 
     private RecyclerView mRecyclerView;
     private HeaderImageAdapter mAdapter;
@@ -67,20 +173,21 @@ public class HeaderImageGalleryActivity extends Activity {
         mPreviewImage = findViewById(R.id.preview_image);
         mRecyclerView = findViewById(R.id.image_grid);
 
-        final GridLayoutManager layoutManager = new GridLayoutManager(this, 3);
+        final GridLayoutManager layoutManager = new GridLayoutManager(this, GRID_SPAN_COUNT);
         layoutManager.setInitialPrefetchItemCount(6);
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setHasFixedSize(true);
-        mRecyclerView.setItemViewCacheSize(24);
+        mRecyclerView.setItemViewCacheSize(12);
         if (mRecyclerView.getItemAnimator() instanceof SimpleItemAnimator animator) {
             animator.setSupportsChangeAnimations(false);
             animator.setChangeDuration(0);
         }
 
         mImages = loadHeaderImages();
-        preloadThumbnails();
         mAdapter = new HeaderImageAdapter(this, mImages, this::onImageSelected);
         mRecyclerView.setAdapter(mAdapter);
+
+        mRecyclerView.post(this::onGridLayoutReady);
 
         Button applyButton = findViewById(R.id.btn_apply);
         Button cancelButton = findViewById(R.id.btn_cancel);
@@ -92,6 +199,17 @@ public class HeaderImageGalleryActivity extends Activity {
 
         updateSelectionFromSettings();
         updatePreview();
+    }
+
+    private void onGridLayoutReady() {
+        final int gridWidth = mRecyclerView.getWidth()
+                - mRecyclerView.getPaddingLeft()
+                - mRecyclerView.getPaddingRight();
+        final int targetWidthPx = gridWidth > 0
+                ? gridWidth / GRID_SPAN_COUNT
+                : getResources().getDisplayMetrics().widthPixels / GRID_SPAN_COUNT;
+        mAdapter.setThumbnailTargetWidthPx(targetWidthPx);
+        preloadThumbnails(targetWidthPx);
     }
 
     private void onImageSelected(HeaderImageInfo imageInfo, int position) {
@@ -183,7 +301,7 @@ public class HeaderImageGalleryActivity extends Activity {
                 }
                 // This URI format matches what StaticHeaderProvider expects ("pkg/name").
                 final String uri = SYSUI_PACKAGE_NAME + "/" + drawableName;
-                images.add(new HeaderImageInfo("Header " + i, SYSUI_PACKAGE_NAME, resId, uri, false));
+                images.add(new HeaderImageInfo(titleForIndex(i), SYSUI_PACKAGE_NAME, resId, uri, false));
             }
         } catch (Exception e) {
             Log.e(TAG, "Failed to load SystemUI header images", e);
@@ -195,10 +313,26 @@ public class HeaderImageGalleryActivity extends Activity {
         return images;
     }
 
-    private void preloadThumbnails() {
-        final ExecutorService executor = Executors.newFixedThreadPool(4);
+    private static String titleForIndex(int index) {
+        if (index >= 101 && index <= 130) {
+            return UNICORN_HEADER_TITLES[index - 101];
+        }
+        if (index >= 131 && index <= 150) {
+            return MIXED_HEADER_TITLES[index - 131];
+        }
+        if (index >= 151 && index <= 170) {
+            return PACK3_HEADER_TITLES[index - 151];
+        }
+        if (index >= 171 && index <= 190) {
+            return UK_HEADER_TITLES[index - 171];
+        }
+        return "Header " + index;
+    }
+
+    private void preloadThumbnails(int targetWidthPx) {
+        final ExecutorService executor = Executors.newFixedThreadPool(2);
         for (HeaderImageInfo image : mImages) {
-            executor.execute(() -> image.getThumbnail(getApplicationContext()));
+            executor.execute(() -> image.getThumbnail(getApplicationContext(), targetWidthPx));
         }
         executor.shutdown();
     }

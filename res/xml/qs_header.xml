@@ -70,7 +70,8 @@
             android:defaultValue="142"
             android:min="80"
             android:max="260"
-            android:order="0" />
+            android:order="0"
+            settings:layout="@layout/adaptive_preference_card_seekbar" />
 
         <!-- Developer: shadow fade hidden until QS header fade UX is finalized.
         <com.android.settings.widget.SeekBarPreference
