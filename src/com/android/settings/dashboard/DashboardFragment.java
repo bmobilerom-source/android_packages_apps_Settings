@@ -566,6 +566,7 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
                 preference.setVisible(available);
             }
         }
+        applyAdaptivePreferenceCards();
     }
 
     @VisibleForTesting
@@ -594,6 +595,7 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
                 }
             }
         }
+        applyAdaptivePreferenceCards();
     }
 
     /**

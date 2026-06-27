@@ -2,17 +2,17 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item android:id="@android:id/background">
-        <shape android:tint="?android:attr/colorAccent" >
-            <solid android:color="#33FFFFFF"/>
-            <size android:height="54dp"/>
+        <shape>
+            <solid android:color="?android:attr/colorControlNormal" />
+            <size android:height="54dp" />
             <corners android:radius="@dimen/dot_pref_radius" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
         <scale android:scaleWidth="100%">
-            <shape android:tint="?android:attr/colorAccent" >
-                <solid android:color="#99FFFFFF"/>
-                <size android:height="54dp"/>
+            <shape>
+                <solid android:color="?android:attr/colorAccent" />
+                <size android:height="54dp" />
                 <corners android:radius="@dimen/dot_pref_radius" />
             </shape>
         </scale>

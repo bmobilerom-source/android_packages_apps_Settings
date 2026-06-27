@@ -29,10 +29,15 @@ import android.util.AttributeSet;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.SeekBar;
+
+import com.android.settings.R;
 import android.widget.SeekBar.OnSeekBarChangeListener;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.PreferenceViewHolder;
 
@@ -67,6 +72,9 @@ public class SeekBarPreference extends RestrictedPreference
     private CharSequence mSeekBarStateDescription;
     private OnSeekBarChangeListener mOnSeekBarChangeListener;
 
+    private static final String EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED =
+            "seekbar_adaptive_layout_repair_attempted";
+
     public SeekBarPreference(
             Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -78,11 +86,20 @@ public class SeekBarPreference extends RestrictedPreference
         a.recycle();
 
         a = context.obtainStyledAttributes(attrs,
-                com.android.internal.R.styleable.SeekBarPreference, defStyleAttr, defStyleRes);
-        final int layoutResId = a.getResourceId(
-                com.android.internal.R.styleable.SeekBarPreference_layout,
-                com.android.internal.R.layout.preference_widget_seekbar);
+                androidx.preference.R.styleable.Preference, defStyleAttr, defStyleRes);
+        int layoutResId = a.getResourceId(
+                androidx.preference.R.styleable.Preference_layout, 0);
         a.recycle();
+        if (layoutResId == 0) {
+            a = context.obtainStyledAttributes(attrs,
+                    com.android.internal.R.styleable.SeekBarPreference, defStyleAttr, defStyleRes);
+            layoutResId = a.getResourceId(
+                    com.android.internal.R.styleable.SeekBarPreference_layout, 0);
+            a.recycle();
+        }
+        if (layoutResId == 0) {
+            layoutResId = com.android.internal.R.layout.preference_widget_seekbar;
+        }
 
         setSelectable(false);
 
@@ -125,13 +142,45 @@ public class SeekBarPreference extends RestrictedPreference
         }
     }
 
+    /** Ensures adaptive card seekbar layout is used (safe to call from fragment/controller setup). */
+    public static void applyAdaptiveCardLayout(@Nullable SeekBarPreference preference) {
+        if (preference != null) {
+            preference.setLayoutResource(R.layout.adaptive_preference_card_seekbar);
+        }
+    }
+
     @Override
     public void onBindViewHolder(PreferenceViewHolder view) {
+        if (AdaptivePreferenceCardHelper.ensureSeekBarCardLayout(this)) {
+            notifyChanged();
+            return;
+        }
         super.onBindViewHolder(view);
+        // SeekBarPreference extends TwoTargetPreference, which hides widget_frame when there is no
+        // second target. Adaptive seekbar card layouts host the bar inside widget_frame.
+        final View widgetFrame = view.itemView.findViewById(android.R.id.widget_frame);
+        if (widgetFrame != null) {
+            widgetFrame.setVisibility(View.VISIBLE);
+        }
+        final View twoTargetDivider = view.itemView.findViewById(
+                com.android.settingslib.widget.preference.twotarget.R.id.two_target_divider);
+        if (twoTargetDivider != null) {
+            twoTargetDivider.setVisibility(View.GONE);
+        }
         view.itemView.setOnKeyListener(this);
         view.itemView.setOnHoverListener(this);
-        mSeekBar = (SeekBar) view.findViewById(
-                com.android.internal.R.id.seekbar);
+        if (!ensureSeekBar(view)) {
+            if (!getExtras().getBoolean(EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED, false)
+                    && getLayoutResource() != R.layout.adaptive_preference_card_seekbar) {
+                getExtras().putBoolean(EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED, true);
+                setLayoutResource(R.layout.adaptive_preference_card_seekbar);
+                notifyChanged();
+            }
+            return;
+        }
+        AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(view.itemView, mSeekBar);
+        getExtras().remove(EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED);
+        mSeekBar.setVisibility(View.VISIBLE);
         mSeekBar.setOnSeekBarChangeListener(this);
         mSeekBar.setMax(mMax);
         mSeekBar.setMin(mMin);
@@ -180,6 +229,42 @@ public class SeekBarPreference extends RestrictedPreference
         });
     }
 
+    /**
+     * Resolves the row seekbar from the platform id, adaptive card id, or inflates one into
+     * {@link android.R.id#widget_frame} when custom card layouts omit the platform id.
+     */
+    private boolean ensureSeekBar(@NonNull PreferenceViewHolder view) {
+        mSeekBar = view.itemView.findViewById(com.android.internal.R.id.seekbar);
+        if (mSeekBar == null) {
+            mSeekBar = view.itemView.findViewById(R.id.adaptive_preference_seekbar);
+        }
+        if (mSeekBar == null) {
+            final View seekbarFrame = view.itemView.findViewById(R.id.seekbar_frame);
+            if (seekbarFrame != null) {
+                mSeekBar = seekbarFrame.findViewById(com.android.internal.R.id.seekbar);
+            }
+        }
+        if (mSeekBar != null) {
+            return true;
+        }
+        final View widgetFrame = view.itemView.findViewById(android.R.id.widget_frame);
+        if (!(widgetFrame instanceof ViewGroup group)) {
+            return false;
+        }
+        for (int i = group.getChildCount() - 1; i >= 0; i--) {
+            final View child = group.getChildAt(i);
+            if (child instanceof SeekBar) {
+                mSeekBar = (SeekBar) child;
+                return true;
+            }
+        }
+        mSeekBar = new DefaultIndicatorSeekBar(view.itemView.getContext());
+        mSeekBar.setId(R.id.adaptive_preference_seekbar);
+        group.addView(mSeekBar, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return true;
+    }
+
     @Override
     protected void onSetInitialValue(boolean restoreValue, Object defaultValue) {
         setProgress(restoreValue ? getPersistedInt(mProgress)
@@ -197,7 +282,13 @@ public class SeekBarPreference extends RestrictedPreference
             return false;
         }
 
-        SeekBar seekBar = (SeekBar) v.findViewById(com.android.internal.R.id.seekbar);
+        SeekBar seekBar = mSeekBar;
+        if (seekBar == null) {
+            seekBar = (SeekBar) v.findViewById(com.android.internal.R.id.seekbar);
+        }
+        if (seekBar == null) {
+            seekBar = (SeekBar) v.findViewById(R.id.adaptive_preference_seekbar);
+        }
         if (seekBar == null) {
             return false;
         }

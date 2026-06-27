@@ -18,15 +18,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="15dp"
+    android:layout_marginHorizontal="@dimen/adaptive_preference_card_horizontal_margin"
     android:layout_marginVertical="4dp">
 
     <FrameLayout
         android:id="@+id/container"
-        android:background="@drawable/adaptive_preference_card_background"
-        android:clipToPadding="false"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clickable="false"
+        android:focusable="false"
+        android:background="@drawable/adaptive_preference_card_background"
         android:layout_marginTop="0dp"
         android:layout_marginBottom="0dp"
         android:layout_marginStart="0dp"
@@ -49,7 +50,7 @@
 
             <!-- Title -->
             <TextView
-                android:id="@android:id/title"
+                android:id="@*android:id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceListItem"
@@ -69,14 +70,25 @@
                 android:maxLines="4"
                 tools:text="Summary text goes here" />
 
-            <!-- Widget Frame - SeekBarPreference will add the SeekBar here programmatically -->
+            <!-- Widget Frame with embedded SeekBar (required by SeekBarPreference.onBindViewHolder) -->
             <LinearLayout
-                android:id="@android:id/widget_frame"
+                android:id="@*android:id/widget_frame"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:orientation="vertical"
-                android:gravity="center_vertical" />
+                android:gravity="center_vertical">
+
+                <com.android.settings.widget.DefaultIndicatorSeekBar
+                    android:id="@+id/adaptive_preference_seekbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:progressDrawable="@drawable/dot_perf_progress" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
