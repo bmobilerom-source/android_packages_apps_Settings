@@ -219,6 +219,7 @@ public abstract class RadioButtonPickerFragment extends SettingsPreferenceFragme
         if (mAppendStaticPreferences) {
             addStaticPreferences(screen);
         }
+        applyAdaptivePreferenceCards();
     }
 
     public SelectorWithWidgetPreference bindPreference(SelectorWithWidgetPreference pref,

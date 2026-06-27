@@ -28,12 +28,15 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.preference.DialogPreference;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.PreferenceViewHolder;
@@ -115,17 +118,108 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
         final Preference preference = getItem(position);
-        if (AdaptivePreferenceCardHelper.hasAdaptiveCardLayout(preference)) {
+        if (AdaptivePreferenceCardHelper.hasAdaptiveCardContainer(holder.itemView)) {
+            if (AdaptivePreferenceCardHelper.prefersDialogOnRowClick(preference)) {
+                bindDialogPreferenceCardRow(holder, preference);
+            } else if (AdaptivePreferenceCardHelper.shouldBindAdaptiveCardClickTarget(preference)) {
+                bindAdaptiveCardClickTarget(holder, preference);
+            } else {
+                normalizeAdaptiveCardTouches(holder, preference);
+            }
+        }
+        if (AdaptivePreferenceCardHelper.isSeekBarRowPreference(preference)) {
+            AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(
+                    holder.itemView,
+                    AdaptivePreferenceCardHelper.findSeekBarInRow(holder.itemView));
+        }
+        if (AdaptivePreferenceCardHelper.shouldSuppressExpressiveRowBackground(preference)) {
             holder.setDividerAllowedAbove(false);
             holder.setDividerAllowedBelow(false);
+            final View itemView = holder.itemView;
+            itemView.setBackgroundResource(0);
+            itemView.setPadding(0, 0, 0, 0);
         }
         updateBackground(holder, position);
+    }
+
+    /** Release the inner card surface so row/widgets keep touch handling. */
+    private static void normalizeAdaptiveCardTouches(
+            @NonNull PreferenceViewHolder holder, @Nullable Preference preference) {
+        final View itemView = holder.itemView;
+        AdaptivePreferenceCardHelper.releaseCardSurfaceTouchHandling(itemView);
+        if (preference == null) {
+            return;
+        }
+        if (AdaptivePreferenceCardHelper.prefersDirectWidgetInteraction(preference)) {
+            itemView.setClickable(false);
+            itemView.setLongClickable(false);
+        } else if (AdaptivePreferenceCardHelper.prefersDialogOnRowClick(preference)) {
+            final boolean selectable = preference.isSelectable() && preference.isEnabled();
+            itemView.setClickable(selectable);
+            itemView.setLongClickable(selectable);
+        }
+    }
+
+    /** Opens ListPreference / EditTextPreference dialogs from adaptive card rows. */
+    private static void bindDialogPreferenceCardRow(
+            @NonNull PreferenceViewHolder holder, @NonNull Preference preference) {
+        final View itemView = holder.itemView;
+        AdaptivePreferenceCardHelper.releaseCardSurfaceTouchHandling(itemView);
+        final boolean active = preference.isSelectable() && preference.isEnabled();
+        itemView.setClickable(active);
+        itemView.setLongClickable(active);
+
+        final Runnable openDialog = () ->
+                AdaptivePreferenceCardHelper.activateCardRowClick(preference, itemView);
+
+        itemView.setOnClickListener(v -> openDialog.run());
+
+        final View cardSurface = findCardSurface(itemView);
+        if (cardSurface != null) {
+            cardSurface.setClickable(active);
+            cardSurface.setFocusable(false);
+            cardSurface.setOnTouchListener(null);
+            cardSurface.setOnClickListener(v -> openDialog.run());
+        }
+    }
+
+    /**
+     * Ripple card surfaces on navigation / switch / system rows forward taps to the preference row.
+     * Widget areas (switch thumb, etc.) keep their own listeners.
+     */
+    private static void bindAdaptiveCardClickTarget(
+            @NonNull PreferenceViewHolder holder, @NonNull Preference preference) {
+        final View itemView = holder.itemView;
+        final View cardSurface = findCardSurface(itemView);
+        if (cardSurface == null) {
+            return;
+        }
+        cardSurface.setClickable(true);
+        cardSurface.setLongClickable(false);
+        cardSurface.setFocusable(false);
+        cardSurface.setOnTouchListener(null);
+        cardSurface.setOnClickListener(
+                v -> AdaptivePreferenceCardHelper.activateCardRowClick(preference, itemView));
+    }
+
+    @Nullable
+    private static View findCardSurface(@NonNull View itemView) {
+        View cardSurface = itemView.findViewById(R.id.container);
+        if (cardSurface == null && itemView instanceof ViewGroup group && group.getChildCount() > 0) {
+            cardSurface = group.getChildAt(0);
+        }
+        return cardSurface;
     }
 
     @VisibleForTesting
     void updateBackground(PreferenceViewHolder holder, int position) {
         View v = holder.itemView;
         Preference preference = getItem(position);
+        if (preference != null
+                && AdaptivePreferenceCardHelper.shouldSuppressExpressiveRowBackground(preference)) {
+            v.setBackgroundResource(0);
+            return;
+        }
         if (preference != null
                 && position == mHighlightPosition
                 && (mHighlightKey != null && TextUtils.equals(mHighlightKey, preference.getKey()))

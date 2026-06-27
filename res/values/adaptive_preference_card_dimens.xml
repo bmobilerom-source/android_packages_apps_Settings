@@ -5,6 +5,8 @@
 <resources>
     <!-- Pull middle and bottom cards up to hide seams between grouped rows. -->
     <dimen name="adaptive_preference_card_stack_overlap">-2dp</dimen>
+    <!-- Horizontal inset aligned with system warning / feature / intro cards. -->
+    <dimen name="adaptive_preference_card_horizontal_margin">16dp</dimen>
     <!-- Outer breathing room before the first card and after the last card in a group. -->
     <dimen name="adaptive_preference_card_group_margin">4dp</dimen>
     <!-- Tighter vertical padding where two cards meet inside a group. -->

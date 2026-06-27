@@ -26,6 +26,7 @@ import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.widget.SeekBarPreference;
 
 /** A slider preference that directly controls audio balance **/
@@ -42,15 +43,24 @@ public class BalanceSeekBarPreference extends SeekBarPreference {
                 com.android.settingslib.R.attr.preferenceStyle,
                 android.R.attr.preferenceStyle));
         mContext = context;
-        setLayoutResource(R.layout.preference_balance_slider);
     }
 
     @Override
     public void onBindViewHolder(PreferenceViewHolder view) {
         super.onBindViewHolder(view);
-        mSeekBar = (BalanceSeekBar) view.findViewById(com.android.internal.R.id.seekbar);
-        mIconView = (ImageView) view.findViewById(com.android.internal.R.id.icon);
-        init();
+        final android.widget.SeekBar seekBar =
+                AdaptivePreferenceCardHelper.findSeekBarInRow(view.itemView);
+        if (seekBar instanceof BalanceSeekBar) {
+            mSeekBar = (BalanceSeekBar) seekBar;
+        } else {
+            mSeekBar = null;
+        }
+        if (mSeekBar != null) {
+            mSeekBar.setEnabled(isEnabled());
+            AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(view.itemView, mSeekBar);
+            init();
+        }
+        mIconView = (ImageView) view.itemView.findViewById(com.android.internal.R.id.icon);
     }
 
     private void init() {

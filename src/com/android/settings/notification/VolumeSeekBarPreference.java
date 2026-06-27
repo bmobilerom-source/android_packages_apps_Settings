@@ -35,6 +35,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.internal.jank.InteractionJankMonitor;
 import com.android.settings.R;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.widget.SeekBarPreference;
 
 import java.text.NumberFormat;
@@ -71,28 +72,24 @@ public class VolumeSeekBarPreference extends SeekBarPreference {
     public VolumeSeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr,
             int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
-        setLayoutResource(R.layout.preference_volume_slider);
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSeekBarVolumizerFactory = new SeekBarVolumizerFactory(context);
     }
 
     public VolumeSeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        setLayoutResource(R.layout.preference_volume_slider);
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSeekBarVolumizerFactory = new SeekBarVolumizerFactory(context);
     }
 
     public VolumeSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setLayoutResource(R.layout.preference_volume_slider);
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSeekBarVolumizerFactory = new SeekBarVolumizerFactory(context);
     }
 
     public VolumeSeekBarPreference(Context context) {
         super(context);
-        setLayoutResource(R.layout.preference_volume_slider);
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mSeekBarVolumizerFactory = new SeekBarVolumizerFactory(context);
     }
@@ -131,10 +128,14 @@ public class VolumeSeekBarPreference extends SeekBarPreference {
     @Override
     public void onBindViewHolder(PreferenceViewHolder view) {
         super.onBindViewHolder(view);
-        mSeekBar = (SeekBar) view.findViewById(com.android.internal.R.id.seekbar);
-        mIconView = (ImageView) view.findViewById(com.android.internal.R.id.icon);
-        mSuppressionTextView = (TextView) view.findViewById(R.id.suppression_text);
-        mTitle = (TextView) view.findViewById(com.android.internal.R.id.title);
+        mSeekBar = (SeekBar) view.itemView.findViewById(com.android.internal.R.id.seekbar);
+        if (mSeekBar == null) {
+            mSeekBar = (SeekBar) view.itemView.findViewById(R.id.adaptive_preference_seekbar);
+        }
+        mIconView = (ImageView) view.itemView.findViewById(com.android.internal.R.id.icon);
+        mSuppressionTextView = (TextView) view.itemView.findViewById(R.id.suppression_text);
+        mTitle = (TextView) view.itemView.findViewById(com.android.internal.R.id.title);
+        AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(view.itemView, mSeekBar);
         init();
     }
 

@@ -18,7 +18,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="15dp"
+    android:layout_marginHorizontal="@dimen/adaptive_preference_card_horizontal_margin"
     android:layout_marginTop="@dimen/adaptive_preference_card_group_margin"
     android:layout_marginBottom="0dp"
     android:layout_marginVertical="0dp">

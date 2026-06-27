@@ -131,6 +131,8 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     @VisibleForTesting
     public HighlightablePreferenceGroupAdapter mAdapter;
     private boolean mPreferenceHighlighted = false;
+    private boolean mApplyingAdaptiveCards;
+    private boolean mSuppressAdaptiveSchedule;
 
     @Override
     public void onAttach(Context context) {
@@ -240,14 +242,67 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
 
     @Override
     public void onResume() {
+        if (com.bmobile.fragments.AppLockChecker.shouldChallenge(this)) {
+            com.bmobile.fragments.AppLockChecker.launchChallenge(getActivity(),
+                    getClass().getName());
+            if (getActivity() != null) {
+                getActivity().finish();
+            }
+            return;
+        }
         super.onResume();
         applyAdaptivePreferenceCards();
         highlightPreferenceIfNeeded();
     }
 
     /** Recompute top/middle/bottom adaptive card layouts for visible preference neighbors. */
+    protected boolean shouldApplyAdaptivePreferenceCards() {
+        return !AdaptivePreferenceCardHelper.isExcludedFragment(getClass().getName());
+    }
+
     protected void applyAdaptivePreferenceCards() {
-        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+        if (mApplyingAdaptiveCards) {
+            return;
+        }
+        mApplyingAdaptiveCards = true;
+        boolean changed = false;
+        try {
+            changed = AdaptivePreferenceCardHelper.ensureSeekBarCardLayouts(getPreferenceScreen());
+            if (shouldApplyAdaptivePreferenceCards()) {
+                changed |= AdaptivePreferenceCardHelper.applyAllAndNotify(getPreferenceScreen());
+                changed |= onApplyExtraAdaptivePreferenceCards();
+            }
+        } finally {
+            mApplyingAdaptiveCards = false;
+        }
+        if (changed) {
+            refreshPreferenceList();
+        }
+    }
+
+    /**
+     * Hook for subclasses to apply screen-specific adaptive card grouping after the base pass.
+     * @return true if any preference layout changed
+     */
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return false;
+    }
+
+    /** Rebind preference rows after adaptive layout assignment. */
+    protected void refreshPreferenceList() {
+        final RecyclerView listView = getListView();
+        if (listView == null) {
+            return;
+        }
+        final RecyclerView.Adapter<?> adapter = listView.getAdapter();
+        if (adapter != null) {
+            mSuppressAdaptiveSchedule = true;
+            try {
+                adapter.notifyDataSetChanged();
+            } finally {
+                mSuppressAdaptiveSchedule = false;
+            }
+        }
     }
 
     @Override
@@ -332,6 +387,30 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     protected void onDataSetChanged() {
         highlightPreferenceIfNeeded();
         updateEmptyView();
+        scheduleAdaptivePreferenceCards();
+    }
+
+    private boolean mAdaptiveCardsUpdatePosted;
+
+    /** Re-run card grouping after visibility or list changes (controllers, loaders, blockers). */
+    private void scheduleAdaptivePreferenceCards() {
+        if (!shouldApplyAdaptivePreferenceCards() || mAdaptiveCardsUpdatePosted
+                || mApplyingAdaptiveCards || mSuppressAdaptiveSchedule) {
+            return;
+        }
+        mAdaptiveCardsUpdatePosted = true;
+        final RecyclerView list = getListView();
+        if (list == null) {
+            mAdaptiveCardsUpdatePosted = false;
+            applyAdaptivePreferenceCards();
+            return;
+        }
+        list.post(() -> {
+            mAdaptiveCardsUpdatePosted = false;
+            if (isAdded()) {
+                applyAdaptivePreferenceCards();
+            }
+        });
     }
 
     public LayoutPreference getHeaderView() {

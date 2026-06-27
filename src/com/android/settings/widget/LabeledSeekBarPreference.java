@@ -31,6 +31,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.internal.util.Preconditions;
 import com.android.settings.R;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.Utils;
 
 /**
@@ -69,7 +70,6 @@ public class LabeledSeekBarPreference extends SeekBarPreference {
             int defStyleRes) {
 
         super(context, attrs, defStyleAttr, defStyleRes);
-        setLayoutResource(R.layout.preference_labeled_slider);
 
         final TypedArray styledAttrs = context.obtainStyledAttributes(attrs,
                 R.styleable.LabeledSeekBarPreference);
@@ -158,23 +158,34 @@ public class LabeledSeekBarPreference extends SeekBarPreference {
         }
 
         final TextView startText = (TextView) holder.findViewById(android.R.id.text1);
-        if (mTextStartId > 0) {
+        final TextView endText = (TextView) holder.findViewById(android.R.id.text2);
+        final View labelFrame = holder.findViewById(R.id.label_frame);
+        final boolean isValidTextResIdExist = mTextStartId > 0 || mTextEndId > 0;
+        if (labelFrame != null) {
+            labelFrame.setVisibility(isValidTextResIdExist ? View.VISIBLE : View.GONE);
+        }
+
+        if (mTextStartId > 0 && startText != null) {
             startText.setText(mTextStartId);
         }
 
-        final TextView endText = (TextView) holder.findViewById(android.R.id.text2);
-        if (mTextEndId > 0) {
+        if (mTextEndId > 0 && endText != null) {
             endText.setText(mTextEndId);
         }
 
-        final View labelFrame = holder.findViewById(R.id.label_frame);
-        final boolean isValidTextResIdExist = mTextStartId > 0 || mTextEndId > 0;
-        labelFrame.setVisibility(isValidTextResIdExist ? View.VISIBLE : View.GONE);
-
         mSeekBar = (SeekBar) holder.findViewById(com.android.internal.R.id.seekbar);
-        if (mTickMarkId != 0) {
+        if (mSeekBar == null) {
+            mSeekBar = (SeekBar) holder.findViewById(R.id.adaptive_preference_seekbar);
+        }
+        if (mSeekBar != null && mTickMarkId != 0) {
             final Drawable tickMark = getContext().getDrawable(mTickMarkId);
             mSeekBar.setTickMark(tickMark);
+        }
+        if (mSeekBar == null) {
+            mSeekBar = AdaptivePreferenceCardHelper.findSeekBarInRow(holder.itemView);
+        }
+        if (mSeekBar == null) {
+            return;
         }
 
         final ViewGroup iconStartFrame = (ViewGroup) holder.findViewById(R.id.icon_start_frame);
@@ -184,6 +195,8 @@ public class LabeledSeekBarPreference extends SeekBarPreference {
         final ViewGroup iconEndFrame = (ViewGroup) holder.findViewById(R.id.icon_end_frame);
         final ImageView iconEndView = (ImageView) holder.findViewById(R.id.icon_end);
         updateIconEndIfNeeded(iconEndFrame, iconEndView, mSeekBar);
+        AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(
+                holder.itemView, mSeekBar);
     }
 
     public void setOnPreferenceChangeStopListener(OnPreferenceChangeListener listener) {
@@ -230,7 +243,7 @@ public class LabeledSeekBarPreference extends SeekBarPreference {
 
     private void updateIconStartIfNeeded(ViewGroup iconFrame, ImageView iconStart,
             SeekBar seekBar) {
-        if (mIconStartId == 0) {
+        if (mIconStartId == 0 || iconFrame == null || iconStart == null) {
             return;
         }
 
@@ -256,7 +269,7 @@ public class LabeledSeekBarPreference extends SeekBarPreference {
     }
 
     private void updateIconEndIfNeeded(ViewGroup iconFrame, ImageView iconEnd, SeekBar seekBar) {
-        if (mIconEndId == 0) {
+        if (mIconEndId == 0 || iconFrame == null || iconEnd == null) {
             return;
         }
 
