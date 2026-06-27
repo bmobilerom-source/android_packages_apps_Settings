@@ -10,6 +10,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.android.settings.R;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 
 /** KidsSafe-branded dashboard picker (KS School, KS Fun). */
 public class KidsSafeDashboardSettings extends BrandDashboardSettings {
@@ -54,5 +55,10 @@ public class KidsSafeDashboardSettings extends BrandDashboardSettings {
     @Override
     protected String getDisplayPageGridFragmentClass() {
         return "com.bmobile.fragments.KsDisplayPageGrid";
+    }
+
+    @Override
+    protected String getSystemGridFragmentClass() {
+        return RestrictedDashboardContentHelper.KS_SYSTEM_GRID_FRAGMENT;
     }
 }

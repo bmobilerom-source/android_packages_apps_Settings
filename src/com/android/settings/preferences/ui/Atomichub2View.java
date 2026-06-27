@@ -16,6 +16,8 @@ import android.widget.LinearLayout;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
+import com.bmobile.fragments.StudyHelperPreferenceController;
+import com.bmobile.fragments.StudyHelperSettingsFragment;
 
 /**
  * Self-contained widget container for Atomichub2 that wires click actions for all cards.
@@ -72,9 +74,17 @@ public class Atomichub2View extends LinearLayout {
         setInteractiveClick(card7, () -> launchFragment(activity,
                 "com.android.settings.applications.specialaccess.AppSecSettings",
                 R.string.appsec_category_title));
-        setInteractiveClick(bigCard, () -> launchFragment(activity,
-                "com.bmobile.fragments.BMobileSettingsFragment",
-                R.string.bmobile_settings_title));
+        setInteractiveClick(bigCard, () -> {
+            if (StudyHelperPreferenceController.isInstalled(getContext())) {
+                launchFragment(activity,
+                        StudyHelperSettingsFragment.class.getName(),
+                        R.string.study_helper_title);
+            } else {
+                launchFragment(activity,
+                        "com.bmobile.fragments.BMobileSettingsFragment",
+                        R.string.bmobile_settings_title);
+            }
+        });
     }
 
     private void setInteractiveClick(View v, Runnable action) {

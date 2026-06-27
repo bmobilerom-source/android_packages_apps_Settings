@@ -29,6 +29,6 @@
         android:entryValues="@array/settings_dashboard_style_bmobile_values"
         android:defaultValue="7"
         android:persistent="false"
-        settings:layout="@layout/adaptive_preference_card_bottom" />
+        settings:layout="@layout/system_features_preference_card" />
 
 </PreferenceScreen>

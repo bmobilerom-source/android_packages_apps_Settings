@@ -496,8 +496,9 @@ public class SettingsActivity extends SettingsBaseActivity
             // Return null to prevent fragment from loading
             return null;
         }
-        
-        return fragmentName;
+
+        return com.android.settings.homepage.DashboardStyleHelper.resolveSoundSettingsDestination(
+                this, fragmentName);
     }
 
     @Override
@@ -693,7 +694,10 @@ public class SettingsActivity extends SettingsBaseActivity
      * returns the class name to load as a fragment.
      */
     private String getStartingFragmentClass(Intent intent) {
-        if (mFragmentClass != null) return mFragmentClass;
+        if (mFragmentClass != null) {
+            return com.android.settings.homepage.DashboardStyleHelper.resolveSoundSettingsDestination(
+                    this, mFragmentClass);
+        }
 
         String intentClass = intent.getComponent().getClassName();
         if (intentClass.equals(getClass().getName())) return null;

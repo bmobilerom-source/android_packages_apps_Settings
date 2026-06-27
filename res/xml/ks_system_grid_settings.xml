@@ -17,7 +17,7 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
     <com.android.settingslib.widget.IllustrationPreference
-        android:key="ks_system_grid_illustration"
+        android:key="system_grid_illustration"
         app:searchable="false"
         android:order="-1000"
         app:lottie_rawRes="@raw/sys_illustration" />

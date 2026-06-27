@@ -85,6 +85,10 @@ public class BMobileSettingsFragment extends DashboardFragment {
         controllers.add(new AuroraServicesPreferenceController(context, "aurora_services_pref"));
         controllers.add(new FirewallPreferenceController(context, "firewall_pref"));
         controllers.add(new AdServicesPreferenceController(context, "ad_services_pref"));
+        controllers.add(new SafeAlertTestPreferenceController(context,
+                SafeAlertTestPreferenceController.KEY_SOS_MODE));
+        controllers.add(new SafeAlertTestPreferenceController(context,
+                SafeAlertTestPreferenceController.KEY_FULL_SETTINGS));
         return controllers;
     }
 

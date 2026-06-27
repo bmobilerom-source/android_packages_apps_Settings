@@ -16,6 +16,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="system_grid_illustration"
+        app:searchable="false"
+        android:order="-1000"
+        app:lottie_rawRes="@raw/sys_illustration" />
+
     <com.android.settingslib.widget.LayoutPreference
         android:key="yr_system_grid"
         android:selectable="false"

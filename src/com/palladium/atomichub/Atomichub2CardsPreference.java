@@ -17,6 +17,8 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
+import com.bmobile.fragments.StudyHelperPreferenceController;
+import com.bmobile.fragments.StudyHelperSettingsFragment;
 
 public class Atomichub2CardsPreference extends Preference {
 
@@ -49,9 +51,24 @@ public class Atomichub2CardsPreference extends Preference {
         bindCard(holder, R.id.card7_2,
                 "com.android.settings.applications.specialaccess.AppSecSettings",
                 R.string.appsec_category_title);
-        bindCard(holder, R.id.card2,
-                "com.bmobile.fragments.BMobileSettingsFragment",
-                R.string.bmobile_settings_title);
+        View bigCard = holder.itemView.findViewById(R.id.card2);
+        if (bigCard == null) {
+            bigCard = holder.findViewById(R.id.card2);
+        }
+        if (bigCard != null) {
+            bigCard.setClickable(true);
+            bigCard.setFocusable(true);
+            bigCard.setHapticFeedbackEnabled(true);
+            bigCard.setOnClickListener(view -> {
+                if (StudyHelperPreferenceController.isInstalled(getContext())) {
+                    launch(StudyHelperSettingsFragment.class.getName(),
+                            R.string.study_helper_title);
+                } else {
+                    launch("com.bmobile.fragments.BMobileSettingsFragment",
+                            R.string.bmobile_settings_title);
+                }
+            });
+        }
     }
 
     private void bindCard(PreferenceViewHolder holder, int viewId, String fragment, int titleRes) {

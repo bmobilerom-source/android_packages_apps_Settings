@@ -34,6 +34,7 @@ import com.android.settings.homepage.CustomDashboardLauncher;
 import com.android.settings.homepage.CustomizeLayoutModeHelper;
 import com.android.settings.homepage.DashboardStyleHelper;
 import com.android.settings.homepage.DashboardSystemKeys;
+import com.android.settings.homepage.RestrictedDashboardContentHelper;
 import com.android.settings.homepage.SystemUiRestarter;
 import com.android.settingslib.widget.LayoutPreference;
 
@@ -78,6 +79,17 @@ public abstract class BrandDashboardSettings extends SettingsPreferenceFragment
         }
         final int currentStyle = DashboardStyleHelper.getDashboardStyle(context);
         return DashboardStyleHelper.getBrandDisplayPageGridFragmentClass(currentStyle);
+    }
+
+    /** System grid destination for brand-scoped navigation (homepage bottom bar fallback). */
+    @NonNull
+    protected String getSystemGridFragmentClass() {
+        final Context context = getContext();
+        if (context == null) {
+            return RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT;
+        }
+        final int currentStyle = DashboardStyleHelper.getDashboardStyle(context);
+        return DashboardStyleHelper.getBrandSystemGridFragmentClass(currentStyle);
     }
 
     /** Whether this picker shows the reset / SystemUI / Display bottom bar. */

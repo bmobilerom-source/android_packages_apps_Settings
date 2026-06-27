@@ -22,6 +22,7 @@ import android.os.Bundle;
 import android.content.Context;
 import android.view.View;
 
+import com.android.settings.homepage.DashboardStyleHelper;
 import com.android.settings.homepage.RestrictedDashboardContentHelper;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
@@ -154,7 +155,8 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.header_category_system,
                     R.string.system_dashboard_summary,
-                    RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT,
+                    DashboardStyleHelper.getBrandSystemGridFragmentClass(
+                            DashboardStyleHelper.getDashboardStyle(context)),
                     R.drawable.ic_settings_system_dashboard_filled));
             
             // Security

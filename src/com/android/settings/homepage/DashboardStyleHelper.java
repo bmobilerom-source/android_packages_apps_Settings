@@ -16,11 +16,12 @@
 
 package com.android.settings.homepage;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import android.content.ContentResolver;
 import android.content.Context;
 import android.util.Log;
-
-import androidx.annotation.NonNull;
 
 /**
  * Helper class for managing dashboard style settings.
@@ -219,7 +220,6 @@ public class DashboardStyleHelper {
         return "com.bmobile.fragments.DisplayPageGrid";
     }
 
-
     /** Security grid fragment for {@code style} — YR styles use the reduced grid. */
     @NonNull
     public static String getSecurityGridFragmentClass(int style) {
@@ -227,6 +227,18 @@ public class DashboardStyleHelper {
             return RestrictedDashboardContentHelper.YR_SECURITY_PRIVACY_GRID_FRAGMENT;
         }
         return RestrictedDashboardContentHelper.SECURITY_PRIVACY_GRID_FRAGMENT;
+    }
+
+    /** System grid fragment class for the brand that owns {@code style}. */
+    @NonNull
+    public static String getBrandSystemGridFragmentClass(int style) {
+        if (isYrStyle(style)) {
+            return RestrictedDashboardContentHelper.YR_SYSTEM_GRID_FRAGMENT;
+        }
+        if (isKidsSafeStyle(style)) {
+            return RestrictedDashboardContentHelper.KS_SYSTEM_GRID_FRAGMENT;
+        }
+        return RestrictedDashboardContentHelper.SYSTEM_GRID_FRAGMENT;
     }
 
     /**
@@ -247,5 +259,39 @@ public class DashboardStyleHelper {
             }
         }
         return context.getString(com.android.settings.R.string.dashboard_style_summary);
+    }
+
+    public static final String FULL_SOUND_SETTINGS_FRAGMENT =
+            "com.android.settings.notification.SoundSettings";
+    public static final String KS_SOUND_SETTINGS_FRAGMENT =
+            "com.bmobile.fragments.KsSoundSettings";
+
+    /** KidsSafe dashboard styles use the slim sound page (styles 5 and 16). */
+    public static boolean usesSimplifiedSoundPage(int style) {
+        return isKidsSafeStyle(style);
+    }
+
+    public static boolean usesSimplifiedSoundPage(@Nullable Context context) {
+        return context != null && usesSimplifiedSoundPage(getDashboardStyle(context));
+    }
+
+    @NonNull
+    public static String getSoundSettingsFragmentClass(@Nullable Context context) {
+        return usesSimplifiedSoundPage(context)
+                ? KS_SOUND_SETTINGS_FRAGMENT
+                : FULL_SOUND_SETTINGS_FRAGMENT;
+    }
+
+    @Nullable
+    public static String resolveSoundSettingsDestination(@Nullable Context context,
+            @Nullable String fragmentName) {
+        if (context == null || fragmentName == null) {
+            return fragmentName;
+        }
+        if (FULL_SOUND_SETTINGS_FRAGMENT.equals(fragmentName)
+                && usesSimplifiedSoundPage(context)) {
+            return KS_SOUND_SETTINGS_FRAGMENT;
+        }
+        return fragmentName;
     }
 }
