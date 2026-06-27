@@ -34,15 +34,24 @@ public class HeaderImageGridRecyclerView extends RecyclerView {
 
     public HeaderImageGridRecyclerView(@NonNull Context context) {
         super(context);
+        initScrollBehavior();
     }
 
     public HeaderImageGridRecyclerView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
+        initScrollBehavior();
     }
 
     public HeaderImageGridRecyclerView(@NonNull Context context, @Nullable AttributeSet attrs,
             int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        initScrollBehavior();
+    }
+
+    private void initScrollBehavior() {
+        setClipToPadding(true);
+        setClipChildren(true);
+        setOverScrollMode(OVER_SCROLL_NEVER);
     }
 
     @Override

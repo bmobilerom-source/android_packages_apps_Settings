@@ -52,11 +52,23 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
     private SeekBarPreference mHeaderHeight;
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        addPreferencesFromResource(R.xml.qs_header);
+    protected int getPreferenceScreenResId() {
+        return R.xml.qs_header;
+    }
 
-        final ContentResolver resolver = requireActivity().getContentResolver();
+    @Override
+    protected boolean shouldApplyAdaptivePreferenceCards() {
+        return false;
+    }
+
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        initPreferences();
+    }
+
+    private void initPreferences() {
+        final ContentResolver resolver = requireContext().getContentResolver();
         ensureHeaderEnabled(resolver);
 
         final SwitchPreferenceCompat headerEnable = findPreference(KEY_QS_HEADER_ENABLE);
@@ -69,15 +81,15 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
         mHeaderImageGallery = findPreference(KEY_QS_HEADER_IMAGE_GALLERY);
         if (mHeaderImageGallery != null) {
             mHeaderImageGallery.setOnPreferenceClickListener(pref -> {
-                ensureHeaderEnabled(requireActivity().getContentResolver());
-                requireActivity().startActivity(
-                        new Intent(requireActivity(), HeaderImageGalleryActivity.class));
+                ensureHeaderEnabled(requireContext().getContentResolver());
+                startActivity(new Intent(requireContext(), HeaderImageGalleryActivity.class));
                 return true;
             });
         }
 
         mHeaderHeight = findPreference(KEY_QS_HEADER_HEIGHT);
         if (mHeaderHeight != null) {
+            mHeaderHeight.setLayoutResource(R.layout.adaptive_preference_card_seekbar);
             final int height = Settings.System.getIntForUser(resolver,
                     Settings.System.STATUS_BAR_CUSTOM_HEADER_HEIGHT,
                     DEFAULT_HEADER_HEIGHT, UserHandle.USER_CURRENT);
@@ -92,7 +104,7 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
     @Override
     public void onResume() {
         super.onResume();
-        final ContentResolver resolver = requireActivity().getContentResolver();
+        final ContentResolver resolver = requireContext().getContentResolver();
         ensureHeaderEnabled(resolver);
 
         final SwitchPreferenceCompat headerEnable = findPreference(KEY_QS_HEADER_ENABLE);
@@ -118,7 +130,7 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        final ContentResolver resolver = requireActivity().getContentResolver();
+        final ContentResolver resolver = requireContext().getContentResolver();
         if (preference == mHeaderHeight) {
             final int height = (Integer) newValue;
             final boolean success = Settings.System.putIntForUser(resolver,
@@ -162,7 +174,7 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
             return;
         }
         final String currentImage = Settings.System.getStringForUser(
-                requireActivity().getContentResolver(),
+                requireContext().getContentResolver(),
                 Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE,
                 UserHandle.USER_CURRENT);
         if (!TextUtils.isEmpty(currentImage)) {
