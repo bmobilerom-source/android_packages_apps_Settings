@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_feed_title">
+
+    <ListPreference
+        android:key="inbox_ai_feed_view"
+        android:title="@string/inbox_ai_feed_view_title"
+        android:summary="@string/inbox_ai_feed_view_summary"
+        android:entries="@array/inbox_ai_feed_view_entries"
+        android:entryValues="@array/inbox_ai_feed_view_values"
+        android:order="-10"
+        settings:layout="@layout/adaptive_preference_card_top"
+        settings:controller="com.bmobile.fragments.InboxAiFeedViewController" />
+
+    <PreferenceCategory
+        android:key="inbox_ai_feed_items"
+        android:title="@string/inbox_ai_feed_list_title"
+        android:order="0"
+        settings:searchable="false" />
+
+</PreferenceScreen>

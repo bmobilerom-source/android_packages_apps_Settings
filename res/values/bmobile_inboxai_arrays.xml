@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="inbox_ai_model_mode_entries">
+        <item>Tiny — ultra-fast SmolLM 135M (~110 MB, default)</item>
+        <item>Flash — ultra-fast Gemma 270M (~253 MB)</item>
+        <item>Quick — SmolLM 360M (~258 MB)</item>
+        <item>Smart — balanced summaries (~491 MB)</item>
+        <item>Swift — fast Llama 1B (~770 MB)</item>
+        <item>Better — stronger Qwen 1.5B (~986 MB)</item>
+        <item>Plus — SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — Gemma 2B (~1.7 GB)</item>
+        <item>Super — Gemma 2B AI-first (~1.7 GB)</item>
+        <item>Scholar — Qwen 3B, 6 GB+ phones (~2 GB)</item>
+        <item>Historian — history specialist, 6 GB+ (~2 GB)</item>
+    </string-array>
+    <string-array name="inbox_ai_model_mode_values">
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+        <item>4</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="inbox_ai_model_mode_entries_low_ram">
+        <item>Tiny — ultra-fast (~110 MB, default)</item>
+        <item>Flash — ultra-fast (~253 MB)</item>
+        <item>Quick — fast (~258 MB)</item>
+        <item>Smart — balanced (~491 MB)</item>
+        <item>Swift — Llama 1B (~770 MB)</item>
+        <item>Better — Qwen 1.5B (~986 MB)</item>
+        <item>Plus — SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — Gemma 2B (~1.7 GB)</item>
+        <item>Super — Gemma 2B (~1.7 GB)</item>
+    </string-array>
+    <string-array name="inbox_ai_model_mode_values_low_ram">
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+    </string-array>
+    <string-array name="inbox_ai_retention_entries">
+        <item>7 days</item>
+        <item>14 days</item>
+        <item>30 days (default)</item>
+        <item>60 days</item>
+        <item>90 days</item>
+    </string-array>
+    <string-array name="inbox_ai_retention_values">
+        <item>7</item>
+        <item>14</item>
+        <item>30</item>
+        <item>60</item>
+        <item>90</item>
+    </string-array>
+    <string-array name="inbox_ai_digest_hour_entries">
+        <item>6:00</item>
+        <item>7:00</item>
+        <item>8:00</item>
+        <item>9:00</item>
+        <item>12:00</item>
+        <item>18:00</item>
+        <item>19:00</item>
+        <item>20:00</item>
+        <item>21:00</item>
+        <item>22:00</item>
+    </string-array>
+    <string-array name="inbox_ai_digest_hour_values">
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>12</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+    </string-array>
+    <string-array name="inbox_ai_feed_view_entries">
+        <item>All summaries</item>
+        <item>Urgent only</item>
+        <item>This week</item>
+        <item>Grouped by conversation</item>
+    </string-array>
+    <string-array name="inbox_ai_feed_view_values">
+        <item>all</item>
+        <item>urgent</item>
+        <item>week</item>
+        <item>grouped</item>
+    </string-array>
+</resources>

@@ -16,6 +16,11 @@
         android:name="com.android.settings.USE_BIOMETRIC_PROVIDER"
         android:protectionLevel="signature|privileged"/>
 
+    <!-- Private page lock -->
+    <uses-permission android:name="android.permission.MANAGE_APP_LOCK" />
+    <uses-permission android:name="android.permission.QUERY_APP_LOCK" />
+    <uses-permission android:name="android.permission.VERIFY_APP_LOCK" />
+
     <uses-permission android:name="android.permission.REQUEST_NETWORK_SCORES" />
     <uses-permission android:name="android.permission.WRITE_MEDIA_STORAGE" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
@@ -1658,7 +1663,6 @@
                 android:value="@string/menu_key_security"/>
         </activity>
 
-
         <activity
             android:name="Settings$YrSecurityPrivacyGridActivity"
             android:label="@string/yr_securitygrid_title"
@@ -3171,6 +3175,17 @@
             android:enableOnBackInvokedCallback="false"
             android:windowSoftInputMode="stateVisible|adjustResize"/>
 
+        <activity android:name="com.bmobile.fragments.AppLockSetPasswordActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.SubSettings"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+
+        <activity android:name="com.bmobile.fragments.AppLockPickAppActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.SubSettings" />
+
         <activity
             android:name=".Settings$StorageDashboardActivity"
             android:label="@string/storage_settings"
@@ -4317,6 +4332,26 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.USER_PRESENT" />
                 <action android:name="com.bmobile.action.AUTO_REBOOT_CONFIG_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Study Helper — sync model download state from BMobileTutor -->
+        <receiver
+            android:name="com.bmobile.fragments.StudyHelperModelInstallReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.bmobile.tutor.action.MODEL_DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Inbox AI — sync model download state from BMobileInboxAi -->
+        <receiver
+            android:name="com.bmobile.fragments.InboxAiModelInstallReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.bmobile.inboxai.action.MODEL_DOWNLOAD_COMPLETE" />
             </intent-filter>
         </receiver>
 

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/study_helper_quick_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="study_helper_quick_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/convo" />
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="study_helper_quick_intro"
+        android:title="@string/study_helper_quick_intro_title"
+        android:summary="@string/study_helper_quick_intro_summary"
+        android:order="-100"
+        settings:searchable="false" />
+
+    <SwitchPreferenceCompat
+        android:key="study_helper_enable"
+        android:title="@string/study_helper_enable_title"
+        android:summary="@string/study_helper_enable_summary"
+        android:order="0"
+        settings:controller="com.bmobile.fragments.StudyHelperQuickEnableController" />
+
+    <ListPreference
+        android:key="study_helper_launcher_style"
+        android:title="@string/study_helper_launcher_style_title"
+        android:entries="@array/study_helper_launcher_style_entries"
+        android:entryValues="@array/study_helper_launcher_style_values"
+        android:order="10"
+        settings:controller="com.bmobile.fragments.StudyHelperLauncherStyleController" />
+
+    <Preference
+        android:key="study_helper_erase"
+        android:title="@string/study_helper_erase_title"
+        android:summary="@string/study_helper_erase_summary"
+        android:order="90"
+        settings:controller="com.bmobile.fragments.StudyHelperEraseController" />
+
+</PreferenceScreen>

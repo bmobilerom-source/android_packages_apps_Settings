@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="inbox_ai_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/call_sms" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_enable"
+        android:title="@string/inbox_ai_enable_title"
+        android:summary="@string/inbox_ai_enable_summary"
+        android:order="0"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
+        settings:controller="com.bmobile.fragments.InboxAiEnableController" />
+
+    <Preference
+        android:key="inbox_ai_setup"
+        android:title="@string/inbox_ai_setup_title"
+        android:summary="@string/inbox_ai_setup_summary_default"
+        android:order="5"
+        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:controller="com.bmobile.fragments.InboxAiSetupHubController" />
+
+    <Preference
+        android:key="inbox_ai_output"
+        android:title="@string/inbox_ai_output_title"
+        android:summary="@string/inbox_ai_output_summary"
+        android:order="10"
+        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:controller="com.bmobile.fragments.InboxAiOutputHubController" />
+
+    <Preference
+        android:key="inbox_ai_feed"
+        android:title="@string/inbox_ai_feed_title"
+        android:summary="@string/inbox_ai_feed_empty"
+        android:order="15"
+        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:controller="com.bmobile.fragments.InboxAiRecentSummariesController"
+        settings:searchable="false" />
+
+    <Preference
+        android:key="inbox_ai_advanced"
+        android:title="@string/inbox_ai_advanced_title"
+        android:summary="@string/inbox_ai_advanced_summary"
+        android:order="20"
+        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:controller="com.bmobile.fragments.InboxAiAdvancedHubController" />
+
+</PreferenceScreen>

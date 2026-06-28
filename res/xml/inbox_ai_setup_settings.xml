@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_setup_title">
+
+    <Preference
+        android:key="inbox_ai_notification_access"
+        android:title="@string/inbox_ai_notification_access_title"
+        android:summary="@string/inbox_ai_notification_access_summary"
+        android:order="0"
+        settings:layout="@layout/adaptive_preference_card_top"
+        settings:controller="com.bmobile.fragments.InboxAiNotificationAccessController" />
+
+    <Preference
+        android:key="inbox_ai_sms_permission"
+        android:title="@string/inbox_ai_sms_permission_title"
+        android:summary="@string/inbox_ai_sms_permission_summary"
+        android:order="1"
+        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:controller="com.bmobile.fragments.InboxAiSmsPermissionController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_overlay_permission"
+        android:title="@string/inbox_ai_overlay_permission_title"
+        android:summary="@string/inbox_ai_overlay_permission_enable_hint"
+        android:order="2"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"
+        settings:controller="com.bmobile.fragments.InboxAiOverlayPermissionController" />
+
+</PreferenceScreen>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="study_helper_launcher_style_entries">
+        <item>Floating button</item>
+        <item>Pill</item>
+    </string-array>
+    <string-array name="study_helper_launcher_style_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="study_helper_study_mode_entries">
+        <item>Auto — offline first, then AI (recommended)</item>
+        <item>Tiny — ultra-fast SmolLM 135M (~110 MB)</item>
+        <item>Flash — ultra-fast Gemma 270M (~253 MB)</item>
+        <item>Quick — SmolLM 360M (~258 MB)</item>
+        <item>Smart — AI first, balanced homework (~491 MB)</item>
+        <item>Swift — fast Llama 1B (~770 MB)</item>
+        <item>Better — stronger Qwen 1.5B (~986 MB)</item>
+        <item>Plus — AI first, SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — offline first, Gemma 2B (~1.7 GB)</item>
+        <item>Super — AI first, Gemma 2B (~1.7 GB)</item>
+        <item>Scholar — Qwen 3B, 6 GB+ phones (~2 GB)</item>
+        <item>Historian — history specialist, 6 GB+ (~2 GB)</item>
+    </string-array>
+    <string-array name="study_helper_study_mode_values">
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+        <item>4</item>
+        <item>6</item>
+    </string-array>
+    <!-- Direct model pick — Auto hidden -->
+    <string-array name="study_helper_study_mode_manual">
+        <item>Tiny — ultra-fast SmolLM 135M (~110 MB)</item>
+        <item>Flash — ultra-fast Gemma 270M (~253 MB)</item>
+        <item>Quick — SmolLM 360M (~258 MB)</item>
+        <item>Smart — AI first, balanced (~491 MB)</item>
+        <item>Swift — fast Llama 1B (~770 MB)</item>
+        <item>Better — stronger Qwen 1.5B (~986 MB)</item>
+        <item>Plus — AI first, SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — offline first, Gemma 2B (~1.7 GB)</item>
+        <item>Super — AI first, Gemma 2B (~1.7 GB)</item>
+        <item>Scholar — Qwen 3B, 6 GB+ (~2 GB)</item>
+        <item>Historian — history specialist, 6 GB+ (~2 GB)</item>
+    </string-array>
+    <string-array name="study_helper_study_mode_manual_values">
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+        <item>4</item>
+        <item>6</item>
+    </string-array>
+    <!-- Pixel 3 XL / 4 GB — hide Scholar & Historian (6 GB+ only) -->
+    <string-array name="study_helper_study_mode_entries_low_ram">
+        <item>Auto — offline first, then AI (recommended)</item>
+        <item>Tiny — ultra-fast (~110 MB)</item>
+        <item>Flash — ultra-fast (~253 MB)</item>
+        <item>Quick — fast (~258 MB)</item>
+        <item>Smart — AI first, balanced (~491 MB)</item>
+        <item>Swift — Llama 1B (~770 MB)</item>
+        <item>Better — Qwen 1.5B (~986 MB)</item>
+        <item>Plus — AI first, SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — offline first, ~20 s (~1.7 GB)</item>
+        <item>Super — AI first, Gemma 2B (~1.7 GB)</item>
+    </string-array>
+    <string-array name="study_helper_study_mode_values_low_ram">
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+    </string-array>
+    <string-array name="study_helper_study_mode_manual_low_ram">
+        <item>Tiny — ultra-fast (~110 MB)</item>
+        <item>Flash — ultra-fast (~253 MB)</item>
+        <item>Quick — fast (~258 MB)</item>
+        <item>Smart — AI first, balanced (~491 MB)</item>
+        <item>Swift — Llama 1B (~770 MB)</item>
+        <item>Better — Qwen 1.5B (~986 MB)</item>
+        <item>Plus — AI first, SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — offline first, ~20 s (~1.7 GB)</item>
+        <item>Super — AI first, Gemma 2B (~1.7 GB)</item>
+    </string-array>
+    <string-array name="study_helper_study_mode_manual_values_low_ram">
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+    </string-array>
+    <string-array name="study_helper_auto_profile_entries">
+        <item>Prefer speed</item>
+        <item>Prefer accuracy</item>
+    </string-array>
+    <string-array name="study_helper_auto_profile_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <!-- 4 GB phones — Quick backup only (no Historian download) -->
+    <string-array name="study_helper_auto_profile_entries_low_ram">
+        <item>Prefer speed — add Quick backup (~258 MB)</item>
+    </string-array>
+    <string-array name="study_helper_auto_profile_values_low_ram">
+        <item>0</item>
+    </string-array>
+    <!-- Auto mode AI model — parent picks which tier Auto uses (4 GB) -->
+    <string-array name="study_helper_auto_llm_entries_low_ram">
+        <item>Smart — balanced homework (recommended)</item>
+        <item>Tiny — ultra-fast (~110 MB)</item>
+        <item>Flash — ultra-fast (~253 MB)</item>
+        <item>Quick — fast (~258 MB)</item>
+        <item>Swift — Llama 1B (~770 MB)</item>
+        <item>Better — Qwen 1.5B (~986 MB)</item>
+        <item>Plus — AI first, SmolLM 1.7B (~1.0 GB)</item>
+        <item>Ultimate — offline first, ~20 s (~1.7 GB)</item>
+        <item>Super — AI first, Gemma 2B (~1.7 GB)</item>
+    </string-array>
+    <string-array name="study_helper_auto_llm_values_low_ram">
+        <item>1</item>
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+    </string-array>
+    <!-- Auto mode AI model — 6 GB+ phones -->
+    <string-array name="study_helper_auto_llm_entries">
+        <item>Smart — balanced (recommended)</item>
+        <item>Tiny — ultra-fast</item>
+        <item>Flash — ultra-fast</item>
+        <item>Quick — fast</item>
+        <item>Swift — Llama 1B</item>
+        <item>Better — Qwen 1.5B</item>
+        <item>Plus — AI first, SmolLM 1.7B</item>
+        <item>Ultimate — offline first, Gemma 2B</item>
+        <item>Super — AI first, Gemma 2B</item>
+        <item>Scholar — Qwen 3B</item>
+    </string-array>
+    <string-array name="study_helper_auto_llm_values">
+        <item>1</item>
+        <item>9</item>
+        <item>10</item>
+        <item>0</item>
+        <item>3</item>
+        <item>2</item>
+        <item>7</item>
+        <item>5</item>
+        <item>11</item>
+        <item>4</item>
+    </string-array>
+</resources>
