@@ -21,8 +21,8 @@ public class StudyHelperAutoModeEnableController extends TogglePreferenceControl
 
     @Override
     public int getAvailabilityStatus() {
-        return StudyHelperPreferenceController.isInstalled(mContext)
-                ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        // Auto mode hidden for now — keep disabled (direct model pick only).
+        return DISABLED_FOR_USER;
     }
 
     @Override

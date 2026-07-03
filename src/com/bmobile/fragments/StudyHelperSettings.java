@@ -62,8 +62,8 @@ public final class StudyHelperSettings {
     /** When Auto is off, default direct model tier. */
     public static final int DEFAULT_MANUAL_STUDY_MODE = MODE_SMART;
 
-    /** Default study mode for new installs — matches TutorProductionConfig. */
-    public static final int DEFAULT_STUDY_MODE = MODE_AUTO;
+    /** Default study mode for new installs — direct model pick (Auto hidden for now). */
+    public static final int DEFAULT_STUDY_MODE = MODE_SMART;
 
     /** Bitmask in {@link #KEY_MODEL_INSTALLED_MODE}: bit N set = mode N downloaded. */
     public static int modeToBit(int mode) {

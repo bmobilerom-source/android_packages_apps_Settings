@@ -15,7 +15,7 @@ public final class StudyHelperAutoMode {
 
     public static boolean isEnabled(Context context) {
         return Settings.System.getInt(context.getContentResolver(),
-                StudyHelperSettings.KEY_AUTO_MODE_ENABLED, 1) == 1;
+                StudyHelperSettings.KEY_AUTO_MODE_ENABLED, 0) == 1;
     }
 
     /** Remember last non-Auto tier so disabling Auto restores a sensible model. */

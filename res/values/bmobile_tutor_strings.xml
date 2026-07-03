@@ -11,7 +11,7 @@
     <string name="study_helper_enable_summary">Show floating study button</string>
     <string name="study_helper_launcher_style_title">Floating button style</string>
     <string name="study_helper_study_mode_title">Study mode</string>
-    <string name="study_helper_study_mode_summary">Auto recommended: built-in school topics first, then Smart AI. Pick Ultimate for hardest questions (slower on 4 GB).</string>
+    <string name="study_helper_study_mode_summary">Pick a model tier, tap Download, then ask homework questions. Smart is a good first choice on 4 GB phones.</string>
     <string name="study_helper_study_mode_manual_summary">Auto off — this model is used directly. Download others and switch Study mode to change.</string>
     <string name="study_helper_study_mode_summary_low_ram">4 GB phone — Quick/Smart for speed; Better, Plus, or Ultimate for harder homework. Scholar and Historian need 6 GB+.</string>
     <string name="study_helper_download_auto_better">Download Better (~986 MB) — Qwen 1.5B for stronger answers</string>

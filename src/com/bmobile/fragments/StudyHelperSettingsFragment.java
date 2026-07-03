@@ -123,6 +123,7 @@ public class StudyHelperSettingsFragment extends DashboardFragment {
     @Override
     public void onResume() {
         super.onResume();
+        ensureAutoModeOff();
         updatePreferenceStates();
         refreshLiveState();
         maybeSyncOverlay();
@@ -183,5 +184,13 @@ public class StudyHelperSettingsFragment extends DashboardFragment {
         if (enabled && StudyHelperTutorBridge.canTutorDrawOverlays(getContext())) {
             StudyHelperTutorBridge.syncOverlay(getContext());
         }
+    }
+
+    /** Auto mode is hidden — migrate legacy Auto selection to a direct model tier. */
+    private void ensureAutoModeOff() {
+        if (getContext() == null) {
+            return;
+        }
+        StudyHelperAutoMode.migrateOffAuto(getContext());
     }
 }
