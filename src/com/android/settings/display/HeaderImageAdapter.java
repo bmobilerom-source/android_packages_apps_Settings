@@ -17,6 +17,7 @@
 package com.android.settings.display;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -58,6 +59,20 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
         mThumbnailTargetWidthPx = targetWidthPx;
     }
 
+    /** Preloads thumbnails for items about to scroll into view. */
+    public void prefetchRange(int firstPosition, int lastPosition) {
+        if (firstPosition < 0 || lastPosition < firstPosition) {
+            return;
+        }
+        final int targetWidth = mThumbnailTargetWidthPx > 0
+                ? mThumbnailTargetWidthPx
+                : mContext.getResources().getDisplayMetrics().widthPixels / GRID_SPAN_COUNT;
+        final int end = Math.min(lastPosition, mImages.size() - 1);
+        for (int i = Math.max(0, firstPosition); i <= end; i++) {
+            mImages.get(i).preloadThumbnail(mContext, targetWidth);
+        }
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -79,7 +94,7 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         HeaderImageInfo imageInfo = mImages.get(position);
         final int targetWidth = resolveThumbnailTargetWidth(holder.itemView);
-        holder.thumbnailView.setImageDrawable(imageInfo.getThumbnail(mContext, targetWidth));
+        bindThumbnail(holder, position, imageInfo, targetWidth);
         holder.updateSelection(position == mSelectedPosition);
     }
 
@@ -96,6 +111,7 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
     @Override
     public void onViewRecycled(@NonNull ViewHolder holder) {
         holder.thumbnailView.setImageDrawable(null);
+        holder.itemView.setTag(R.id.header_image_bind_position, RecyclerView.NO_POSITION);
         super.onViewRecycled(holder);
     }
 
@@ -117,6 +133,23 @@ public class HeaderImageAdapter extends RecyclerView.Adapter<HeaderImageAdapter.
 
     public int getSelectedPosition() {
         return mSelectedPosition;
+    }
+
+    private void bindThumbnail(@NonNull ViewHolder holder, int position,
+            @NonNull HeaderImageInfo imageInfo, int targetWidth) {
+        holder.itemView.setTag(R.id.header_image_bind_position, position);
+        final Drawable cached = imageInfo.getCachedThumbnail(targetWidth);
+        if (cached != null) {
+            holder.thumbnailView.setImageDrawable(cached);
+            return;
+        }
+        holder.thumbnailView.setImageDrawable(null);
+        imageInfo.loadThumbnail(mContext, targetWidth, drawable -> {
+            final Object tag = holder.itemView.getTag(R.id.header_image_bind_position);
+            if (tag instanceof Integer && ((Integer) tag) == position && drawable != null) {
+                holder.thumbnailView.setImageDrawable(drawable);
+            }
+        });
     }
 
     private int resolveThumbnailTargetWidth(@NonNull View itemView) {

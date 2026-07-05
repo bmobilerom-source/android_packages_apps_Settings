@@ -23,6 +23,7 @@ import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
 
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.SwitchPreferenceCompat;
@@ -31,6 +32,9 @@ import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.display.HeaderImageGalleryActivity;
+import com.android.settings.display.HeaderImageInfo;
+import com.android.settings.display.QsSystemUiAnimatedHeaders;
+import com.android.settings.display.QsAnimatedHeaderSync;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.SeekBarPreference;
 import com.android.settingslib.search.SearchIndexable;
@@ -38,6 +42,7 @@ import android.provider.SearchIndexableResource;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.File;
 
 @SearchIndexable
 public class QsHeader extends SettingsPreferenceFragment implements OnPreferenceChangeListener {
@@ -45,11 +50,16 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
     private static final String KEY_QS_HEADER_ENABLE = "qs_header_enable";
     private static final String KEY_QS_HEADER_IMAGE_GALLERY = "qs_header_image_gallery";
     private static final String KEY_QS_HEADER_HEIGHT = "qs_header_height";
+    private static final String KEY_QS_IOS_STYLE = "qs_ios_style";
+    /** Matches [com.android.systemui.qs.panels.ui.compose.QS_IOS_STYLE_DEFAULT]. */
+    private static final int DEFAULT_QS_IOS_STYLE = 1;
     private static final String GALLERY_PROVIDER = "static";
-    private static final int DEFAULT_HEADER_HEIGHT = 142;
+    private static final int DEFAULT_HEADER_HEIGHT = 156;
 
     private Preference mHeaderImageGallery;
     private SeekBarPreference mHeaderHeight;
+    private ListPreference mQsIosStyle;
+    private boolean mAnimatedBootstrapStarted;
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -89,6 +99,7 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
 
         mHeaderHeight = findPreference(KEY_QS_HEADER_HEIGHT);
         if (mHeaderHeight != null) {
+            mHeaderHeight.setVisible(true);
             mHeaderHeight.setLayoutResource(R.layout.adaptive_preference_card_seekbar);
             final int height = Settings.System.getIntForUser(resolver,
                     Settings.System.STATUS_BAR_CUSTOM_HEADER_HEIGHT,
@@ -96,6 +107,16 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
             mHeaderHeight.setProgress(height);
             mHeaderHeight.setOnPreferenceChangeListener(this);
             updateHeaderHeightSummary(height);
+        }
+
+        mQsIosStyle = findPreference(KEY_QS_IOS_STYLE);
+        if (mQsIosStyle != null) {
+            ensureDefaultQsStyle(resolver);
+            final int style = Settings.System.getIntForUser(resolver, KEY_QS_IOS_STYLE,
+                    DEFAULT_QS_IOS_STYLE, UserHandle.USER_CURRENT);
+            mQsIosStyle.setValue(String.valueOf(style));
+            mQsIosStyle.setOnPreferenceChangeListener(this);
+            updateQsIosStyleSummary(style);
         }
 
         updateGallerySummary();
@@ -114,13 +135,40 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
         }
 
         if (mHeaderHeight != null) {
+            mHeaderHeight.setVisible(true);
             final int height = Settings.System.getIntForUser(resolver,
                     Settings.System.STATUS_BAR_CUSTOM_HEADER_HEIGHT,
                     DEFAULT_HEADER_HEIGHT, UserHandle.USER_CURRENT);
             mHeaderHeight.setProgress(height);
             updateHeaderHeightSummary(height);
         }
+        if (mQsIosStyle != null) {
+            ensureDefaultQsStyle(resolver);
+            final int style = Settings.System.getIntForUser(resolver, KEY_QS_IOS_STYLE,
+                    DEFAULT_QS_IOS_STYLE, UserHandle.USER_CURRENT);
+            mQsIosStyle.setValue(String.valueOf(style));
+            updateQsIosStyleSummary(style);
+        }
         updateGallerySummary();
+        maybeBootstrapAnimatedHeaders();
+    }
+
+    private void maybeBootstrapAnimatedHeaders() {
+        if (mAnimatedBootstrapStarted) {
+            return;
+        }
+        mAnimatedBootstrapStarted = true;
+        new Thread(() -> {
+            try {
+                QsAnimatedHeaderSync.ensureBundledAnimatedHeadersInstalled(
+                        requireContext().getApplicationContext());
+            } catch (Exception ignored) {
+                // Bundled pack only — no network.
+            }
+            if (getActivity() != null && isAdded()) {
+                requireActivity().runOnUiThread(this::updateGallerySummary);
+            }
+        }, "QsHeaderBootstrap").start();
     }
 
     @Override
@@ -146,10 +194,45 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
             }
             return success;
         }
+        if (preference == mQsIosStyle) {
+            final int style = Integer.parseInt((String) newValue);
+            final boolean success = Settings.System.putIntForUser(resolver, KEY_QS_IOS_STYLE, style,
+                    UserHandle.USER_CURRENT);
+            if (success) {
+                if (style >= 0) {
+                    Settings.System.putIntForUser(resolver, "qs_ios_control_panel", 0,
+                            UserHandle.USER_CURRENT);
+                    Settings.System.putIntForUser(resolver, "qs_ios_circular_tiles", 0,
+                            UserHandle.USER_CURRENT);
+                } else if (style == -1) {
+                    // True legacy: risingOS header widgets, not legacy boolean remapping.
+                    Settings.System.putIntForUser(resolver, "qs_ios_control_panel", 0,
+                            UserHandle.USER_CURRENT);
+                    Settings.System.putIntForUser(resolver, "qs_ios_circular_tiles", 0,
+                            UserHandle.USER_CURRENT);
+                }
+                resolver.notifyChange(Settings.System.getUriFor(KEY_QS_IOS_STYLE), null, false);
+                updateQsIosStyleSummary(style);
+            }
+            return success;
+        }
         return false;
     }
 
-    /** Custom header is always enabled; toggle hidden in UI. */
+    /** Writes the factory default style the first time QS Header settings are opened. */
+    private static void ensureDefaultQsStyle(ContentResolver resolver) {
+        if (Settings.System.getStringForUser(resolver, KEY_QS_IOS_STYLE,
+                UserHandle.USER_CURRENT) == null) {
+            Settings.System.putIntForUser(resolver, KEY_QS_IOS_STYLE, DEFAULT_QS_IOS_STYLE,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putIntForUser(resolver, "qs_ios_control_panel", 0,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putIntForUser(resolver, "qs_ios_circular_tiles", 0,
+                    UserHandle.USER_CURRENT);
+        }
+    }
+
+    /** Custom header is always enabled; preserve file provider when animated header is active. */
     private static void ensureHeaderEnabled(ContentResolver resolver) {
         if (Settings.System.getIntForUser(resolver,
                 Settings.System.STATUS_BAR_CUSTOM_HEADER,
@@ -161,6 +244,9 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
         }
         final String provider = Settings.System.getStringForUser(resolver,
                 Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, UserHandle.USER_CURRENT);
+        if ("file".equals(provider)) {
+            return;
+        }
         if (!GALLERY_PROVIDER.equals(provider)) {
             Settings.System.putStringForUser(resolver,
                     Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER,
@@ -170,13 +256,36 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
     }
 
     private void updateGallerySummary() {
-        if (mHeaderImageGallery == null) {
+        if (mHeaderImageGallery == null || !isAdded()) {
             return;
         }
-        final String currentImage = Settings.System.getStringForUser(
-                requireContext().getContentResolver(),
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE,
-                UserHandle.USER_CURRENT);
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final ContentResolver resolver = context.getContentResolver();
+        final String provider = Settings.System.getStringForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, UserHandle.USER_CURRENT);
+        if ("file".equals(provider)) {
+            final String path = Settings.System.getStringForUser(resolver,
+                    Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, UserHandle.USER_CURRENT);
+            if (!TextUtils.isEmpty(path)) {
+                String label = new File(path).getName();
+                if (path.startsWith("android.resource://")) {
+                    for (HeaderImageInfo info : QsSystemUiAnimatedHeaders.load(context)) {
+                        if (path.equals(info.getHeaderSettingsValue())) {
+                            label = info.getName();
+                            break;
+                        }
+                    }
+                }
+                mHeaderImageGallery.setSummary(getString(
+                        R.string.qs_header_animated_selected, label));
+                return;
+            }
+        }
+        final String currentImage = Settings.System.getStringForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, UserHandle.USER_CURRENT);
         if (!TextUtils.isEmpty(currentImage)) {
             mHeaderImageGallery.setSummary(R.string.qs_header_image_custom_selected);
         } else {
@@ -188,6 +297,40 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
         if (mHeaderHeight != null) {
             mHeaderHeight.setSummary(getString(R.string.qs_header_height_summary_value, height));
         }
+    }
+
+    private void updateQsIosStyleSummary(int style) {
+        if (mQsIosStyle == null) {
+            return;
+        }
+        final int summaryRes;
+        switch (style) {
+            case 0:
+                summaryRes = R.string.qs_ios_style_stock;
+                break;
+            case 1:
+                summaryRes = R.string.qs_ios_style_panel_top;
+                break;
+            case 2:
+                summaryRes = R.string.qs_ios_style_circular_bottom;
+                break;
+            case 3:
+                summaryRes = R.string.qs_ios_style_nothing;
+                break;
+            case 4:
+                summaryRes = R.string.qs_ios_style_nothing_bento;
+                break;
+            case 5:
+                summaryRes = R.string.qs_ios_style_nothing_ios;
+                break;
+            case 6:
+                summaryRes = R.string.qs_ios_style_material_labeled;
+                break;
+            default:
+                summaryRes = R.string.qs_ios_style_legacy;
+                break;
+        }
+        mQsIosStyle.setSummary(getString(summaryRes));
     }
 
     private static void notifyCustomHeaderChanged(ContentResolver resolver) {

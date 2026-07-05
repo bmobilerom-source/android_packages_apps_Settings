@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 BMobile
+  Override qs_animated_header_catalog_base_url in vendor overlay for production CDN.
+-->
+<resources>
+    <!-- Bundled in APK assets/qs-header-animated/; set base URL in vendor overlay for OTA catalog updates. -->
+    <string name="qs_animated_header_catalog_url" translatable="false"></string>
+    <string name="qs_animated_header_catalog_base_url" translatable="false"></string>
+</resources>

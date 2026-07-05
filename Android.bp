@@ -60,6 +60,7 @@ android_library {
         "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
     ],
     use_resource_processor: true,
+    asset_dirs: ["assets"],
     resource_dirs: [
         "res",
         "res-export", // for external usage

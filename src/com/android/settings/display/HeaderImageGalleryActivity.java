@@ -19,6 +19,7 @@ package com.android.settings.display;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Resources;
+import android.graphics.ImageDecoder;
 import android.graphics.drawable.Drawable;
 import android.content.ContentResolver;
 import android.net.Uri;
@@ -26,8 +27,10 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,10 +40,9 @@ import androidx.recyclerview.widget.SimpleItemAnimator;
 
 import com.android.settings.R;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Activity for selecting QS header images from a gallery grid
@@ -160,8 +162,11 @@ public class HeaderImageGalleryActivity extends Activity {
     private RecyclerView mRecyclerView;
     private HeaderImageAdapter mAdapter;
     private ImageView mPreviewImage;
+    private TextView mSelectedImageText;
 
     private Uri mSelectedImageUri = null;
+    private String mSelectedFilePath = null;
+    private boolean mSelectedIsFileHeader = false;
     private int mSelectedPosition = -1;
     private List<HeaderImageInfo> mImages = new ArrayList<>();
 
@@ -171,23 +176,28 @@ public class HeaderImageGalleryActivity extends Activity {
         setContentView(R.layout.header_image_gallery);
 
         mPreviewImage = findViewById(R.id.preview_image);
+        mSelectedImageText = findViewById(R.id.selected_image_text);
         mRecyclerView = findViewById(R.id.image_grid);
 
         final GridLayoutManager layoutManager = new GridLayoutManager(this, GRID_SPAN_COUNT);
-        layoutManager.setInitialPrefetchItemCount(6);
+        layoutManager.setInitialPrefetchItemCount(GRID_SPAN_COUNT * 4);
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setHasFixedSize(true);
-        mRecyclerView.setItemViewCacheSize(12);
+        mRecyclerView.setItemViewCacheSize(GRID_SPAN_COUNT * 8);
         if (mRecyclerView.getItemAnimator() instanceof SimpleItemAnimator animator) {
             animator.setSupportsChangeAnimations(false);
             animator.setChangeDuration(0);
         }
 
-        mImages = loadHeaderImages();
+        mImages = loadStaticHeaderImages();
         mAdapter = new HeaderImageAdapter(this, mImages, this::onImageSelected);
         mRecyclerView.setAdapter(mAdapter);
-
-        mRecyclerView.post(this::onGridLayoutReady);
+        mRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                prefetchVisibleAndAhead(recyclerView, dy);
+            }
+        });
 
         Button applyButton = findViewById(R.id.btn_apply);
         Button cancelButton = findViewById(R.id.btn_cancel);
@@ -197,8 +207,87 @@ public class HeaderImageGalleryActivity extends Activity {
         cancelButton.setOnClickListener(v -> finish());
         noneButton.setOnClickListener(v -> selectNone());
 
+        // Static headers show immediately; bundled animated headers load from SystemUI raw resources.
+        prependAnimatedHeaders(QsSystemUiAnimatedHeaders.load(getApplicationContext()));
+        mAdapter.notifyDataSetChanged();
+        mRecyclerView.setVisibility(View.VISIBLE);
+        applyButton.setEnabled(true);
+        noneButton.setEnabled(true);
+        mRecyclerView.post(this::onGridLayoutReady);
         updateSelectionFromSettings();
         updatePreview();
+
+        installBundledAnimatedHeadersQuietly();
+    }
+
+    /** Copies bundled GIFs from APK assets — no network download. */
+    private void installBundledAnimatedHeadersQuietly() {
+        new Thread(() -> {
+            QsAnimatedHeaderSync.SyncResult result = null;
+            Exception error = null;
+            try {
+                result = QsAnimatedHeaderSync.ensureBundledAnimatedHeadersInstalled(
+                        getApplicationContext());
+            } catch (Exception e) {
+                error = e;
+                Log.w(TAG, "Bundled animated header install failed", e);
+            }
+            final QsAnimatedHeaderSync.SyncResult syncResult = result;
+            final Exception installError = error;
+            runOnUiThread(() -> onBundledAnimatedHeadersReady(syncResult, installError));
+        }, "QsHeaderGalleryInstall").start();
+    }
+
+    private void onBundledAnimatedHeadersReady(@Nullable QsAnimatedHeaderSync.SyncResult syncResult,
+            @Nullable Exception installError) {
+        if (syncResult != null && !syncResult.animatedHeaders.isEmpty()) {
+            prependAnimatedHeaders(syncResult.animatedHeaders);
+        } else {
+            prependAnimatedHeaders(QsAnimatedHeaderSync.loadInstalledAnimatedHeaders());
+        }
+        if (mAdapter != null) {
+            mAdapter.notifyDataSetChanged();
+        }
+        updateSelectionFromSettings();
+        updatePreview();
+        if (syncResult != null && syncResult.appliedDefault) {
+            mSelectedImageText.setText(R.string.qs_header_animated_default_applied);
+        } else if (installError != null && !hasAnimatedHeadersInGallery()) {
+            mSelectedImageText.setText(getString(
+                    R.string.qs_header_animated_install_failed,
+                    installError.getMessage() != null ? installError.getMessage() : "unknown"));
+        }
+    }
+
+    private boolean hasAnimatedHeadersInGallery() {
+        for (HeaderImageInfo info : mImages) {
+            if (info.isAnimatedFile()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void prependAnimatedHeaders(List<HeaderImageInfo> animated) {
+        if (animated == null || animated.isEmpty()) {
+            return;
+        }
+        java.util.Set<String> existingPaths = new java.util.HashSet<>();
+        for (HeaderImageInfo info : mImages) {
+            if (info.getLocalFilePath() != null) {
+                existingPaths.add(info.getLocalFilePath());
+            }
+            if (info.getHeaderSettingsValue() != null) {
+                existingPaths.add(info.getHeaderSettingsValue());
+            }
+        }
+        int insertAt = 0;
+        for (HeaderImageInfo info : animated) {
+            final String path = info.getHeaderSettingsValue();
+            if (path != null && existingPaths.add(path)) {
+                mImages.add(insertAt++, info);
+            }
+        }
     }
 
     private void onGridLayoutReady() {
@@ -210,21 +299,76 @@ public class HeaderImageGalleryActivity extends Activity {
                 : getResources().getDisplayMetrics().widthPixels / GRID_SPAN_COUNT;
         mAdapter.setThumbnailTargetWidthPx(targetWidthPx);
         preloadThumbnails(targetWidthPx);
+        prefetchVisibleAndAhead(mRecyclerView, 0);
+    }
+
+    /** Prefetch thumbnails for visible rows plus several rows in the scroll direction. */
+    private void prefetchVisibleAndAhead(@NonNull RecyclerView recyclerView, int scrollDy) {
+        if (!(recyclerView.getLayoutManager() instanceof GridLayoutManager layoutManager)) {
+            return;
+        }
+        final int firstVisible = layoutManager.findFirstVisibleItemPosition();
+        if (firstVisible == RecyclerView.NO_POSITION) {
+            return;
+        }
+        final int lastVisible = layoutManager.findLastVisibleItemPosition();
+        final int aheadRows = 8;
+        final int aheadItems = aheadRows * GRID_SPAN_COUNT;
+        final int prefetchStart;
+        final int prefetchEnd;
+        if (scrollDy >= 0) {
+            prefetchStart = firstVisible;
+            prefetchEnd = Math.min(mImages.size() - 1, lastVisible + aheadItems);
+        } else {
+            prefetchStart = Math.max(0, firstVisible - aheadItems);
+            prefetchEnd = lastVisible;
+        }
+        mAdapter.prefetchRange(prefetchStart, prefetchEnd);
     }
 
     private void onImageSelected(HeaderImageInfo imageInfo, int position) {
-        mSelectedImageUri = Uri.parse(imageInfo.getUri());
         mSelectedPosition = position;
+        mSelectedIsFileHeader = imageInfo.isFileHeader();
+        if (mSelectedIsFileHeader) {
+            mSelectedFilePath = imageInfo.getHeaderSettingsValue();
+            mSelectedImageUri = Uri.parse(imageInfo.getUri());
+        } else {
+            mSelectedFilePath = null;
+            mSelectedImageUri = Uri.parse(imageInfo.getUri());
+        }
         mAdapter.setSelectedPosition(position);
+        if (mSelectedImageText != null) {
+            mSelectedImageText.setText(imageInfo.getName());
+        }
         updatePreview();
     }
 
     private void updateSelectionFromSettings() {
-        String currentUri = Settings.System.getString(getContentResolver(),
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE);
+        final ContentResolver resolver = getContentResolver();
+        final String provider = Settings.System.getStringForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, UserHandle.USER_CURRENT);
+        if ("file".equals(provider)) {
+            final String filePath = Settings.System.getStringForUser(resolver,
+                    Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, UserHandle.USER_CURRENT);
+            if (filePath != null && !filePath.isEmpty()) {
+                mSelectedIsFileHeader = true;
+                mSelectedFilePath = filePath;
+                if (filePath.startsWith("android.resource://")) {
+                    mSelectedImageUri = Uri.parse(filePath);
+                } else {
+                    mSelectedImageUri = Uri.parse("file://" + filePath);
+                }
+                selectPositionForHeaderValue(filePath);
+                return;
+            }
+        }
+
+        String currentUri = Settings.System.getStringForUser(resolver,
+                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, UserHandle.USER_CURRENT);
+        mSelectedIsFileHeader = false;
+        mSelectedFilePath = null;
         if (currentUri != null && !currentUri.isEmpty()) {
             mSelectedImageUri = Uri.parse(currentUri);
-            // Find the position of the current selection
             for (int i = 0; i < mImages.size(); i++) {
                 if (mImages.get(i).getUri().equals(currentUri)) {
                     mSelectedPosition = i;
@@ -235,24 +379,64 @@ public class HeaderImageGalleryActivity extends Activity {
         }
     }
 
+    private void selectPositionForHeaderValue(String headerValue) {
+        for (int i = 0; i < mImages.size(); i++) {
+            HeaderImageInfo info = mImages.get(i);
+            if (!info.isFileHeader()) {
+                continue;
+            }
+            if (headerValue.equals(info.getHeaderSettingsValue())
+                    || headerValue.equals(info.getLocalFilePath())
+                    || headerValue.equals(info.getResourceUri())) {
+                mSelectedPosition = i;
+                mAdapter.setSelectedPosition(i);
+                if (mSelectedImageText != null) {
+                    mSelectedImageText.setText(info.getName());
+                }
+                return;
+            }
+        }
+    }
+
     private void applySelection() {
         final ContentResolver resolver = getContentResolver();
-        final String uriString = mSelectedImageUri != null ? mSelectedImageUri.toString() : null;
-
-        Settings.System.putStringForUser(resolver,
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, uriString,
-                UserHandle.USER_CURRENT);
-        Settings.System.putIntForUser(resolver,
-                Settings.System.STATUS_BAR_CUSTOM_HEADER, uriString != null ? 1 : 0,
-                UserHandle.USER_CURRENT);
-        Settings.System.putStringForUser(resolver,
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, "static",
-                UserHandle.USER_CURRENT);
-
-        notifyHeaderSettingsChanged(resolver);
+        if (mSelectedIsFileHeader && mSelectedFilePath != null) {
+            QsAnimatedHeaderSync.applyFileHeader(resolver, mSelectedFilePath);
+            Settings.System.putStringForUser(resolver,
+                    Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, null,
+                    UserHandle.USER_CURRENT);
+        } else if (mSelectedImageUri != null) {
+            final String uriString = mSelectedImageUri.toString();
+            Settings.System.putStringForUser(resolver,
+                    Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, uriString,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putIntForUser(resolver,
+                    Settings.System.STATUS_BAR_CUSTOM_HEADER, 1,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putStringForUser(resolver,
+                    Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, "static",
+                    UserHandle.USER_CURRENT);
+            Settings.System.putStringForUser(resolver,
+                    Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, null,
+                    UserHandle.USER_CURRENT);
+            notifyHeaderSettingsChanged(resolver);
+        } else {
+            Settings.System.putStringForUser(resolver,
+                    Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, null,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putStringForUser(resolver,
+                    Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, null,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putIntForUser(resolver,
+                    Settings.System.STATUS_BAR_CUSTOM_HEADER, 0,
+                    UserHandle.USER_CURRENT);
+            notifyHeaderSettingsChanged(resolver);
+        }
 
         Intent result = new Intent();
-        result.putExtra("selected_image", uriString);
+        result.putExtra("selected_image",
+                mSelectedIsFileHeader ? mSelectedFilePath : (
+                        mSelectedImageUri != null ? mSelectedImageUri.toString() : null));
         setResult(RESULT_OK, result);
         finish();
     }
@@ -271,12 +455,24 @@ public class HeaderImageGalleryActivity extends Activity {
 
     private void selectNone() {
         mSelectedImageUri = null;
+        mSelectedFilePath = null;
+        mSelectedIsFileHeader = false;
         mSelectedPosition = -1;
         mAdapter.setSelectedPosition(-1);
+        if (mSelectedImageText != null) {
+            mSelectedImageText.setText(R.string.qs_header_image_none_selected);
+        }
         updatePreview();
     }
 
     private void updatePreview() {
+        if (mSelectedIsFileHeader && mSelectedFilePath != null) {
+            Drawable drawable = loadDrawableFromFile(mSelectedFilePath);
+            if (drawable != null) {
+                mPreviewImage.setImageDrawable(drawable);
+                return;
+            }
+        }
         if (mSelectedImageUri == null) {
             mPreviewImage.setImageResource(R.drawable.ic_settings_display);
             return;
@@ -289,7 +485,7 @@ public class HeaderImageGalleryActivity extends Activity {
         mPreviewImage.setImageResource(R.drawable.ic_settings_display);
     }
 
-    private List<HeaderImageInfo> loadHeaderImages() {
+    private List<HeaderImageInfo> loadStaticHeaderImages() {
         List<HeaderImageInfo> images = new ArrayList<>();
         try {
             final Resources sysuiRes = getPackageManager().getResourcesForApplication(SYSUI_PACKAGE_NAME);
@@ -330,15 +526,35 @@ public class HeaderImageGalleryActivity extends Activity {
     }
 
     private void preloadThumbnails(int targetWidthPx) {
-        final ExecutorService executor = Executors.newFixedThreadPool(2);
         for (HeaderImageInfo image : mImages) {
-            executor.execute(() -> image.getThumbnail(getApplicationContext(), targetWidthPx));
+            image.preloadThumbnail(getApplicationContext(), targetWidthPx);
         }
-        executor.shutdown();
+    }
+
+    @Nullable
+    private Drawable loadDrawableFromFile(@NonNull String path) {
+        try {
+            return ImageDecoder.decodeDrawable(ImageDecoder.createSource(new File(path)));
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to load file preview: " + path, e);
+            return null;
+        }
     }
 
     @Nullable
     private Drawable loadDrawableFromHeaderUri(@NonNull String headerUri) {
+        if (headerUri.startsWith("android.resource://")) {
+            try {
+                return ImageDecoder.decodeDrawable(
+                        ImageDecoder.createSource(getContentResolver(), Uri.parse(headerUri)));
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to load resource preview: " + headerUri, e);
+                return null;
+            }
+        }
+        if (headerUri.startsWith("file://")) {
+            return loadDrawableFromFile(headerUri.substring("file://".length()));
+        }
         try {
             String packageName = SYSUI_PACKAGE_NAME;
             String drawableName = headerUri;

@@ -50,17 +50,50 @@
     <string name="qs_header_title">QS Header</string>
     <string name="qs_header_summary">Customize the Quick Settings header image and visibility</string>
     <string name="qs_header_intro_title">Background behind Quick Settings</string>
-    <string name="qs_header_intro_summary">Pick a header from the gallery, preview it, then Apply or None. Header height sets how tall the image band is.</string>
+    <string name="qs_header_intro_summary">Pick a header from the gallery (static images from SystemUI and bundled animated GIFs). No download required — animated headers ship in the ROM like static headers.</string>
     <string name="qs_header_image_category">Header image</string>
     <string name="qs_header_appearance_category">Appearance</string>
     <string name="qs_header_enable_title">Show custom header</string>
     <string name="qs_header_enable_summary">Display a custom image behind the Quick Settings panel</string>
     <string name="qs_header_height_title">Header height</string>
-    <string name="qs_header_height_summary">Vertical size of the header image area</string>
+    <string name="qs_header_height_summary">Vertical size of the header image (80–700 dp)</string>
     <string name="qs_header_height_summary_value">Height: %1$d dp</string>
     <string name="qs_header_shadow_title">Header shadow fade</string>
     <string name="qs_header_shadow_summary">How strongly the header image fades at the bottom</string>
     <string name="qs_header_shadow_summary_value">Fade: %1$d</string>
+
+    <string name="qs_ios_style_category">Quick Settings style</string>
+    <string name="qs_ios_style_title">QS panel style</string>
+    <string name="qs_ios_style_legacy">Android</string>
+    <string name="qs_ios_style_stock">Stock</string>
+    <string name="qs_ios_style_panel_top">Panels</string>
+    <string name="qs_ios_style_circular_bottom">Atreyu</string>
+    <string name="qs_ios_style_nothing">Player</string>
+    <string name="qs_ios_style_nothing_bento">Basic</string>
+    <string name="qs_ios_style_nothing_ios">Retro</string>
+    <string name="qs_ios_style_material_labeled">Material</string>
+
+    <string-array name="qs_ios_style_entries">
+        <item>@string/qs_ios_style_legacy</item>
+        <item>@string/qs_ios_style_stock</item>
+        <item>@string/qs_ios_style_panel_top</item>
+        <item>@string/qs_ios_style_circular_bottom</item>
+        <item>@string/qs_ios_style_nothing</item>
+        <item>@string/qs_ios_style_nothing_bento</item>
+        <item>@string/qs_ios_style_nothing_ios</item>
+        <item>@string/qs_ios_style_material_labeled</item>
+    </string-array>
+
+    <string-array name="qs_ios_style_values">
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
     <string name="qs_header_image_title">QS Header Image</string>
     <string name="qs_header_image_summary">Choose a custom image for the quick settings header</string>
     <string name="qs_header_image_gallery_title">Select Header Image</string>
@@ -80,6 +113,11 @@
     <string name="qs_header_daylight_pack_default">Default</string>
     <string name="qs_header_file_pick_title">Choose image file</string>
     <string name="qs_header_file_pick_summary">Pick an image from storage for file provider</string>
+    <string name="qs_header_animated_sync_progress">Loading animated headers…</string>
+    <string name="qs_header_animated_sync_failed">Could not load animated headers: %1$s</string>
+    <string name="qs_header_animated_install_failed">Could not install bundled animated headers: %1$s</string>
+    <string name="qs_header_animated_default_applied">Default animated header installed. Tap Apply to keep or choose another.</string>
+    <string name="qs_header_animated_selected">Animated: %1$s</string>
     <string name="qs_header_footer">Customize the Quick Settings panel header with different images and control when they are displayed.</string>
     <string name="display_customizations3_title">Animation</string>
     <string name="display_customizations3_intro_title">Transition &amp; speed</string>

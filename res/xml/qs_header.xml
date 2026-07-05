@@ -63,13 +63,14 @@
         android:title="@string/qs_header_appearance_category"
         android:order="1">
 
+        <!-- crDroid-style band height (CENTER_CROP). Raise for taller coverage. -->
         <com.android.settings.widget.SeekBarPreference
             android:key="qs_header_height"
             android:title="@string/qs_header_height_title"
             android:summary="@string/qs_header_height_summary"
-            android:defaultValue="142"
+            android:defaultValue="156"
             android:min="80"
-            android:max="260"
+            android:max="700"
             android:order="0"
             settings:layout="@layout/adaptive_preference_card_seekbar" />
 
@@ -83,6 +84,21 @@
             android:max="255"
             android:order="1" />
         -->
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="qs_ios_style_category"
+        android:title="@string/qs_ios_style_category"
+        android:order="2">
+
+        <ListPreference
+            android:key="qs_ios_style"
+            android:title="@string/qs_ios_style_title"
+            android:entries="@array/qs_ios_style_entries"
+            android:entryValues="@array/qs_ios_style_values"
+            android:defaultValue="1"
+            settings:layout="@layout/adaptive_preference_card" />
 
     </PreferenceCategory>
 
