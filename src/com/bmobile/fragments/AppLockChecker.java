@@ -50,7 +50,14 @@ public final class AppLockChecker {
             return false;
         }
         AppLockHelper helper = AppLockHelper.get(context);
-        return helper != null && helper.needsUnlockChallenge(pageId);
+        if (helper == null || !helper.isMasterLockReady()) {
+            return false;
+        }
+        helper.ensureMandatoryPagesLocked();
+        if (!helper.isPageProtected(pageId) && !MasterLockPages.isMandatory(pageId)) {
+            return false;
+        }
+        return helper.needsUnlockChallenge(pageId);
     }
 
     public static void launchChallenge(Fragment fragment, String pageId) {
@@ -59,6 +66,15 @@ public final class AppLockChecker {
         }
         Intent gate = buildGateIntent(fragment.requireContext(), pageId);
         fragment.startActivityForResult(gate, REQUEST_APP_LOCK_CHALLENGE);
+    }
+
+    /** Master-password gate for activities and preference controllers. */
+    public static void launchChallenge(Activity activity, String pageId, int requestCode) {
+        if (activity == null) {
+            return;
+        }
+        Intent gate = buildGateIntent(activity, pageId);
+        activity.startActivityForResult(gate, requestCode);
     }
 
     /** @deprecated Use {@link #launchChallenge(Fragment, String)} */
@@ -77,7 +93,8 @@ public final class AppLockChecker {
         gate.putExtra(AppLockManager.EXTRA_PAGE_ID, pageId);
         gate.putExtra(AppLockManager.EXTRA_RETURN_TO_CALLER, true);
         gate.putExtra(Intent.EXTRA_USER_ID, UserHandle.myUserId());
-        gate.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+        gate.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
+                | Intent.FLAG_ACTIVITY_NO_ANIMATION);
         return gate;
     }
 

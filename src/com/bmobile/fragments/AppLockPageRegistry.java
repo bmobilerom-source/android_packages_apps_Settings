@@ -6,8 +6,9 @@ package com.bmobile.fragments;
 
 import com.android.settings.R;
 import com.android.settings.applications.specialaccess.AppSecSettings;
-import com.android.settings.deviceinfo.BMobileAccountsFragment;
+import com.android.settings.deviceinfo.BMobileUserInfoFragment;
 import com.android.settings.deviceinfo.UserInfoFragement;
+import com.android.settings.location.BLocationSettings;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -33,28 +34,19 @@ final class AppLockPageRegistry {
     private static final List<Entry> ENTRIES = Collections.unmodifiableList(Arrays.asList(
             // Top-level Settings dashboards (parent profile)
             new Entry("app_lock_page_user_hub",
-                    UserInfoFragement.class.getName(),
+                    BMobileUserInfoFragment.class.getName(),
                     R.string.user_action_hub_title,
                     R.string.app_lock_page_user_hub_detail),
-            // Hidden for now — re-enable when ready:
-            // DisplayPageGrid, CustomDashboardSettings, BMobileDashboardSettings,
-            // YrCustomDashboardSettings, KidsSafeDashboardSettings
 
             // Action hub destinations (Atomichub2 cards)
-            new Entry("app_lock_page_accounts",
-                    BMobileAccountsFragment.class.getName(),
-                    R.string.bmobile_accounts_title,
-                    R.string.app_lock_page_group_action_hub),
             new Entry("app_lock_page_apps",
                     SystemApplicationSettings.class.getName(),
                     R.string.apps_dashboard_title,
                     R.string.app_lock_page_group_action_hub),
-            // Hidden for now — re-enable when ready:
-            // BMobileSettingsFragment, DeviceTweaksSettings, SystemOptimizationSettings
-            // new Entry("app_lock_page_bmobile_settings",
-            //         BMobileSettingsFragment.class.getName(),
-            //         R.string.bmobile_settings_title,
-            //         R.string.app_lock_page_group_action_hub),
+            new Entry("app_lock_page_bmobile_settings",
+                    BMobileSettingsFragment.class.getName(),
+                    R.string.bmobile_settings_title,
+                    R.string.app_lock_page_group_action_hub),
             new Entry("app_lock_page_study_helper",
                     StudyHelperSettingsFragment.class.getName(),
                     R.string.study_helper_title,
@@ -63,18 +55,20 @@ final class AppLockPageRegistry {
                     InboxAiSettingsFragment.class.getName(),
                     R.string.inbox_ai_title,
                     R.string.app_lock_page_group_action_hub),
-            // new Entry("app_lock_page_device_tweaks",
-            //         DeviceTweaksSettings.class.getName(),
-            //         R.string.device_tweaks_title,
-            //         R.string.app_lock_page_group_action_hub),
-            // new Entry("app_lock_page_system_optimization",
-            //         SystemOptimizationSettings.class.getName(),
-            //         R.string.system_optimization_title,
-            //         R.string.app_lock_page_group_action_hub),
             new Entry("app_lock_page_app_security",
                     AppSecSettings.class.getName(),
                     R.string.appsec_category_title,
                     R.string.app_lock_page_group_action_hub),
+            new Entry("app_lock_page_location_privacy",
+                    BLocationSettings.class.getName(),
+                    R.string.location_privacy_dashboard_title,
+                    R.string.app_lock_page_group_action_hub),
+
+            // Legacy user hub class name (some dashboard layouts)
+            new Entry("app_lock_page_user_hub_legacy",
+                    UserInfoFragement.class.getName(),
+                    R.string.user_action_hub_title,
+                    R.string.app_lock_page_user_hub_detail),
 
             // Installed apps (activity interceptor)
             new Entry("app_lock_page_aurora_store",

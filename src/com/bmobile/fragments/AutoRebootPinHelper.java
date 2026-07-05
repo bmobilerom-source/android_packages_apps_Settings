@@ -16,109 +16,44 @@
 package com.bmobile.fragments;
 
 import android.app.Activity;
-import android.app.KeyguardManager;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
 import android.util.Log;
-import com.android.settings.password.ConfirmDeviceCredentialActivity;
 
 /**
- * Helper class for PIN verification (1471) for Auto Reboot feature.
- * Requires device credential (PIN/Password/Pattern) verification before allowing
- * changes to auto reboot settings.
+ * Launches the master-password gate for sensitive Settings actions that previously used
+ * {@code ConfirmDeviceCredentialActivity}.
  */
-public class AutoRebootPinHelper {
+public final class AutoRebootPinHelper {
     private static final String TAG = "AutoRebootPinHelper";
-    private static final String REQUIRED_PIN = "1471";
-    private static final int REQUEST_CODE_CONFIRM_CREDENTIAL = 1001;
 
-    /**
-     * Check if PIN verification is required and valid.
-     * For auto reboot, we require device credential verification (not a specific PIN).
-     * The "1471" is a reference code, but we use device credential for security.
-     */
-    public static boolean verifyPin(Context context, String enteredPin) {
-        // For security, we use device credential verification instead of a hardcoded PIN
-        // The "1471" is a reference, but actual security uses device lock screen
-        if (enteredPin == null) {
-            return false;
-        }
-        
-        // Basic validation - in production, use device credential verification
-        // This is a placeholder - actual implementation should use ConfirmDeviceCredentialActivity
-        return enteredPin.equals(REQUIRED_PIN);
+    private AutoRebootPinHelper() {
     }
 
-    /**
-     * Launch device credential confirmation for auto reboot changes.
-     * This ensures only authorized users can modify auto reboot settings.
-     */
-    public static void launchCredentialConfirmation(Activity activity, int requestCode) {
-        launchCredentialConfirmation(activity, requestCode,
-                com.android.settings.R.string.auto_reboot_confirm_credential_title,
-                com.android.settings.R.string.auto_reboot_confirm_credential_description);
+    /** True when master password protection is active and this target needs a challenge. */
+    public static boolean requiresChallenge(Context context, String pageId) {
+        return AppLockChecker.shouldChallenge(context, pageId);
     }
 
-    /**
-     * Launch device credential confirmation with custom title and description.
-     */
-    public static void launchCredentialConfirmation(Activity activity, int requestCode,
-            int titleResId, int descriptionResId) {
+    /** Opens the master-password gate; no-op when master lock is not configured. */
+    public static void launchMasterLockConfirmation(Activity activity, String pageId,
+            int requestCode) {
         if (activity == null) {
-            Log.e(TAG, "Activity is null, cannot launch credential confirmation");
+            Log.e(TAG, "Activity is null, cannot launch master lock confirmation");
             return;
         }
-
-        try {
-            KeyguardManager km = activity.getSystemService(KeyguardManager.class);
-            if (km == null) {
-                Log.e(TAG, "KeyguardManager is null");
-                return;
-            }
-
-            if (!km.isKeyguardSecure()) {
-                Log.d(TAG, "Device does not have a secure lock screen - skipping verification");
-                return;
-            }
-
-            Intent intent = new Intent();
-            intent.setClassName("com.android.settings",
-                    ConfirmDeviceCredentialActivity.class.getName());
-            intent.putExtra(android.app.KeyguardManager.EXTRA_TITLE,
-                    activity.getString(titleResId));
-            intent.putExtra(android.app.KeyguardManager.EXTRA_DESCRIPTION,
-                    activity.getString(descriptionResId));
-            intent.putExtra(android.app.KeyguardManager.EXTRA_DISALLOW_BIOMETRICS_IF_POLICY_EXISTS, false);
-
-            activity.startActivityForResult(intent, requestCode);
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to launch credential confirmation", e);
+        if (!requiresChallenge(activity, pageId)) {
+            Log.d(TAG, "Master lock challenge not required for " + pageId);
+            return;
         }
+        AppLockChecker.launchChallenge(activity, pageId, requestCode);
     }
 
-    /**
-     * Check if the result from credential confirmation is valid.
-     */
-    public static boolean isCredentialConfirmed(int resultCode) {
+    public static boolean isMasterLockConfirmed(int resultCode) {
         return resultCode == Activity.RESULT_OK;
     }
 
-    /** True when the device has a PIN, pattern, or password configured. */
-    public static boolean isDeviceSecure(Context context) {
-        if (context == null) {
-            return false;
-        }
-        KeyguardManager km = context.getSystemService(KeyguardManager.class);
-        return km != null && km.isKeyguardSecure();
-    }
-
-    /**
-     * Simple PIN entry dialog helper (for fallback if credential confirmation fails).
-     * In production, prefer device credential verification.
-     */
-    public static boolean checkSimplePin(String enteredPin) {
-        return enteredPin != null && enteredPin.equals(REQUIRED_PIN);
+    /** @deprecated Use {@link #isMasterLockConfirmed(int)} */
+    public static boolean isCredentialConfirmed(int resultCode) {
+        return isMasterLockConfirmed(resultCode);
     }
 }
-

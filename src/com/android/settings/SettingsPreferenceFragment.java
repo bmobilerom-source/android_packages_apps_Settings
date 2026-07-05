@@ -244,6 +244,7 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
 
     @Override
     public void onResume() {
+        super.onResume();
         if (com.bmobile.fragments.AppLockChecker.shouldChallenge(this)) {
             mAppLockChallengePending = true;
             com.bmobile.fragments.AppLockChecker.launchChallenge(this,
@@ -251,7 +252,6 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
             return;
         }
         mAppLockChallengePending = false;
-        super.onResume();
         applyAdaptivePreferenceCards();
         highlightPreferenceIfNeeded();
     }
@@ -264,6 +264,10 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
                     && getActivity() != null) {
                 getActivity().getOnBackPressedDispatcher().onBackPressed();
                 return;
+            }
+            if (resultCode == android.app.Activity.RESULT_OK) {
+                applyAdaptivePreferenceCards();
+                highlightPreferenceIfNeeded();
             }
         }
         super.onActivityResult(requestCode, resultCode, data);

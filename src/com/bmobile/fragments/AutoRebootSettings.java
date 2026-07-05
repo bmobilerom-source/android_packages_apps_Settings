@@ -7,7 +7,6 @@
 package com.bmobile.fragments;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
@@ -26,16 +25,6 @@ import java.util.List;
 public class AutoRebootSettings extends DashboardFragment {
 
     private static final String TAG = "AutoRebootSettings";
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        AutoRebootMainSwitchController controller =
-                (AutoRebootMainSwitchController) use(AutoRebootMainSwitchController.class);
-        if (controller != null) {
-            controller.handleActivityResult(requestCode, resultCode, data);
-        }
-    }
 
     @Override
     public int getMetricsCategory() {

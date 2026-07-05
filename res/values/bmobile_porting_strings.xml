@@ -75,6 +75,12 @@
     <string name="musictap_settings_title">Music Tap</string>
     <string name="musictap_settings_summary">Volume-button media controls — no network, no analytics</string>
     <string name="keywords_musictap_settings">music tap volume button media controls playback haptic</string>
+
+    <!-- Ambient Music (com.sourajitk.ambient_music) -->
+    <string name="ambient_music_settings_title">Ambient Music</string>
+    <string name="ambient_music_settings_summary">Identify songs playing nearby and show them on the lock screen</string>
+    <string name="keywords_ambient_music_settings">ambient music now playing song recognition lock screen identify</string>
+
     <string name="audiofx_settings_title">AudioFX</string>
     <string name="audiofx_settings_summary">Equalizer, bass, reverb, and audio effects for music and media</string>
     <string name="keywords_audiofx_settings">audiofx equalizer audio effects bass reverb sound music</string>

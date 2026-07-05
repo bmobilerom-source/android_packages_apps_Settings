@@ -51,6 +51,7 @@ public class AppLockEnableController extends TogglePreferenceController {
             return true;
         }
         helper.setEnabled(true);
+        helper.ensureMandatoryPagesLocked();
         refreshDependents();
         return true;
     }

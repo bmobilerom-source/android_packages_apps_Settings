@@ -72,6 +72,7 @@ public class AppLockSetPasswordActivity extends Activity {
                         @Override
                         public void onPinEntered(String pin) {
                             helper.setPassword(pin);
+                            helper.ensureMandatoryPagesLocked();
                             setResult(RESULT_OK);
                             finish();
                         }

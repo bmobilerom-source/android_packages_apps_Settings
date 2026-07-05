@@ -6,7 +6,6 @@
 
 package com.bmobile.fragments;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 
@@ -17,7 +16,6 @@ import com.android.settings.core.TogglePreferenceController;
 
 public class AutoRebootMainSwitchController extends TogglePreferenceController {
 
-    private static final int REQUEST_CODE_CONFIRM_CREDENTIAL = 1001;
     private boolean mPendingCheckedState = false;
     private PreferenceScreen mScreen;
 
@@ -38,19 +36,6 @@ public class AutoRebootMainSwitchController extends TogglePreferenceController {
     @Override
     public boolean setChecked(boolean isChecked) {
         mPendingCheckedState = isChecked;
-
-        if (mContext instanceof Activity) {
-            Activity activity = (Activity) mContext;
-            android.app.KeyguardManager km =
-                    activity.getSystemService(android.app.KeyguardManager.class);
-            if (km != null && !km.isKeyguardSecure()) {
-                return applyPendingChange();
-            }
-            AutoRebootPinHelper.launchCredentialConfirmation(activity,
-                    REQUEST_CODE_CONFIRM_CREDENTIAL);
-            return false;
-        }
-
         return applyPendingChange();
     }
 
@@ -69,16 +54,6 @@ public class AutoRebootMainSwitchController extends TogglePreferenceController {
             refreshUi();
         }
         return success;
-    }
-
-    public boolean handleActivityResult(int requestCode, int resultCode, Intent data) {
-        if (requestCode == REQUEST_CODE_CONFIRM_CREDENTIAL) {
-            if (AutoRebootPinHelper.isCredentialConfirmed(resultCode)) {
-                return applyPendingChange();
-            }
-            refreshUi();
-        }
-        return false;
     }
 
     @Override

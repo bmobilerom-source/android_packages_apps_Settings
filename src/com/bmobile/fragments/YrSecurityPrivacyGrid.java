@@ -108,7 +108,7 @@ public class YrSecurityPrivacyGrid extends SettingsPreferenceFragment implements
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_SECURITY_HEADER_CREDENTIAL
-                && AutoRebootPinHelper.isCredentialConfirmed(resultCode)) {
+                && AutoRebootPinHelper.isMasterLockConfirmed(resultCode)) {
             launchParentSecurityDashboard();
         }
     }
@@ -118,11 +118,11 @@ public class YrSecurityPrivacyGrid extends SettingsPreferenceFragment implements
         if (activity == null) {
             return;
         }
-        if (AutoRebootPinHelper.isDeviceSecure(activity)) {
-            AutoRebootPinHelper.launchCredentialConfirmation(activity,
-                    REQUEST_CODE_SECURITY_HEADER_CREDENTIAL,
-                    R.string.securitygrid_header_confirm_credential_title,
-                    R.string.securitygrid_header_confirm_credential_description);
+        if (AutoRebootPinHelper.requiresChallenge(activity,
+                MasterLockPages.SECURITY_GRID_PARENT_DASHBOARD)) {
+            AutoRebootPinHelper.launchMasterLockConfirmation(activity,
+                    MasterLockPages.SECURITY_GRID_PARENT_DASHBOARD,
+                    REQUEST_CODE_SECURITY_HEADER_CREDENTIAL);
         } else {
             launchParentSecurityDashboard();
         }

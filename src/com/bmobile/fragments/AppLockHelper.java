@@ -60,6 +60,23 @@ final class AppLockHelper {
         return mManager.isPageLocked(pageId);
     }
 
+    /** Master password is configured and private page lock is active. */
+    boolean isMasterLockReady() {
+        return isEnabled() && isPasswordSet();
+    }
+
+    /** Ensures former screen-lock pages stay enrolled in the protected-pages list. */
+    void ensureMandatoryPagesLocked() {
+        if (!isMasterLockReady()) {
+            return;
+        }
+        for (String pageId : MasterLockPages.getPageIds()) {
+            if (!isPageProtected(pageId)) {
+                addLockedPage(pageId);
+            }
+        }
+    }
+
     boolean isPageProtected(String pageId) {
         return mManager.isPageProtected(pageId);
     }
