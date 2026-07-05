@@ -92,7 +92,8 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
     @Override
     public int getAvailabilityStatus(int subId) {
         if ((Flags.isDualSimOnboardingEnabled() && !mIsInSetupWizard)
-                || mSubscriptionManager.getActiveSubscriptionInfo(subId) == null
+                || (!mIsInSetupWizard
+                        && mSubscriptionManager.getActiveSubscriptionInfo(subId) == null)
                 || !mSubscriptionManager.isUsableSubscriptionId(subId)
                 || !DataUsageUtils.hasMobileData(mContext)) {
             return CONDITIONALLY_UNAVAILABLE;
@@ -152,6 +153,9 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
             return true;
         }
 
+        if (mFragmentManager != null) {
+            showDialog(mDialogType);
+        }
         return false;
     }
 
@@ -183,11 +187,14 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
             mPreference.setEnabled(true);
             mPreference.setSummary(R.string.mobile_data_settings_summary);
         }
-        if (!mSubscriptionInfoEntity.isValidSubscription) {
+        if (!mSubscriptionInfoEntity.isValidSubscription && !mIsInSetupWizard) {
             mPreference.setSelectable(false);
             mPreference.setSummary(R.string.mobile_data_settings_summary_unavailable);
         } else {
             mPreference.setSelectable(true);
+            if (!mSubscriptionInfoEntity.isValidSubscription) {
+                mPreference.setSummary(R.string.mobile_data_settings_summary);
+            }
         }
     }
 

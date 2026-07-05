@@ -66,7 +66,6 @@ public class DeviceTweaksSettings extends DashboardFragment {
 
         // Developer & USB Security
         controllers.add(new UsbDebuggingController(context, "usb_debugging"));
-        controllers.add(new DeveloperOptionsController(context, "developer_options"));
 
         return controllers;
     }

@@ -39,6 +39,7 @@ import android.os.PowerManager;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
+import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
@@ -283,7 +284,34 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     public NetworkProviderSettings() {
         super(DISALLOW_CONFIG_WIFI);
-        mSubId = SubscriptionManager.getActiveDataSubscriptionId();
+        mSubId = resolveMobileDataSubscriptionId(null);
+    }
+
+    /**
+     * During setup the active data subscription may not be assigned yet; fall back so the
+     * mobile data toggle is usable on the network setup screen.
+     */
+    private static int resolveMobileDataSubscriptionId(Context context) {
+        int subId = SubscriptionManager.getActiveDataSubscriptionId();
+        if (SubscriptionManager.isValidSubscriptionId(subId)) {
+            return subId;
+        }
+        subId = SubscriptionManager.getDefaultSubscriptionId();
+        if (SubscriptionManager.isValidSubscriptionId(subId)) {
+            return subId;
+        }
+        if (context != null) {
+            final SubscriptionManager subscriptionManager =
+                    context.getSystemService(SubscriptionManager.class);
+            if (subscriptionManager != null) {
+                final List<SubscriptionInfo> subscriptions =
+                        subscriptionManager.getActiveSubscriptionInfoList();
+                if (subscriptions != null && !subscriptions.isEmpty()) {
+                    return subscriptions.get(0).getSubscriptionId();
+                }
+            }
+        }
+        return SubscriptionManager.INVALID_SUBSCRIPTION_ID;
     }
 
     @Override
@@ -338,6 +366,9 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         mAirplaneModeEnabler = new AirplaneModeEnabler(getContext(), this);
         mDataStateListener = new MobileDataEnabledListener(getContext(), this);
         mIsInSetupWizard = WizardManagerHelper.isAnySetupWizard(intent);
+        if (mIsInSetupWizard && !SubscriptionManager.isValidSubscriptionId(mSubId)) {
+            mSubId = resolveMobileDataSubscriptionId(context);
+        }
 
         // TODO(b/37429702): Add animations and preference comparator back after initial screen is
         // loaded (ODR).

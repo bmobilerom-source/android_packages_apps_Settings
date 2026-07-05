@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  KidsSafe / KS Fun slim sound page: volume sliders and ringtone pickers only.
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/sound_settings"
+    android:key="ks_sound_settings"
+    settings:keywords="@string/keywords_sounds">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="ks_sounds_illustration"
+        settings:searchable="false"
+        android:order="-1001"
+        app:lottie_rawRes="@raw/sound"/>
+
+    <com.android.settings.notification.VolumeSeekBarPreference
+        android:key="media_volume"
+        android:layout="@layout/adaptive_volume_card_progress"
+        android:icon="@drawable/ic_media_stream"
+        android:title="@string/media_volume_option_title"
+        android:order="-180"
+        settings:userRestriction="no_adjust_volume"
+        settings:controller="com.android.settings.notification.MediaVolumePreferenceController"/>
+
+    <com.android.settings.notification.VolumeSeekBarPreference
+        android:key="call_volume"
+        android:layout="@layout/adaptive_volume_card_progress"
+        android:icon="@drawable/ic_local_phone_24_lib"
+        android:title="@string/call_volume_option_title"
+        android:order="-170"
+        settings:userRestriction="no_adjust_volume"
+        settings:controller="com.android.settings.notification.CallVolumePreferenceController"/>
+
+    <com.android.settings.notification.VolumeSeekBarPreference
+        android:key="separate_ring_volume"
+        android:layout="@layout/adaptive_volume_card_progress"
+        android:icon="@drawable/ic_ring_volume"
+        android:title="@string/separate_ring_volume_option_title"
+        android:order="-155"
+        settings:userRestriction="no_adjust_volume"
+        settings:controller="com.android.settings.notification.SeparateRingVolumePreferenceController"/>
+
+    <com.android.settings.notification.VolumeSeekBarPreference
+        android:key="notification_volume"
+        android:layout="@layout/adaptive_volume_card_progress"
+        android:icon="@drawable/ic_notifications"
+        android:title="@string/notification_volume_option_title"
+        android:order="-150"
+        settings:userRestriction="no_adjust_volume"
+        settings:controller="com.android.settings.notification.NotificationVolumePreferenceController"
+        settings:unavailableSliceSubtitle="@string/notification_volume_disabled_summary"/>
+
+    <com.android.settings.notification.VolumeSeekBarPreference
+        android:key="alarm_volume"
+        android:layout="@layout/adaptive_volume_card_progress"
+        android:icon="@*android:drawable/ic_audio_alarm"
+        android:title="@string/alarm_volume_option_title"
+        android:order="-140"
+        settings:userRestriction="no_adjust_volume"
+        settings:controller="com.android.settings.notification.AlarmVolumePreferenceController"/>
+
+    <com.android.settings.DefaultRingtonePreference
+        android:key="phone_ringtone"
+        android:title="@string/ringtone_title"
+        android:dialogTitle="@string/ringtone_title"
+        android:summary="@string/summary_placeholder"
+        android:ringtoneType="ringtone"
+        android:order="-120"
+        settings:layout="@layout/adaptive_preference_card_top"
+        settings:keywords="@string/sound_settings"/>
+
+    <com.android.settings.DefaultRingtonePreference
+        android:key="notification_ringtone"
+        android:title="@string/notification_ringtone_title"
+        android:dialogTitle="@string/notification_ringtone_title"
+        android:summary="@string/summary_placeholder"
+        android:ringtoneType="notification"
+        android:order="-119"
+        settings:layout="@layout/adaptive_preference_card_middle" />
+
+    <com.android.settings.DefaultRingtonePreference
+        android:key="alarm_ringtone"
+        android:title="@string/alarm_ringtone_title"
+        android:dialogTitle="@string/alarm_ringtone_title"
+        android:summary="@string/summary_placeholder"
+        android:persistent="false"
+        android:ringtoneType="alarm"
+        android:order="-60"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
+
+</PreferenceScreen>
