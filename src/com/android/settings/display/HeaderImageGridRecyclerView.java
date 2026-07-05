@@ -18,19 +18,16 @@ package com.android.settings.display;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.MotionEvent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 /**
- * RecyclerView tuned for header image grids: faster flings and no sticky momentum
- * after a previous scroll gesture ends.
+ * RecyclerView tuned for header image grids: no overscroll rubber-banding and no nested
+ * scroll handoff (the grid is the only scrollable region in the gallery layout).
  */
 public class HeaderImageGridRecyclerView extends RecyclerView {
-
-    private static final float FLING_VELOCITY_MULTIPLIER = 1.35f;
 
     public HeaderImageGridRecyclerView(@NonNull Context context) {
         super(context);
@@ -52,20 +49,6 @@ public class HeaderImageGridRecyclerView extends RecyclerView {
         setClipToPadding(true);
         setClipChildren(true);
         setOverScrollMode(OVER_SCROLL_NEVER);
-    }
-
-    @Override
-    public boolean fling(int velocityX, int velocityY) {
-        return super.fling(
-                (int) (velocityX * FLING_VELOCITY_MULTIPLIER),
-                (int) (velocityY * FLING_VELOCITY_MULTIPLIER));
-    }
-
-    @Override
-    public boolean onInterceptTouchEvent(MotionEvent event) {
-        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            stopScroll();
-        }
-        return super.onInterceptTouchEvent(event);
+        setNestedScrollingEnabled(false);
     }
 }

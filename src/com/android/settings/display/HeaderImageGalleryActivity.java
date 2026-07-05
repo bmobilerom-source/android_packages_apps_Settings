@@ -39,8 +39,6 @@ import com.android.settings.R;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Activity for selecting QS header images from a gallery grid
@@ -330,11 +328,9 @@ public class HeaderImageGalleryActivity extends Activity {
     }
 
     private void preloadThumbnails(int targetWidthPx) {
-        final ExecutorService executor = Executors.newFixedThreadPool(2);
         for (HeaderImageInfo image : mImages) {
-            executor.execute(() -> image.getThumbnail(getApplicationContext(), targetWidthPx));
+            image.preloadThumbnail(getApplicationContext(), targetWidthPx);
         }
-        executor.shutdown();
     }
 
     @Nullable

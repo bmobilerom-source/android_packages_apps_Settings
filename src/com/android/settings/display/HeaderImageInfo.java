@@ -23,7 +23,13 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 /**
  * Data class for header image information
@@ -31,6 +37,10 @@ import android.util.Log;
 public class HeaderImageInfo {
     private static final String TAG = "HeaderImageInfo";
     private static final int DEFAULT_THUMBNAIL_WIDTH_PX = 200;
+
+    private static final ExecutorService THUMBNAIL_EXECUTOR =
+            Executors.newFixedThreadPool(3);
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
 
     private final String mName;
     private final String mPackageName;
@@ -53,19 +63,56 @@ public class HeaderImageInfo {
         return mName;
     }
 
-    /**
-     * Returns a downsampled thumbnail suitable for grid cells. Full-resolution assets are
-     * decoded with {@link BitmapFactory.Options#inSampleSize} to reduce memory and scroll jank.
-     */
-    public Drawable getThumbnail(Context context, int targetWidthPx) {
+    /** Returns a cached thumbnail if already decoded, otherwise null. */
+    public Drawable getCachedThumbnail(int targetWidthPx) {
         if (targetWidthPx <= 0) {
             targetWidthPx = DEFAULT_THUMBNAIL_WIDTH_PX;
         }
-        if (mCachedDrawable != null && mCachedTargetWidthPx == targetWidthPx) {
-            return mCachedDrawable;
+        synchronized (this) {
+            if (mCachedDrawable != null && mCachedTargetWidthPx == targetWidthPx) {
+                return mCachedDrawable;
+            }
+        }
+        return null;
+    }
+
+    /** Decodes off the main thread and delivers the result on the UI thread. */
+    public void loadThumbnail(Context context, int targetWidthPx, Consumer<Drawable> callback) {
+        if (targetWidthPx <= 0) {
+            targetWidthPx = DEFAULT_THUMBNAIL_WIDTH_PX;
+        }
+        final Drawable cached = getCachedThumbnail(targetWidthPx);
+        if (cached != null) {
+            callback.accept(cached);
+            return;
         }
         if (mDrawableResId == 0) {
-            return null;
+            callback.accept(null);
+            return;
+        }
+        final int widthPx = targetWidthPx;
+        final Context appContext = context.getApplicationContext();
+        THUMBNAIL_EXECUTOR.execute(() -> {
+            final Drawable drawable = decodeThumbnail(appContext, widthPx);
+            MAIN_HANDLER.post(() -> callback.accept(drawable));
+        });
+    }
+
+    /** Warms the cache on a background thread. */
+    public void preloadThumbnail(Context context, int targetWidthPx) {
+        if (getCachedThumbnail(targetWidthPx) != null) {
+            return;
+        }
+        final int widthPx = targetWidthPx <= 0 ? DEFAULT_THUMBNAIL_WIDTH_PX : targetWidthPx;
+        final Context appContext = context.getApplicationContext();
+        THUMBNAIL_EXECUTOR.execute(() -> decodeThumbnail(appContext, widthPx));
+    }
+
+    private Drawable decodeThumbnail(Context context, int targetWidthPx) {
+        synchronized (this) {
+            if (mCachedDrawable != null && mCachedTargetWidthPx == targetWidthPx) {
+                return mCachedDrawable;
+            }
         }
         try {
             final PackageManager pm = context.getPackageManager();
@@ -83,9 +130,12 @@ public class HeaderImageInfo {
             if (bitmap == null) {
                 return null;
             }
-            mCachedDrawable = new BitmapDrawable(context.getResources(), bitmap);
-            mCachedTargetWidthPx = targetWidthPx;
-            return mCachedDrawable;
+            final Drawable drawable = new BitmapDrawable(context.getResources(), bitmap);
+            synchronized (this) {
+                mCachedDrawable = drawable;
+                mCachedTargetWidthPx = targetWidthPx;
+            }
+            return drawable;
         } catch (Exception e) {
             Log.w(TAG, "Failed to load thumbnail: " + mPackageName + " resId=" + mDrawableResId, e);
             return null;
