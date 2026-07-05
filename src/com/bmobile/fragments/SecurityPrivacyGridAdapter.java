@@ -272,15 +272,11 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
                 // TextClock is already in the layout, it will update automatically
             }
             
-            // Handle Security Header card — opens Parent top-level dashboard (credential-gated in fragment)
+            // Security Header card — display-only for now (Parent dashboard launch disabled)
             if (item.cardType == CARD_TYPE_SECURITY_HEADER) {
-                holder.itemView.setClickable(true);
-                holder.itemView.setFocusable(true);
-                holder.itemView.setOnClickListener(v -> {
-                    if (headerClickListener != null) {
-                        headerClickListener.run();
-                    }
-                });
+                holder.itemView.setClickable(false);
+                holder.itemView.setFocusable(false);
+                holder.itemView.setOnClickListener(null);
             }
             
             // Ensure all cards are visible (no placeholder cards)

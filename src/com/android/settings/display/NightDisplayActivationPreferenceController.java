@@ -76,6 +76,9 @@ public class NightDisplayActivationPreferenceController extends
         super.displayPreference(screen);
 
         mPreference = (MainSwitchPreference) screen.findPreference(getPreferenceKey());
+        if (mPreference == null) {
+            return;
+        }
         mPreference.addOnSwitchChangeListener(this);
         mPreference.updateStatus(mColorDisplayManager.isNightDisplayActivated());
     }

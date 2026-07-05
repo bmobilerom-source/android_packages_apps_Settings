@@ -31,7 +31,8 @@
         android:key="audio_routing_ringtone"
         android:persistent="false"
         android:title="@string/bluetooth_ringtone_title"
-        settings:controller="com.android.settings.accessibility.HearingDeviceRingtoneRoutingPreferenceController" />
+        settings:controller="com.android.settings.accessibility.HearingDeviceRingtoneRoutingPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card_top" />
 
     <ListPreference
         android:entries="@array/bluetooth_audio_routing_titles"
@@ -40,7 +41,8 @@
         android:key="audio_routing_call"
         android:persistent="false"
         android:title="@string/bluetooth_call_title"
-        settings:controller="com.android.settings.accessibility.HearingDeviceCallRoutingPreferenceController" />
+        settings:controller="com.android.settings.accessibility.HearingDeviceCallRoutingPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card_middle" />
 
     <ListPreference
         android:entries="@array/bluetooth_audio_routing_titles"
@@ -49,7 +51,8 @@
         android:key="audio_routing_notification"
         android:persistent="false"
         android:title="@string/bluetooth_notification_title"
-        settings:controller="com.android.settings.accessibility.HearingDeviceNotificationRoutingPreferenceController" />
+        settings:controller="com.android.settings.accessibility.HearingDeviceNotificationRoutingPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card_bottom" />
 
     <com.android.settings.accessibility.AccessibilityFooterPreference
         android:key="hearing_device_footer"

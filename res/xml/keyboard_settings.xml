@@ -19,18 +19,27 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/keyboard_settings">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="auto_brightness_video"
+        settings:searchable="false"
+        android:order="-1999"
+        settings:lottie_rawRes="@raw/Permission"/>
+
     <PreferenceCategory
         android:key="keyboards_category">
         <Preference
             android:key="virtual_keyboard_pref"
             android:title="@string/virtual_keyboard_category"
             android:fragment="com.android.settings.inputmethod.AvailableVirtualKeyboardFragment"
-            settings:keywords="@string/keywords_virtual_keyboard"/>
+            settings:keywords="@string/keywords_virtual_keyboard"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <Preference
             android:key="physical_keyboard_pref"
             android:title="@string/physical_keyboard_title"
-            android:summary="@string/summary_placeholder"/>
+            android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -43,7 +52,8 @@
             android:key="spellcheckers_settings"
             android:title="@string/spellcheckers_settings_title"
             android:persistent="false"
-            android:fragment="com.android.settings.inputmethod.SpellCheckersSettings" />
+            android:fragment="com.android.settings.inputmethod.SpellCheckersSettings" 
+        settings:layout="@layout/adaptive_preference_card_top" />
 
         <!-- User dictionary preference title and fragment will be set programmatically. -->
         <Preference
@@ -51,7 +61,8 @@
             android:title="@string/user_dict_settings_title"
             android:summary="@string/user_dict_settings_summary"
             android:fragment="com.android.settings.inputmethod.UserDictionaryList"
-            settings:controller="com.android.settings.language.UserDictionaryPreferenceController" />
+            settings:controller="com.android.settings.language.UserDictionaryPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card_bottom" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -60,7 +71,8 @@
         <com.android.settings.PointerSpeedPreference
             android:key="pointer_speed"
             android:title="@string/pointer_speed"
-            android:dialogTitle="@string/pointer_speed" />
+            android:dialogTitle="@string/pointer_speed" 
+        settings:layout="@layout/adaptive_preference_card" />
 
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="feature_touch_hovering"

@@ -42,14 +42,8 @@
             android:title="@string/usb_debugging_title"
             android:summary="@string/usb_debugging_summary"
             android:defaultValue="false"
+            settings:layout="@layout/system_warning_preference_card"
             settings:controller="com.bmobile.fragments.UsbDebuggingController" />
-
-        <SwitchPreference
-            android:key="developer_options"
-            android:title="@string/developer_options_title"
-            android:summary="@string/developer_options_summary"
-            android:defaultValue="false"
-            settings:controller="com.bmobile.fragments.DeveloperOptionsController" />
 
     </PreferenceCategory>
 
@@ -67,8 +61,8 @@
         android:title="@string/settings_backup_restore_title"
         android:summary="@string/settings_backup_restore_intro_summary"
         android:order="50"
-        settings:layout="@layout/adaptive_preference_card_middle"
-        android:fragment="com.bmobile.fragments.SettingsBackupRestore" />
+        android:fragment="com.bmobile.fragments.SettingsBackupRestore"
+        settings:layout="@layout/system_features_preference_card" />
 
     <Preference
         android:key="auto_reboot_settings"
@@ -76,6 +70,14 @@
         android:summary="@string/auto_reboot_summary"
         android:fragment="com.bmobile.fragments.AutoRebootSettings"
         android:order="100"
-        settings:layout="@layout/adaptive_preference_card_bottom" />
+        settings:layout="@layout/system_warning_preference_card" />
+
+    <Preference
+        android:key="app_lock_settings"
+        android:title="@string/app_lock_settings_title"
+        android:summary="@string/app_lock_settings_summary"
+        android:fragment="com.bmobile.fragments.AppLockSettings"
+        android:order="110"
+        settings:layout="@layout/system_features_preference_card" />
 
 </PreferenceScreen>

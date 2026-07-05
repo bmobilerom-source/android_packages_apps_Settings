@@ -67,6 +67,7 @@
         android:title="@string/trackpad_pointer_speed"
         android:order="40"
         android:selectable="false"
+        android:layout="@layout/adaptive_preference_card_seekbar"
         settings:controller="com.android.settings.inputmethod.TrackpadPointerSpeedPreferenceController"/>
 
     <SwitchPreferenceCompat

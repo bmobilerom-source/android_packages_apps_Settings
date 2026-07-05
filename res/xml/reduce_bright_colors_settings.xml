@@ -25,6 +25,7 @@
         android:key="rbc_intensity"
         android:persistent="false"
         android:title="@string/reduce_bright_colors_intensity_preference_title"
+        android:layout="@layout/adaptive_labeled_seekbar_card_progress"
         settings:textStart="@string/reduce_bright_colors_intensity_start_label"
         settings:textEnd="@string/reduce_bright_colors_intensity_end_label"
         settings:tickMark="@android:color/transparent"

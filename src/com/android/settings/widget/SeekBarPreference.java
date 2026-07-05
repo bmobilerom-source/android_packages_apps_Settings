@@ -170,10 +170,9 @@ public class SeekBarPreference extends RestrictedPreference
         view.itemView.setOnKeyListener(this);
         view.itemView.setOnHoverListener(this);
         if (!ensureSeekBar(view)) {
-            if (!getExtras().getBoolean(EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED, false)
-                    && getLayoutResource() != R.layout.adaptive_preference_card_seekbar) {
+            if (!getExtras().getBoolean(EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED, false)) {
                 getExtras().putBoolean(EXTRA_SEEKBAR_LAYOUT_REPAIR_ATTEMPTED, true);
-                setLayoutResource(R.layout.adaptive_preference_card_seekbar);
+                AdaptivePreferenceCardHelper.repairSeekBarCardLayout(this);
                 notifyChanged();
             }
             return;

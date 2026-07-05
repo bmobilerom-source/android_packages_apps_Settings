@@ -16,9 +16,17 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="accessibility_system_controls"
     android:persistent="false"
     android:title="@string/accessibility_system_controls_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="access_illust_video"
+        app:searchable="false"
+        android:order="-1000"
+        app:lottie_rawRes="@raw/syscontrol"/>
+
 
     <!-- The item is not specific to Accessibility.
         The same entry is under System, which is unlikely to be removed,
@@ -29,7 +37,8 @@
         android:persistent="false"
         android:title="@string/system_navigation_title"
         settings:searchable="false"
-        settings:controller="com.android.settings.gestures.SystemNavigationPreferenceController"/>
+        settings:controller="com.android.settings.gestures.SystemNavigationPreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <!-- The item is not specific to Accessibility.
         The same entry is under System > Gesture, which is unlikely to be removed,
@@ -40,7 +49,8 @@
         android:persistent="false"
         android:title="@string/one_handed_title"
         settings:searchable="false"
-        settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController"/>
+        settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <SwitchPreferenceCompat
         android:key="toggle_power_button_ends_call_preference"
@@ -71,6 +81,7 @@
         android:title="@string/accelerometer_title"
         android:fragment="com.android.settings.display.DeviceStateAutoRotateDetailsFragment"
         settings:searchable="false"
-        settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"/>
+        settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"
+        settings:layout="@layout/adaptive_preference_card" />
 
 </PreferenceScreen>

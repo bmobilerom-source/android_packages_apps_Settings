@@ -19,6 +19,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/language_settings">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="auto_brightness_video"
+        settings:searchable="false"
+        android:order="-1999"
+        settings:lottie_rawRes="@raw/Permission"/>
+
     <PreferenceCategory
         android:key="languages_category"
         android:title="@string/locale_picker_category_title">
@@ -26,14 +33,16 @@
             android:key="phone_language"
             android:title="@string/phone_language"
             android:fragment="com.android.settings.localepicker.LocaleListEditor"
-            settings:controller="com.android.settings.language.PhoneLanguagePreferenceController" />
+            settings:controller="com.android.settings.language.PhoneLanguagePreferenceController" 
+        settings:layout="@layout/adaptive_preference_card_top" />
 
         <Preference
             android:key="apps_language"
             android:title="@string/app_locales_picker_menu_title"
             android:summary="@string/app_locale_picker_summary"
             android:fragment="com.android.settings.applications.manageapplications.ManageApplications"
-            settings:controller="com.android.settings.applications.appinfo.ManageAppLocalePreferenceController">
+            settings:controller="com.android.settings.applications.appinfo.ManageAppLocalePreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle">
             <extra
                 android:name="classname"
                 android:value="com.android.settings.applications.appinfo.AppLocaleDetails" />
@@ -44,7 +53,8 @@
             android:title="@string/regional_preferences_title"
             android:summary="@string/regional_preferences_summary"
             android:fragment="com.android.settings.regionalpreferences.RegionalPreferencesEntriesFragment"
-            settings:controller="com.android.settings.regionalpreferences.RegionalPreferencesController">
+            settings:controller="com.android.settings.regionalpreferences.RegionalPreferencesController"
+        settings:layout="@layout/adaptive_preference_card_bottom">
         </Preference>
 
     </PreferenceCategory>
@@ -56,13 +66,15 @@
             android:key="virtual_keyboard_pref"
             android:title="@string/virtual_keyboard_category"
             android:fragment="com.android.settings.inputmethod.AvailableVirtualKeyboardFragment"
-            settings:keywords="@string/keywords_virtual_keyboard"/>
+            settings:keywords="@string/keywords_virtual_keyboard"
+        settings:layout="@layout/adaptive_preference_card_top" />
 
         <Preference
             android:key="physical_keyboard_pref"
             android:title="@string/physical_keyboard_title"
             android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.inputmethod.PhysicalKeyboardFragment"/>
+            android:fragment="com.android.settings.inputmethod.PhysicalKeyboardFragment"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -77,7 +89,8 @@
             android:key="tts_settings_summary"
             android:title="@string/tts_settings_title"
             android:fragment="com.android.settings.tts.TextToSpeechSettings"
-            settings:searchable="false"/>
+            settings:searchable="false"
+        settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -90,7 +103,8 @@
             android:key="spellcheckers_settings"
             android:title="@string/spellcheckers_settings_title"
             android:persistent="false"
-            android:fragment="com.android.settings.inputmethod.SpellCheckersSettings" />
+            android:fragment="com.android.settings.inputmethod.SpellCheckersSettings" 
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- User dictionary preference title and fragment will be set programmatically. -->
         <Preference
@@ -98,7 +112,8 @@
             android:title="@string/user_dict_settings_title"
             android:summary="@string/user_dict_settings_summary"
             android:fragment="com.android.settings.inputmethod.UserDictionaryList"
-            settings:controller="com.android.settings.language.UserDictionaryPreferenceController" />
+            settings:controller="com.android.settings.language.UserDictionaryPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -126,14 +141,16 @@
             android:title="@string/spellcheckers_settings_for_work_title"
             android:fragment="com.android.settings.inputmethod.SpellCheckersSettings"
             settings:forWork="true"
-            settings:controller="com.android.settings.core.WorkPreferenceController" />
+            settings:controller="com.android.settings.core.WorkPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card" />
 
         <Preference
             android:key="user_dictionary_settings_for_work_pref"
             android:title="@string/user_dict_settings_for_work_title"
             android:fragment="com.android.settings.inputmethod.UserDictionaryList"
             settings:forWork="true"
-            settings:controller="com.android.settings.inputmethod.SpellCheckerForWorkPreferenceController" />
+            settings:controller="com.android.settings.inputmethod.SpellCheckerForWorkPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card" />
     </com.android.settings.widget.WorkOnlyCategory>
 
 </PreferenceScreen>

@@ -24,7 +24,8 @@
         android:icon="@*android:drawable/ic_settings_bluetooth"
         android:key="bluetooth_switchbar_screen"
         android:order="-10"
-        android:title="@string/bluetooth_settings_title" />
+        android:title="@string/bluetooth_settings_title" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <Preference
         android:fragment="com.android.settings.connecteddevice.audiosharing.AudioSharingDashboardFragment"
@@ -33,7 +34,8 @@
         android:order="-9"
         android:title="@string/audio_sharing_title"
         settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingPreferenceController"
-        settings:searchable="true" />
+        settings:searchable="true" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settingslib.RestrictedPreference
         android:fragment="com.android.settings.connecteddevice.NfcAndPaymentFragment"
@@ -53,7 +55,8 @@
         android:order="-6"
         android:title="@string/wifi_display_settings_title"
         settings:controller="com.android.settings.wfd.WifiDisplayPreferenceController"
-        settings:keywords="@string/keywords_wifi_display_settings" />
+        settings:keywords="@string/keywords_wifi_display_settings" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settingslib.RestrictedPreference
         android:fragment="com.android.settings.connecteddevice.threadnetwork.ThreadNetworkFragment"

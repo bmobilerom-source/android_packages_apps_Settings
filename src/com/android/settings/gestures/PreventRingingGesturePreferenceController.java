@@ -30,6 +30,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.settings.R;
 import com.android.settings.core.PreferenceControllerMixin;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
@@ -80,6 +81,7 @@ public class PreventRingingGesturePreferenceController extends AbstractPreferenc
         mMutePref = makeRadioPreference(KEY_MUTE, R.string.prevent_ringing_option_mute);
 
         if (mPreferenceCategory != null) {
+            AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(mPreferenceCategory);
             mSettingObserver = new SettingObserver(mPreferenceCategory);
         }
     }

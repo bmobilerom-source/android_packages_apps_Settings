@@ -49,7 +49,7 @@
         android:title="@string/berry_black_theme_title"
         android:summary="@string/berry_black_theme_summary"
         android:defaultValue="false"
-        settings:layout="@layout/adaptive_preference_card"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:requiresPackage="org.lineageos.overlay.customization.blacktheme" />
 
     <ListPreference
@@ -57,13 +57,14 @@
         android:title="@string/dark_ui_auto_mode_title"
         android:summary="%s"
         settings:iconSpaceReserved="false"
-        settings:keywords="@string/keywords_dark_ui_mode" />
+        settings:keywords="@string/keywords_dark_ui_mode"
+        settings:layout="@layout/adaptive_preference_card_top" />
 
     <Preference
         android:key="dark_theme_start_time"
         android:title="@string/night_display_start_time_title"
         settings:searchable="false"
-        settings:layout="@layout/adaptive_preference_card_top" />
+        settings:layout="@layout/adaptive_preference_card_middle" />
 
     <Preference
         android:key="dark_theme_end_time"

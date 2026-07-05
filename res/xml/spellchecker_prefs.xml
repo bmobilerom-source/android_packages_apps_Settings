@@ -15,10 +15,12 @@
 -->
 
 <PreferenceScreen
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/spellcheckers_settings_title">
     <Preference
         android:key="spellchecker_language"
         android:title="@string/phone_language"
-        android:persistent="false" />
+        android:persistent="false" 
+        settings:layout="@layout/adaptive_preference_card" />
 </PreferenceScreen>

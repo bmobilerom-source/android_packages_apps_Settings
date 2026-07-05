@@ -45,4 +45,5 @@ public class LocationServicesForPrivateProfile extends DashboardFragment {
         super.onAttach(context);
         use(LocationInjectedServicesForPrivateProfilePreferenceController.class).init(this);
     }
+
 }

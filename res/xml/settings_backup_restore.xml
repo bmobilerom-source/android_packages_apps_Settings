@@ -37,8 +37,8 @@
         <Preference
             android:key="backup_settings"
             android:title="@string/settings_backup_title"
-            settings:layout="@layout/adaptive_preference_card_top"
-            android:summary="@string/settings_backup_summary"/>
+            android:summary="@string/settings_backup_summary"
+        settings:layout="@layout/adaptive_preference_card_top" />
 
         <Preference
             android:key="restore_settings"

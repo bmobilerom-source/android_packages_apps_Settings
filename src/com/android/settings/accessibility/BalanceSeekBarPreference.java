@@ -20,7 +20,9 @@ import android.content.Context;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.AttributeSet;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.SeekBar;
 
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.PreferenceViewHolder;
@@ -29,7 +31,7 @@ import com.android.settings.R;
 import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.widget.SeekBarPreference;
 
-/** A slider preference that directly controls audio balance **/
+/** A slider preference that directly controls audio balance. */
 public class BalanceSeekBarPreference extends SeekBarPreference {
     private static final int BALANCE_CENTER_VALUE = 100;
     private static final int BALANCE_MAX_VALUE = 200;
@@ -43,24 +45,43 @@ public class BalanceSeekBarPreference extends SeekBarPreference {
                 com.android.settingslib.R.attr.preferenceStyle,
                 android.R.attr.preferenceStyle));
         mContext = context;
+        setLayoutResource(R.layout.adaptive_balance_seekbar_card_progress);
+        // SeekBarPreference clamps progress to mMax; keep it in sync with BalanceSeekBar.
+        setMax(BALANCE_MAX_VALUE);
+        setMin(0);
+        setSelectable(false);
+        setPersistent(false);
     }
 
     @Override
     public void onBindViewHolder(PreferenceViewHolder view) {
+        if (getLayoutResource() != R.layout.adaptive_balance_seekbar_card_progress) {
+            setLayoutResource(R.layout.adaptive_balance_seekbar_card_progress);
+            notifyChanged();
+            return;
+        }
         super.onBindViewHolder(view);
-        final android.widget.SeekBar seekBar =
-                AdaptivePreferenceCardHelper.findSeekBarInRow(view.itemView);
-        if (seekBar instanceof BalanceSeekBar) {
-            mSeekBar = (BalanceSeekBar) seekBar;
-        } else {
-            mSeekBar = null;
+
+        final SeekBar seekBar = AdaptivePreferenceCardHelper.findSeekBarInRow(view.itemView);
+        if (!(seekBar instanceof BalanceSeekBar)) {
+            // Generic seekbar repair path replaced the balance layout; put it back.
+            setLayoutResource(R.layout.adaptive_balance_seekbar_card_progress);
+            notifyChanged();
+            return;
         }
-        if (mSeekBar != null) {
-            mSeekBar.setEnabled(isEnabled());
-            AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(view.itemView, mSeekBar);
-            init();
-        }
-        mIconView = (ImageView) view.itemView.findViewById(com.android.internal.R.id.icon);
+        mSeekBar = (BalanceSeekBar) seekBar;
+        // BalanceSeekBar owns MASTER_BALANCE writes via its proxy listener. Clear the
+        // SeekBarPreference listener so mMax/mProgress clamping cannot reset the thumb.
+        mSeekBar.setOnSeekBarChangeListener(null);
+        mSeekBar.setEnabled(isEnabled());
+
+        final View itemView = view.itemView;
+        itemView.setClickable(false);
+        itemView.setLongClickable(false);
+        itemView.setOnKeyListener(null);
+        AdaptivePreferenceCardHelper.finalizeSeekBarRowTouchHandling(itemView, mSeekBar);
+        init();
+        mIconView = itemView.findViewById(com.android.internal.R.id.icon);
     }
 
     private void init() {
@@ -70,7 +91,7 @@ public class BalanceSeekBarPreference extends SeekBarPreference {
         final float balance = Settings.System.getFloatForUser(
                 mContext.getContentResolver(), Settings.System.MASTER_BALANCE,
                 0.f /* default */, UserHandle.USER_CURRENT);
-        // Rescale balance to range 0-BALANCE_MAX_VALUE centered at BALANCE_MAX_VALUE / 2.
+        // Rescale balance to range 0-BALANCE_MAX_VALUE centered at BALANCE_CENTER_VALUE.
         mSeekBar.setMax(BALANCE_MAX_VALUE);
         mSeekBar.setProgress((int) (balance * 100.f) + BALANCE_CENTER_VALUE);
         mSeekBar.setEnabled(isEnabled());

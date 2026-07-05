@@ -17,6 +17,7 @@
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="zen_mode_block_settings_page"
     android:title="@string/zen_mode_restrict_notifications_title">
 
@@ -26,15 +27,18 @@
 
        <SwitchPreferenceCompat
            android:key="zen_effect_intent"
-           android:title="@string/zen_mode_block_effect_intent" />
+           android:title="@string/zen_mode_block_effect_intent"
+           settings:layout="@layout/adaptive_preference_card_top_switch" />
 
        <SwitchPreferenceCompat
            android:key="zen_effect_light"
-           android:title="@string/zen_mode_block_effect_light" />
+           android:title="@string/zen_mode_block_effect_light"
+           settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
        <SwitchPreferenceCompat
            android:key="zen_effect_ambient"
-           android:title="@string/zen_mode_block_effect_ambient" />
+           android:title="@string/zen_mode_block_effect_ambient"
+           settings:layout="@layout/adaptive_preference_card_bottom_switch" />
 
    </PreferenceCategory>
     <PreferenceCategory
@@ -42,18 +46,22 @@
         android:key="zen_mode_block_screen_on">
        <SwitchPreferenceCompat
            android:key="zen_effect_badge"
-           android:title="@string/zen_mode_block_effect_badge" />
+           android:title="@string/zen_mode_block_effect_badge"
+           settings:layout="@layout/adaptive_preference_card_top_switch" />
 
         <SwitchPreferenceCompat
             android:key="zen_effect_status"
-            android:title="@string/zen_mode_block_effect_status" />
+            android:title="@string/zen_mode_block_effect_status"
+            settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
         <SwitchPreferenceCompat
             android:key="zen_effect_peek"
-            android:title="@string/zen_mode_block_effect_peek" />
+            android:title="@string/zen_mode_block_effect_peek"
+            settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
        <SwitchPreferenceCompat
            android:key="zen_effect_list"
-           android:title="@string/zen_mode_block_effect_list" />
+           android:title="@string/zen_mode_block_effect_list"
+           settings:layout="@layout/adaptive_preference_card_bottom_switch" />
    </PreferenceCategory>
 </PreferenceScreen>

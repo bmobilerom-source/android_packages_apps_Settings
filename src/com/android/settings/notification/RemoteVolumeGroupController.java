@@ -128,6 +128,7 @@ public class RemoteVolumeGroupController extends BasePreferenceController implem
             RemoteVolumeSeekBarPreference seekBarPreference = mPreferenceCategory.findPreference(
                     info.getId());
             if (seekBarPreference != null) {
+                seekBarPreference.setLayoutResource(R.layout.adaptive_volume_card_progress);
                 // Update slider
                 if (seekBarPreference.getProgress() != info.getVolume()) {
                     seekBarPreference.setProgress(info.getVolume());
@@ -137,6 +138,7 @@ public class RemoteVolumeGroupController extends BasePreferenceController implem
                 // Add slider
                 seekBarPreference = new RemoteVolumeSeekBarPreference(mContext);
                 seekBarPreference.setKey(info.getId());
+                seekBarPreference.setLayoutResource(R.layout.adaptive_volume_card_progress);
                 seekBarPreference.setTitle(castVolume);
                 seekBarPreference.setMax(info.getVolumeMax());
                 seekBarPreference.setProgress(info.getVolume());
@@ -157,6 +159,7 @@ public class RemoteVolumeGroupController extends BasePreferenceController implem
             final CharSequence outputTitle = mContext.getString(R.string.media_output_label_title,
                     appName);
             if (switcherPreference != null) {
+                switcherPreference.setLayoutResource(R.layout.adaptive_preference_card);
                 // Update output indicator
                 switcherPreference.setTitle(isMediaOutputDisabled ? appName : outputTitle);
                 switcherPreference.setSummary(info.getName());
@@ -164,6 +167,7 @@ public class RemoteVolumeGroupController extends BasePreferenceController implem
             } else {
                 // Add output indicator
                 switcherPreference = new Preference(mContext);
+                switcherPreference.setLayoutResource(R.layout.adaptive_preference_card);
                 switcherPreference.setKey(SWITCHER_PREFIX + info.getId());
                 switcherPreference.setTitle(isMediaOutputDisabled ? appName : outputTitle);
                 switcherPreference.setSummary(info.getName());

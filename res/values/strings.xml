@@ -3612,6 +3612,8 @@
 
     <!-- Title for a screen containing all device reset options [CHAR LIMIT=50] -->
     <string name="reset_dashboard_title">Reset options</string>
+    <!-- Summary for reset options intro [CHAR LIMIT=NONE] -->
+    <string name="reset_dashboard_intro_summary">Reset network, Bluetooth, Wi-Fi, app preferences, eSIM data, or erase all data on your device.</string>
 
     <!-- Reset Mobile Network -->
     <!-- Button title to reset Mobile network setting -->

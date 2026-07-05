@@ -65,6 +65,10 @@ public class NightDisplayIntensityPreferenceController extends SliderPreferenceC
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
         final SeekBarPreference preference = screen.findPreference(getPreferenceKey());
+        if (preference == null) {
+            return;
+        }
+        preference.setLayoutResource(R.layout.adaptive_preference_card_seekbar);
         preference.setContinuousUpdates(true);
         preference.setMax(getMax());
         preference.setMin(getMin());

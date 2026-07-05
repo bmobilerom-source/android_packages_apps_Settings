@@ -21,24 +21,13 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/media_controls_title">
 
-    <SwitchPreferenceCompat
-        android:key="media_controls_resume_switch"
-        android:title="@string/media_controls_resume_title"
-        android:summary="@string/media_controls_resume_description"
-        app:keywords="@string/keywords_media_controls"
-        app:controller="com.android.settings.sound.MediaControlsPreferenceController" />
 
-    <SwitchPreferenceCompat
-        android:key="media_controls_lockscreen"
-        android:title="@string/media_controls_lockscreen_title"
-        android:summary="@string/media_controls_lockscreen_description"
-        app:controller="com.android.settings.sound.MediaControlsLockScreenPreferenceController" />
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="sounds"
+        settings:searchable="false"
+        android:order="-1001"
+        app:lottie_rawRes="@raw/mediaplayer"/>
 
-    <SwitchPreferenceCompat
-        android:key="media_controls_recommendations"
-        android:title="@string/media_controls_recommendations_title"
-        android:summary="@string/media_controls_recommendations_description"
-        app:controller="com.android.settings.sound.MediaControlsRecommendationController" />
 
     <Preference
         android:key="musictap_settings"
@@ -54,17 +43,17 @@
     </Preference>
 
     <Preference
-        android:key="audiofx_settings"
-        android:title="@string/audiofx_settings_title"
-        android:summary="@string/audiofx_settings_summary"
+        android:key="ambient_music_settings"
+        android:title="@string/ambient_music_settings_title"
+        android:summary="@string/ambient_music_settings_summary"
         app:iconSpaceReserved="false"
-        app:keywords="@string/keywords_audiofx_settings"
-        app:controller="com.android.settings.sound.AudioFxPreferenceController"
+        app:keywords="@string/keywords_ambient_music_settings"
+        app:controller="com.android.settings.sound.AmbientMusicPreferenceController"
         settings:layout="@layout/adaptive_preference_card_bottom">
         <intent
             android:action="android.intent.action.MAIN"
-            android:targetPackage="org.lineageos.audiofx"
-            android:targetClass="org.lineageos.audiofx.activity.ActivityMusic" />
+            android:targetPackage="com.sourajitk.ambient_music"
+            android:targetClass="com.sourajitk.ambient_music.MainActivity" />
     </Preference>
 
 </PreferenceScreen>

@@ -18,18 +18,22 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="smart_battery_detail"
     android:title="@string/smart_battery_manager_title"
     settings:keywords="@string/keywords_battery_adaptive_preferences">
 
     <com.android.settingslib.widget.IllustrationPreference
-        android:key="auto_awesome_battery"
-        settings:lottie_rawRes="@raw/auto_awesome_battery_lottie" />
+        android:key="smart_battery_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/battery"/>
 
     <SwitchPreferenceCompat
         android:key="smart_battery"
         android:title="@string/smart_battery_title"
         android:summary="@string/smart_battery_summary"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:controller="com.android.settings.fuelgauge.SmartBatteryPreferenceController"
         settings:allowDividerAbove="true"/>
 
@@ -37,11 +41,13 @@
         android:key="auto_restriction"
         android:title="@string/battery_auto_restriction_title"
         android:summary="@string/battery_auto_restriction_summary"
+        settings:layout="@layout/adaptive_preference_card_middle_switch"
         settings:controller="com.android.settings.fuelgauge.AutoRestrictionPreferenceController"/>
 
     <Preference
         android:key="restricted_app"
-        android:title="@string/restricted_app_title"/>
+        android:title="@string/restricted_app_title"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
 
     <com.android.settingslib.widget.FooterPreference
         android:key="smart_battery_detail_footer"

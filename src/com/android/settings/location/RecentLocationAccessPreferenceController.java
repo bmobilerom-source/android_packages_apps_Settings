@@ -26,14 +26,17 @@ import android.provider.DeviceConfig;
 import android.provider.Settings;
 import android.util.Log;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import com.android.internal.config.sysui.SystemUiDeviceConfigFlags;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.dashboard.profileselector.ProfileSelectFragment;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 import com.android.settingslib.utils.StringUtil;
@@ -48,10 +51,12 @@ import java.util.List;
 public class RecentLocationAccessPreferenceController extends LocationBasePreferenceController {
     private static final String TAG = RecentLocationAccessPreferenceController.class
             .getSimpleName();
+    private static final String KEY_SEE_ALL = "recent_location_access_see_all_button";
     public static final int MAX_APPS = 3;
     @VisibleForTesting
     RecentAppOpsAccess mRecentLocationApps;
     private PreferenceCategory mCategoryRecentLocationRequests;
+    private Preference mSeeAllPreference;
     private int mType = ProfileSelectFragment.ProfileType.ALL;
     private boolean mShowSystem = false;
     private boolean mSystemSettingChanged = false;
@@ -118,6 +123,7 @@ public class RecentLocationAccessPreferenceController extends LocationBasePrefer
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
         mCategoryRecentLocationRequests = screen.findPreference(getPreferenceKey());
+        cacheSeeAllPreference(screen);
         mLocationEnabler.refreshLocationMode();
         loadRecentAccesses();
     }
@@ -131,7 +137,26 @@ public class RecentLocationAccessPreferenceController extends LocationBasePrefer
         }
     }
 
+    private void cacheSeeAllPreference(@Nullable PreferenceScreen screen) {
+        if (mSeeAllPreference != null) {
+            return;
+        }
+        if (mCategoryRecentLocationRequests != null) {
+            mSeeAllPreference = mCategoryRecentLocationRequests.findPreference(KEY_SEE_ALL);
+        }
+        if (mSeeAllPreference == null && screen != null) {
+            mSeeAllPreference = screen.findPreference(KEY_SEE_ALL);
+        }
+    }
+
     private void loadRecentAccesses() {
+        cacheSeeAllPreference(null);
+        if (mSeeAllPreference != null) {
+            final PreferenceGroup parent = mSeeAllPreference.getParent();
+            if (parent != null) {
+                parent.removePreference(mSeeAllPreference);
+            }
+        }
         mCategoryRecentLocationRequests.removeAll();
         final Context prefContext = mCategoryRecentLocationRequests.getContext();
         final List<RecentAppOpsAccess.Access> recentLocationAccesses = new ArrayList<>();
@@ -145,19 +170,30 @@ public class RecentLocationAccessPreferenceController extends LocationBasePrefer
             }
         }
 
+        final List<Preference> listRows = new ArrayList<>();
         if (recentLocationAccesses.size() > 0) {
             // Add preferences to container in original order (already sorted by recency).
             for (RecentAppOpsAccess.Access access : recentLocationAccesses) {
-                mCategoryRecentLocationRequests.addPreference(
-                        createAppPreference(prefContext, access, mFragment));
+                final Preference appPreference =
+                        createAppPreference(prefContext, access, mFragment);
+                listRows.add(appPreference);
+                mCategoryRecentLocationRequests.addPreference(appPreference);
             }
         } else {
             // If there's no item to display, add a "No recent apps" item.
+            // Keep selectable so adaptive list-card grouping retains the row.
             final Preference banner = new AppPreference(prefContext);
             banner.setTitle(R.string.location_no_recent_accesses);
-            banner.setSelectable(false);
+            banner.setSelectable(true);
+            banner.setEnabled(false);
+            listRows.add(banner);
             mCategoryRecentLocationRequests.addPreference(banner);
         }
+        if (mSeeAllPreference != null) {
+            listRows.add(mSeeAllPreference);
+            mCategoryRecentLocationRequests.addPreference(mSeeAllPreference);
+        }
+        AdaptivePreferenceCardHelper.applyListCardLayouts(listRows);
     }
 
     @Override

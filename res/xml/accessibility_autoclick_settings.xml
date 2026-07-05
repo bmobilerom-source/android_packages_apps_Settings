@@ -35,7 +35,8 @@
         android:key="accessibility_control_autoclick_default"
         android:title="@string/accessibility_autoclick_default_title"
         settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"/>
+        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_top" />
 
     <!-- Items in a list should not be searchable. -->
     <com.android.settingslib.widget.SelectorWithWidgetPreference
@@ -43,7 +44,8 @@
         android:title="@string/accessibility_autoclick_short_title"
         android:summary="@string/accessibility_autoclick_short_summary"
         settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"/>
+        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle" />
 
     <!-- Items in a list should not be searchable. -->
     <com.android.settingslib.widget.SelectorWithWidgetPreference
@@ -51,7 +53,8 @@
         android:title="@string/accessibility_autoclick_medium_title"
         android:summary="@string/accessibility_autoclick_medium_summary"
         settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"/>
+        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle" />
 
     <!-- Items in a list should not be searchable. -->
     <com.android.settingslib.widget.SelectorWithWidgetPreference
@@ -59,14 +62,16 @@
         android:title="@string/accessibility_autoclick_long_title"
         android:summary="@string/accessibility_autoclick_long_summary"
         settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"/>
+        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle" />
 
     <!-- Items in a list should not be searchable. -->
     <com.android.settingslib.widget.SelectorWithWidgetPreference
         android:key="accessibility_control_autoclick_custom"
         android:title="@string/accessibility_autoclick_custom_title"
         settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"/>
+        settings:controller="com.android.settings.accessibility.ToggleAutoclickPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
 
     <com.android.settingslib.widget.LayoutPreference
         android:key="autoclick_custom_seekbar"

@@ -20,17 +20,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/notification_polite_title">
 
-    <com.android.settingslib.widget.TopIntroPreference
-        android:key="polite_notification_desc"
-        android:title="@string/notification_polite_description"/>
-
     <com.android.settingslib.widget.IllustrationPreference
         android:key="notification_cooldown_illustration"
+        android:order="-1001"
         settings:searchable="false"
         android:selectable="false"
         app:lottie_rawRes="@raw/lottie_notification_cooldown"
         app:lottie_cacheComposition="false"
         settings:dynamicColor="true"/>
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="polite_notification_desc"
+        android:order="-1000"
+        android:title="@string/notification_polite_description"/>
 
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="polite_notification_global_pref"
@@ -42,6 +44,7 @@
         android:persistent="false"
         android:title="@string/notification_polite_work"
         android:summary="@string/notification_polite_work_summary"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"
         settings:controller="com.android.settings.notification.PoliteNotifWorkProfileToggleController" />
 
 </PreferenceScreen>

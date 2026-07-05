@@ -62,7 +62,8 @@
         android:order="7"
         android:icon="@drawable/ic_promote_conversation"
         android:title="@string/promote_conversation_title"
-        android:summary="@string/promote_conversation_summary" />
+        android:summary="@string/promote_conversation_summary" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <!-- Default ringtone -->
     <com.android.settings.notification.app.NotificationSoundPreference
@@ -116,7 +117,8 @@
         android:order="18"
         android:title="@string/app_settings_link"
         android:icon="@drawable/ic_settings_24dp"
-        settings:allowDividerAbove="true"/>
+        settings:allowDividerAbove="true"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settingslib.widget.FooterPreference
         android:key="block_desc"

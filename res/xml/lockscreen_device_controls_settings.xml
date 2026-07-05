@@ -13,7 +13,7 @@
         android:key="device_controls_illustration"
         settings:searchable="false"
         android:order="-1000"
-        settings:lottie_rawRes="@raw/devicecon"/>
+        settings:lottie_rawRes="@raw/syscontrol"/>
 
     <Preference
         android:key="ambient_display_double_tap"
@@ -44,7 +44,27 @@
     <lineageos.preference.LineagePartsPreference
         android:key="rotation"
         android:order="40"
-        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:requiresConfig="@*lineageos.platform:bool/config_enableAdvancedRotationSettings"
         settings:requiresFeature="android.hardware.sensor.accelerometer" />
+
+    <Preference
+        android:key="gesture_one_handed"
+        android:order="50"
+        android:title="@string/one_handed_title"
+        android:fragment="com.android.settings.gestures.OneHandedSettings"
+        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController" />
+
+    <Preference
+        android:key="gesture_active_edge"
+        android:order="60"
+        android:title="@string/active_edge_title"
+        android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:controller="com.bmobile.customization.ActiveEdgePreferenceController">
+        <intent
+            android:targetPackage="org.protonaosp.elmyra"
+            android:targetClass="org.protonaosp.elmyra.settings.SettingsActivity" />
+    </Preference>
 </PreferenceScreen>

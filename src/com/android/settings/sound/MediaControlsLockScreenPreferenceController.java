@@ -48,7 +48,8 @@ public class MediaControlsLockScreenPreferenceController extends TogglePreferenc
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        // Hidden: lock screen media controls stay enabled via MediaControlsSettings defaults.
+        return UNSUPPORTED_ON_DEVICE;
     }
 
     @Override

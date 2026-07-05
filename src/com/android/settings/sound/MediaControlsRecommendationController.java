@@ -49,7 +49,8 @@ public class MediaControlsRecommendationController extends TogglePreferenceContr
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        // Hidden: assistant media recommendations disabled via MediaControlsSettings.
+        return UNSUPPORTED_ON_DEVICE;
     }
 
     @Override

@@ -29,13 +29,15 @@
         <DropDownPreference
             android:key="calendar"
             android:title="@string/zen_mode_set_calendar_which_calendar"
-            android:summary="%s" />
+            android:summary="%s" 
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- Where reply is -->
         <DropDownPreference
             android:key="reply"
             android:title="@string/zen_mode_set_calendar_which_reply"
-            android:summary="%s" />
+            android:summary="%s" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     </PreferenceCategory>
 

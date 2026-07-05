@@ -17,8 +17,16 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="contextual_colors_settings_screen"
     android:title="@string/monet_contextual_colors_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="display_customizations3_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/display"/>
+
 
     <PreferenceCategory
         android:title="@string/monet_contextual_colors_category"
@@ -28,19 +36,22 @@
             android:key="monet_contextual_enabled"
             android:title="@string/monet_contextual_colors_enable_title"
             android:summary="@string/monet_contextual_colors_enable_summary"
-            android:defaultValue="false" />
+            android:defaultValue="false"
+            settings:layout="@layout/adaptive_preference_card_top_switch" />
 
         <Preference
             android:key="contextual_last_notification"
             android:title="@string/monet_last_notification_title"
             android:summary="@string/monet_last_notification_summary"
-            android:selectable="false" />
+            android:selectable="false"
+            settings:layout="@layout/adaptive_preference_card_middle" />
 
         <Preference
             android:key="contextual_supported_apps"
             android:title="@string/monet_supported_apps_title"
             android:summary="@string/monet_supported_apps_summary"
-            android:fragment="com.android.settings.display.ContextualColorsSupportedApps" />
+            android:fragment="com.android.settings.display.ContextualColorsSupportedApps"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
 
     </PreferenceCategory>
 

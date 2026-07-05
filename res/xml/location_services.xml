@@ -15,16 +15,25 @@
 -->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-                  xmlns:settings="http://schemas.android.com/apk/res-auto"
+                  xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
                   android:key="location_services"
                   android:title="@string/location_services_preference_title"
                   settings:controller="com.android.settings.location.LocationInjectedServicesPreferenceController">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="location"
+        settings:searchable="false"
+        android:order="-1001"
+        app:lottie_rawRes="@raw/location"/>
+
 
         <com.android.settingslib.RestrictedPreference
             android:fragment="com.android.settings.location.WifiScanningFragment"
             android:order="1000"
             android:key="location_services_wifi_scanning"
             android:title="@string/location_scanning_wifi_always_scanning_title"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:controller="com.android.settings.location.LocationServicesWifiScanningPreferenceController"/>
 
         <com.android.settingslib.RestrictedPreference
@@ -32,6 +41,7 @@
             android:order="1001"
             android:key="location_services_bluetooth_scanning"
             android:title="@string/location_scanning_bluetooth_always_scanning_title"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.location.LocationServicesBluetoothScanningPreferenceController"/>
 
 </PreferenceScreen>

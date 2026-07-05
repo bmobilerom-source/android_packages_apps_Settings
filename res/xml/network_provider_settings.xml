@@ -40,7 +40,8 @@
         android:key="connected_ethernet_network"
         android:title="@string/ethernet"
         android:summary="@string/to_switch_networks_disconnect_ethernet"
-        android:icon="@drawable/ic_settings_ethernet"/>
+        android:icon="@drawable/ic_settings_ethernet"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <SwitchPreferenceCompat
         android:key="main_toggle_mobile_data"
@@ -78,23 +79,27 @@
         <com.android.settings.wifi.AddWifiNetworkPreference
             android:key="add_wifi_network"
             android:title="@string/wifi_add_network"
-            android:icon="@drawable/ic_add_24dp"/>
+            android:icon="@drawable/ic_add_24dp"
+        settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <Preference
         android:key="configure_network_settings"
         android:title="@string/network_and_internet_preferences_title"
         settings:allowDividerAbove="true"
-        android:fragment="com.android.settings.wifi.ConfigureWifiSettings"/>
+        android:fragment="com.android.settings.wifi.ConfigureWifiSettings"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <Preference
         android:key="saved_networks"
         android:title="@string/wifi_saved_access_points_label"
-        android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"/>
+        android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settings.datausage.DataUsagePreference
         android:key="non_carrier_data_usage"
-        android:title="@string/non_carrier_data_usage"/>
+        android:title="@string/non_carrier_data_usage"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settingslib.widget.FooterPreference
         android:key="wifi_status_message_footer"

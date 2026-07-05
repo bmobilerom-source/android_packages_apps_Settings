@@ -17,34 +17,40 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/flash_notifications_title">
-
-    <com.android.settingslib.widget.TopIntroPreference
-        android:key="flash_notifications_intro"
-        settings:searchable="false"
-        settings:controller="com.android.settings.accessibility.FlashNotificationsIntroPreferenceController" />
 
     <com.android.settingslib.widget.IllustrationPreference
         android:key="flash_notifications_illustration"
+        android:order="-1001"
         settings:searchable="false"
         settings:lottie_rawRes="@drawable/flash_notifications_illustration"
         settings:controller="com.android.settings.accessibility.FlashNotificationIllustrationPreferenceController"/>
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="flash_notifications_intro"
+        android:order="-1000"
+        settings:searchable="false"
+        settings:controller="com.android.settings.accessibility.FlashNotificationsIntroPreferenceController" />
 
     <SwitchPreferenceCompat
         android:key="camera_flash_notification_preference"
         android:persistent="false"
         android:title="@string/camera_flash_notification_title"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:controller="com.android.settings.accessibility.CameraFlashNotificationPreferenceController" />
 
     <com.android.settingslib.PrimarySwitchPreference
         android:key="screen_flash_notification_preference"
         android:persistent="false"
         android:title="@string/screen_flash_notification_title"
+        settings:layout="@layout/adaptive_preference_card_middle_switch"
         settings:controller="com.android.settings.accessibility.ScreenFlashNotificationPreferenceController" />
 
     <com.android.settings.accessibility.FlashNotificationsPreviewPreference
         android:key="flash_notifications_preview"
         android:title="@string/flash_notifications_preview"
+        settings:layout="@layout/adaptive_preference_card_bottom"
         settings:searchable="false"
         settings:controller="com.android.settings.accessibility.FlashNotificationsPreviewPreferenceController" />
 

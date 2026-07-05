@@ -32,12 +32,14 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceGroup;
 
 import com.android.settings.R;
 import com.android.settings.SettingsActivity;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.widget.SettingsMainSwitchBar;
 import com.android.settingslib.location.RecentLocationApps;
 import com.android.settingslib.search.SearchIndexable;
@@ -154,6 +156,12 @@ public class LocationSettings extends DashboardFragment implements
         if (mLocationEnabler.isEnabled(mode)) {
             scrollToPreference(RECENT_LOCATION_ACCESS_PREF_KEY);
         }
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference(RECENT_LOCATION_ACCESS_PREF_KEY));
     }
 
     static void addPreferencesSorted(List<Preference> prefs, PreferenceGroup container) {

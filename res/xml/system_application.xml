@@ -79,6 +79,14 @@
         settings:layout="@layout/adaptive_preference_card_bottom">
     </Preference>
 
+    <Preference
+        android:key="appsec_settings"
+        android:title="@string/appsec_category_title"
+        android:summary="@string/appsec_installation_security_summary"
+        android:order="25"
+        android:fragment="com.android.settings.applications.specialaccess.AppSecSettings"
+        settings:layout="@layout/system_warning_preference_card" />
+
 
         <!-- Native Alpha Browser (dynamically shown if installed) -->
         <Preference
@@ -108,21 +116,7 @@
                 android:targetClass="nethical.digipaws.ui.activity.MainActivity" />
         </Preference>
 
-        <!-- System Launch Pad (dynamically shown if installed) -->
-        <Preference
-            android:key="system_launchpad_pref"
-            android:title="System Launch Pad"
-            android:summary="Quick search for online and system"
-            android:order="30"
-            settings:controller="com.android.settings.applications.SystemLaunchPadPreferenceController"
-            settings:layout="@layout/system_features_preference_card">
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="com.devrinth.launchpad"
-                android:targetClass="com.devrinth.launchpad.activities.SettingsActivity" />
-        </Preference>
-      
-    <!-- Sidebar App (dynamically shown if installed) -->
+        <!-- Sidebar App (dynamically shown if installed) -->
     <Preference
         android:key="sidebar_pref"
         android:title="Sidebar"

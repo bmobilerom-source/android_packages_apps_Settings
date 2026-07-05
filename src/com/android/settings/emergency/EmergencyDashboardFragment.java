@@ -50,9 +50,8 @@ public class EmergencyDashboardFragment extends DashboardFragment {
     private static final String APPS_CATEGORY_KEY = "emergency_apps_category";
 
     private static final Set<String> STATIC_ROOT_KEYS = new HashSet<>(Arrays.asList(
-            "emergency_illustration",
-            "emergency_intro",
-            "emergency_sos_category",
+        "emergency_illustration",
+        "emergency_sos_category",
             APPS_CATEGORY_KEY,
             "emergency_alerts_category",
             "safety_and_emergency_screen"
@@ -81,22 +80,39 @@ public class EmergencyDashboardFragment extends DashboardFragment {
     @Override
     public void onCategoriesChanged(Set<String> categories) {
         super.onCategoriesChanged(categories);
-        organizeInjectedTiles();
-        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+        applyAdaptivePreferenceCards();
     }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         super.onCreatePreferences(savedInstanceState, rootKey);
-        organizeInjectedTiles();
-        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+        applyAdaptivePreferenceCards();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        applyAdaptivePreferenceCards();
+    }
+
+    @Override
+    protected void applyAdaptivePreferenceCards() {
         organizeInjectedTiles();
-        AdaptivePreferenceCardHelper.apply(getPreferenceScreen());
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        boolean changed = AdaptivePreferenceCardHelper.applyAllAndNotify(screen);
+        changed |= AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference("emergency_sos_category"));
+        final PreferenceCategory appsCategory = findPreference(APPS_CATEGORY_KEY);
+        changed |= AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(appsCategory);
+        if (appsCategory != null && appsCategory.getPreferenceCount() > 0) {
+            appsCategory.setVisible(true);
+        }
+        if (changed) {
+            refreshPreferenceList();
+        }
     }
 
     /** Group IA_SETTINGS dashboard tiles under Apps &amp; services. */
@@ -123,6 +139,9 @@ public class EmergencyDashboardFragment extends DashboardFragment {
 
         for (Preference preference : injected) {
             screen.removePreference(preference);
+            if (preference.getOrder() == Preference.DEFAULT_ORDER) {
+                preference.setOrder(appsCategory.getPreferenceCount() + 100);
+            }
             appsCategory.addPreference(preference);
         }
     }

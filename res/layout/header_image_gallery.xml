@@ -123,7 +123,7 @@
         android:overScrollMode="never"
         android:scrollbars="vertical"
         android:scrollbarStyle="insideOverlay"
-        android:nestedScrollingEnabled="true"
+        android:nestedScrollingEnabled="false"
         app:layout_constraintBottom_toTopOf="@id/gallery_buttons"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

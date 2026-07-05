@@ -68,7 +68,8 @@
         android:key="more_settings"
         android:title="@string/notif_listener_more_settings"
         android:summary="@string/notif_listener_more_settings_desc"
-        settings:controller="com.android.settings.applications.specialaccess.notificationaccess.MoreSettingsPreferenceController" />
+        settings:controller="com.android.settings.applications.specialaccess.notificationaccess.MoreSettingsPreferenceController" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settingslib.widget.FooterPreference
         android:key="notif_listener_not_migrated"

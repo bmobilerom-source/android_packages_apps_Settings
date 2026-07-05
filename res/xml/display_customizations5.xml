@@ -20,4 +20,11 @@
     android:key="display_customizations5"
     android:title=" ">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="display_customizations5_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/display"/>
+
+
 </PreferenceScreen>

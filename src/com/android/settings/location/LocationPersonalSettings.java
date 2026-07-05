@@ -19,9 +19,12 @@ package com.android.settings.location;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 
+import androidx.preference.PreferenceCategory;
+
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.dashboard.profileselector.ProfileSelectFragment;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 
 /**
  * Location Setting page for personal profile.
@@ -63,5 +66,11 @@ public class LocationPersonalSettings extends DashboardFragment {
     @Override
     public int getHelpResource() {
         return R.string.help_url_location_access;
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference("recent_location_access"));
     }
 }

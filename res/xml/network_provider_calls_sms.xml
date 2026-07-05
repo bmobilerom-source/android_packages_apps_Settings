@@ -20,6 +20,13 @@
     android:key="provider_model_calls_and_sms_screen"
     android:title="@string/calls_and_sms">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="mobile_illustration_video"
+        settings:searchable="false"
+        android:order="-900"
+        settings:lottie_rawRes="@raw/call_sms"/>
+
+
     <ListPreference
         android:key="provider_model_calls_preference"
         android:title="@string/calls_preference_title"
@@ -27,7 +34,8 @@
         android:order="10"
         android:icon="@drawable/ic_phone"
         android:enabled="false"
-        />
+        
+        settings:layout="@layout/adaptive_preference_card" />
 
     <ListPreference
         android:key="provider_model_sms_preference"
@@ -36,7 +44,8 @@
         android:order="15"
         android:icon="@drawable/ic_sms"
         android:enabled="false"
-        />
+        
+        settings:layout="@layout/adaptive_preference_card" />
 
     <PreferenceCategory
         android:key="provider_model_calling_category"
@@ -44,5 +53,6 @@
         android:order="20"
         settings:controller="com.android.settings.network.telephony.NetworkProviderWifiCallingPreferenceController"
         settings:allowDividerAbove="true"
-        />
+        
+        settings:layout="@layout/adaptive_preference_card" />
 </PreferenceScreen>

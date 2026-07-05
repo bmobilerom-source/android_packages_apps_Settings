@@ -27,11 +27,13 @@
     <SwitchPreferenceCompat
         android:key="spatial_audio"
         android:title="@string/spatial_audio_speaker"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:controller="com.android.settings.notification.SpatialAudioPreferenceController"/>
 
     <SwitchPreferenceCompat
         android:key="spatial_audio_wired_headphones"
         android:title="@string/spatial_audio_wired_headphones"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"
         settings:controller="com.android.settings.notification.SpatialAudioWiredHeadphonesController"/>
 
     <com.android.settingslib.widget.FooterPreference

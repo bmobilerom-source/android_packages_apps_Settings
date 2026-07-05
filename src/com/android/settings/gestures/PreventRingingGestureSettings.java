@@ -18,11 +18,11 @@ package com.android.settings.gestures;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;
-import android.provider.SearchIndexableResource;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
@@ -72,6 +72,12 @@ public class PreventRingingGestureSettings extends DashboardFragment {
     @Override
     public int getHelpResource() {
         return R.string.help_uri_prevent_ringing_gesture;
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference("gesture_prevent_ringing_category"));
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =

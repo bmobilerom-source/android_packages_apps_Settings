@@ -16,18 +16,27 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/bluetooth_settings_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="bluetooth_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/bluetooth_connection"/>
 
     <SwitchPreferenceCompat
         android:key="bluetooth_auto_on_settings_toggle"
         android:title="@string/bluetooth_screen_auto_on_title"
         android:summary="@string/bluetooth_screen_auto_on_summary"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:controller="com.android.settings.bluetooth.BluetoothAutoOnPreferenceController"/>
 
     <Preference
         android:key="bluetooth_screen_bt_pair_rename_devices"
         android:title="@string/bluetooth_device_name"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.bluetooth.BluetoothDeviceRenamePreferenceController"/>
 
     <com.android.settingslib.RestrictedPreference
@@ -37,6 +46,7 @@
         android:summary="@string/connected_device_add_device_summary"
         android:fragment="com.android.settings.bluetooth.BluetoothPairingDetail"
         settings:allowDividerAbove="true"
+        settings:layout="@layout/adaptive_preference_card_bottom"
         settings:userRestriction="no_config_bluetooth"
         settings:useAdminDisabledSummary="true"
         settings:searchable="false"
