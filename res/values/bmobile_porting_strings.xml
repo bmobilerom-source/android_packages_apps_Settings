@@ -46,6 +46,15 @@
     <string name="bmobile_ad_services_title">Ad Services</string>
     <string name="bmobile_ad_services_summary">Advertisement service controls</string>
 
+    <!-- SafeAlert -->
+    <string name="bmobile_safealert_category">SafeAlert</string>
+    <string name="bmobile_safealert_sos_mode_title">SOS mode</string>
+    <string name="bmobile_safealert_sos_mode_summary">Choose Off, SMS, or Full — sets shake, SMS, and siren toggles</string>
+    <string name="bmobile_safealert_settings_title">SafeAlert developer settings</string>
+    <string name="bmobile_safealert_settings_summary">All toggles, sensitivity, and test tools</string>
+    <string name="bmobile_safealert_not_installed">Emergency information is not installed — SafeAlert is unavailable</string>
+    <string name="bmobile_safealert_open_failed">Could not open SafeAlert</string>
+
     <!-- DAVx⁵ (CalDAV / CardDAV) -->
     <string name="dav_title">DAV</string>
     <string name="dav_summary">Sync calendars and contacts with CalDAV and CardDAV accounts</string>
