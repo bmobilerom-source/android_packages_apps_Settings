@@ -4345,6 +4345,16 @@
             </intent-filter>
         </receiver>
 
+        <!-- Inbox AI — sync model download state from BMobileInboxAi -->
+        <receiver
+            android:name="com.bmobile.fragments.InboxAiModelInstallReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.bmobile.inboxai.action.MODEL_DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
         <!--
             The Wi-Fi result data will only be returned from WifiDialogActivity if the calling
             package has ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION permission. (see b/185126813)

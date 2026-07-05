@@ -17,7 +17,9 @@
 package com.bmobile.ambient;
 
 import android.content.Context;
-import android.os.Bundle;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.Settings;
 import android.service.notification.StatusBarNotification;
 import android.text.TextUtils;
 import android.util.Log;
@@ -50,6 +52,8 @@ public class NotificationPreviewManager {
 
     private Context mContext;
     private Map<String, Integer> mAppCategoryCache = new HashMap<>();
+    private static final Uri INBOX_FEED_URI =
+            Uri.parse("content://com.bmobile.inboxai.feed/messages");
 
     public NotificationPreviewManager(Context context) {
         mContext = context;
@@ -191,6 +195,11 @@ public class NotificationPreviewManager {
     }
 
     private void generateMessagePreview(NotificationPreview preview, String text) {
+        String inboxSummary = tryInboxAiSummary(preview.packageName);
+        if (!TextUtils.isEmpty(inboxSummary)) {
+            preview.smartText = "💬 " + truncate(inboxSummary, 25);
+            return;
+        }
         if (TextUtils.isEmpty(text)) {
             preview.smartText = "💬 New message";
             return;
@@ -211,6 +220,11 @@ public class NotificationPreviewManager {
     }
 
     private void generateCallPreview(NotificationPreview preview, String text) {
+        String inboxSummary = tryInboxAiSummary(preview.packageName);
+        if (!TextUtils.isEmpty(inboxSummary)) {
+            preview.smartText = "📞 " + truncate(inboxSummary, 25);
+            return;
+        }
         preview.smartText = "📞 Incoming call";
         if (!TextUtils.isEmpty(preview.title) && !preview.title.equals("Phone")) {
             preview.smartText = "📞 " + preview.title;
@@ -283,6 +297,44 @@ public class NotificationPreviewManager {
             return email;
         }
 
+        return null;
+    }
+
+    /** Truncate smart preview text for AOD line budget. */
+    private String truncate(String text, int maxLen) {
+        if (TextUtils.isEmpty(text) || text.length() <= maxLen) {
+            return text;
+        }
+        return text.substring(0, maxLen - 3) + "...";
+    }
+
+    /** Cached Inbox AI summary for AOD when enabled in Settings. */
+    private String tryInboxAiSummary(String packageName) {
+        if (TextUtils.isEmpty(packageName)) {
+            return null;
+        }
+        if (Settings.System.getInt(mContext.getContentResolver(),
+                "bmobile_inboxai_out_aod", 0) != 1) {
+            return null;
+        }
+        if (Settings.System.getInt(mContext.getContentResolver(),
+                "bmobile_inboxai_enabled", 0) != 1) {
+            return null;
+        }
+        Uri uri = INBOX_FEED_URI.buildUpon()
+                .appendQueryParameter("package", packageName)
+                .appendQueryParameter("limit", "1")
+                .build();
+        try (Cursor c = mContext.getContentResolver().query(uri, null, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int idx = c.getColumnIndex("summary");
+                if (idx >= 0) {
+                    return c.getString(idx);
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Inbox AI AOD lookup failed", e);
+        }
         return null;
     }
 

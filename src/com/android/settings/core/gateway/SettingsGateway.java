@@ -484,6 +484,7 @@ public class SettingsGateway {
             com.bmobile.fragments.AutoRebootSettings.class.getName(),
             com.bmobile.fragments.AppLockSettings.class.getName(),
             com.bmobile.fragments.StudyHelperSettingsFragment.class.getName(),
+            com.bmobile.fragments.InboxAiSettingsFragment.class.getName(),
             com.android.settings.applications.specialaccess.SpecialAccessSettings.class.getName(),
             DisplayCustomizationsSettings.class.getName(),
             DisplayCustomizations3.class.getName(),
