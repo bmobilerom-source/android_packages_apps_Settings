@@ -176,6 +176,8 @@ public class TextToSpeechSettings extends SettingsPreferenceFragment
 
         mDefaultPitchPref = (SeekBarPreference) findPreference(KEY_DEFAULT_PITCH);
         mDefaultRatePref = (SeekBarPreference) findPreference(KEY_DEFAULT_RATE);
+        SeekBarPreference.applyAdaptiveCardLayout(mDefaultPitchPref);
+        SeekBarPreference.applyAdaptiveCardLayout(mDefaultRatePref);
 
         mActionButtons = ((ActionButtonsPreference) findPreference(KEY_ACTION_BUTTONS))
                 .setButton1Text(R.string.tts_play)

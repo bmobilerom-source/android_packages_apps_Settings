@@ -7,11 +7,10 @@
 package com.android.settings.sound;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
 
 import com.android.settings.core.BasePreferenceController;
 
-/** Shows AudioFX entry only when org.lineageos.audiofx is installed on the device. */
+/** Hidden on bmobile Media page: global EQ rarely affects streaming apps (Muzza/ExoPlayer). */
 public class AudioFxPreferenceController extends BasePreferenceController {
 
     static final String PACKAGE_AUDIOFX = "org.lineageos.audiofx";
@@ -22,11 +21,6 @@ public class AudioFxPreferenceController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
-        try {
-            mContext.getPackageManager().getPackageInfo(PACKAGE_AUDIOFX, 0);
-            return AVAILABLE;
-        } catch (PackageManager.NameNotFoundException e) {
-            return UNSUPPORTED_ON_DEVICE;
-        }
+        return UNSUPPORTED_ON_DEVICE;
     }
 }

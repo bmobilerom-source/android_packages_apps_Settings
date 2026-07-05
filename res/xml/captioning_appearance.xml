@@ -34,7 +34,8 @@
         android:key="captioning_font_size"
         android:summary="%s"
         android:title="@string/captioning_text_size"
-        settings:controller="com.android.settings.accessibility.CaptioningFontSizeController"/>
+        settings:controller="com.android.settings.accessibility.CaptioningFontSizeController"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settings.accessibility.PresetPreference
         android:key="captioning_preset"
@@ -52,7 +53,8 @@
             android:key="captioning_typeface"
             android:summary="%s"
             android:title="@string/captioning_typeface"
-            settings:controller="com.android.settings.accessibility.CaptioningTypefaceController"/>
+            settings:controller="com.android.settings.accessibility.CaptioningTypefaceController"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <com.android.settings.accessibility.ColorPreference
             android:key="captioning_foreground_color"

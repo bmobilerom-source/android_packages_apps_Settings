@@ -40,13 +40,15 @@
         android:fragment="com.android.settings.accessibility.CaptioningAppearanceFragment"
         android:key="captioning_appearance"
         android:title="@string/captioning_appearance_title"
-        settings:controller="com.android.settings.accessibility.CaptioningAppearancePreferenceController" />
+        settings:controller="com.android.settings.accessibility.CaptioningAppearancePreferenceController" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <Preference
         android:fragment="com.android.settings.accessibility.CaptioningMoreOptionsFragment"
         android:key="captioning_more_options"
         android:title="@string/captioning_more_options_title"
-        settings:searchable="false" />
+        settings:searchable="false" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settings.accessibility.AccessibilityFooterPreference
         android:key="captioning_settings_footer"

@@ -258,16 +258,25 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
     }
 
     protected void onSecuritySummaryChanged(Integer securityResId) {
-        mWifiHotspotSecurity.setSummary(securityResId);
+        if (mWifiHotspotSecurity != null) {
+            mWifiHotspotSecurity.setSummary(securityResId);
+        }
     }
 
     protected void onSpeedSummaryChanged(Integer summaryResId) {
-        mWifiHotspotSpeed.setSummary(summaryResId);
+        if (mWifiHotspotSpeed != null) {
+            mWifiHotspotSpeed.setSummary(summaryResId);
+        }
     }
 
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.wifi_tether_settings;
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return false;
     }
 
     @Override
@@ -297,7 +306,9 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
 
     @VisibleForTesting
     void onRestartingChanged(Boolean restarting) {
-        mMainSwitchBar.setVisibility((restarting) ? INVISIBLE : VISIBLE);
+        if (mMainSwitchBar != null) {
+            mMainSwitchBar.setVisibility((restarting) ? INVISIBLE : VISIBLE);
+        }
         setLoading(restarting, false);
     }
 

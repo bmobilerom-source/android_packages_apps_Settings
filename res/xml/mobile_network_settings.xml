@@ -18,6 +18,13 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="mobile_network_pref_screen">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="mobile_illustration_video"
+        settings:searchable="false"
+        android:order="-1000"
+        settings:lottie_rawRes="@raw/sim_animation"/>
+
+
     <com.android.settings.spa.preference.ComposeMainSwitchPreference
         android:key="use_sim_switch"
         settings:controller="com.android.settings.network.telephony.MobileNetworkSwitchController"/>
@@ -39,14 +46,16 @@
             android:summary="@string/summary_placeholder"
             android:enabled="false"
             settings:controller="com.android.settings.network.telephony.CallsDefaultSubscriptionController"
-            settings:allowDividerAbove="true"/>
+            settings:allowDividerAbove="true"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <ListPreference
             android:key="sms_preference"
             android:title="@string/sms_preference"
             android:summary="@string/summary_placeholder"
             android:enabled="false"
-            settings:controller="com.android.settings.network.telephony.SmsDefaultSubscriptionController"/>
+            settings:controller="com.android.settings.network.telephony.SmsDefaultSubscriptionController"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <Preference
             android:key="mobile_network_spn"
@@ -54,7 +63,8 @@
             android:summary="@string/summary_placeholder"
             android:selectable="false"
             settings:controller="com.android.settings.network.telephony.MobileNetworkSpnPreferenceController"
-            settings:allowDividerAbove="true" />
+            settings:allowDividerAbove="true" 
+        settings:layout="@layout/adaptive_preference_card" />
 
         <Preference
             android:key="phone_number"
@@ -63,7 +73,8 @@
             android:selectable="false"
             settings:controller="com.android.settings.network.telephony.MobileNetworkPhoneNumberPreferenceController"
             settings:allowDividerBelow="true"
-            settings:enableCopying="true"/>
+            settings:enableCopying="true"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <Preference
             android:key="cdma_lte_data_service_key"
@@ -77,26 +88,30 @@
             android:title="@string/mobile_data_settings_title"
             android:summary="@string/mobile_data_settings_summary"
             settings:controller="com.android.settings.network.telephony.MobileDataPreferenceController"
-            settings:allowDividerAbove="true"/>
+            settings:allowDividerAbove="true"
+        settings:layout="@layout/adaptive_preference_card_top_switch" />
 
         <SwitchPreferenceCompat
             android:key="auto_data_switch"
             android:title="@string/auto_data_switch_title"
             android:summary="@string/auto_data_switch_summary"
-            settings:controller="com.android.settings.network.telephony.AutoDataSwitchPreferenceController"/>
+            settings:controller="com.android.settings.network.telephony.AutoDataSwitchPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
         <!-- Settings search is handled by RoamingSearchItem. -->
         <com.android.settings.spa.preference.ComposePreference
             android:key="button_roaming_key"
             settings:searchable="false"
-            settings:controller="com.android.settings.network.telephony.RoamingPreferenceController"/>
+            settings:controller="com.android.settings.network.telephony.RoamingPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
 
         <!-- Settings search is handled by DataUsageSearchItem. -->
         <Preference
             android:key="data_usage_summary"
             android:title="@string/app_cellular_data_usage"
             settings:searchable="false"
-            settings:controller="com.android.settings.network.telephony.DataUsagePreferenceController"/>
+            settings:controller="com.android.settings.network.telephony.DataUsagePreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- Settings search is handled by BillingCycleSearchItem. -->
         <com.android.settings.datausage.BillingCyclePreference
@@ -115,7 +130,8 @@
             android:key="carrier_wifi_network"
             android:title="@string/carrier_wifi_network_title"
             android:selectable="false"
-            settings:searchable="false"/>
+            settings:searchable="false"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- Settings search is handled by MmsMessageSearchItem. -->
         <SwitchPreferenceCompat
@@ -165,7 +181,8 @@
             android:entryValues="@array/preferred_network_mode_values"
             android:dialogTitle="@string/preferred_network_mode_dialogtitle"
             settings:searchable="false"
-            settings:controller="com.android.settings.network.telephony.PreferredNetworkModePreferenceController"/>
+            settings:controller="com.android.settings.network.telephony.PreferredNetworkModePreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- Settings search is handled by EnabledNetworkModeSearchItem. -->
         <ListPreference
@@ -176,7 +193,8 @@
             android:entryValues="@array/enabled_networks_values"
             android:dialogTitle="@string/preferred_network_mode_dialogtitle"
             settings:searchable="false"
-            settings:controller="com.android.settings.network.telephony.EnabledNetworkModePreferenceController"/>
+            settings:controller="com.android.settings.network.telephony.EnabledNetworkModePreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- Settings search is handled by CarrierSettingsVersionSearchItem. -->
         <Preference
@@ -184,7 +202,8 @@
             android:title="@string/carrier_settings_version"
             settings:searchable="false"
             settings:controller="com.android.settings.network.telephony.CarrierSettingsVersionPreferenceController"
-            settings:enableCopying="true"/>
+            settings:enableCopying="true"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <!-- IMEI -->
         <Preference
@@ -193,7 +212,8 @@
             android:summary="@string/summary_placeholder"
             settings:keywords="@string/keywords_imei_info"
             settings:enableCopying="true"
-            settings:controller="com.android.settings.network.telephony.MobileNetworkImeiPreferenceController"/>
+            settings:controller="com.android.settings.network.telephony.MobileNetworkImeiPreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
         <!-- EID -->
         <com.android.settingslib.CustomDialogPreferenceCompat
             android:key="network_mode_eid_info"
@@ -230,7 +250,8 @@
                 android:title="@string/wifi_calling_settings_title"
                 android:summary="@string/wifi_calling_summary"
                 settings:searchable="false"
-                settings:controller="com.android.settings.network.telephony.WifiCallingPreferenceController">
+                settings:controller="com.android.settings.network.telephony.WifiCallingPreferenceController"
+        settings:layout="@layout/adaptive_preference_card">
                 <intent android:action="android.intent.action.MAIN"
                         android:targetPackage="com.android.settings"
                         android:targetClass="com.android.settings.Settings$WifiCallingSettingsActivity">
@@ -279,7 +300,8 @@
             <Preference
                 android:key="choose_network_key"
                 android:title="@string/choose_network_title"
-                settings:controller="com.android.settings.network.telephony.gsm.OpenNetworkSelectPagePreferenceController"/>
+                settings:controller="com.android.settings.network.telephony.gsm.OpenNetworkSelectPagePreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
         </PreferenceCategory>
 
         <!--We want separate APN setting from reset of settings because we want user to change it with caution-->
@@ -293,7 +315,8 @@
         <Preference
             android:key="carrier_settings_key"
             android:title="@string/carrier_settings_title"
-            settings:controller="com.android.settings.network.telephony.CarrierPreferenceController">
+            settings:controller="com.android.settings.network.telephony.CarrierPreferenceController"
+        settings:layout="@layout/adaptive_preference_card">
         </Preference>
 
         <com.android.settingslib.RestrictedSwitchPreference

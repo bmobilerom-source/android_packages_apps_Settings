@@ -16,7 +16,13 @@
 
 package com.android.settings.sound;
 
+import static android.provider.Settings.Secure.MEDIA_CONTROLS_LOCK_SCREEN;
+import static android.provider.Settings.Secure.MEDIA_CONTROLS_RECOMMENDATION;
+import static android.provider.Settings.Secure.MEDIA_CONTROLS_RESUME;
+
 import android.app.settings.SettingsEnums;
+import android.os.Bundle;
+import android.provider.Settings;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
@@ -30,6 +36,16 @@ import com.android.settingslib.search.SearchIndexable;
 public class MediaControlsSettings extends DashboardFragment {
 
     private static final String TAG = "MediaControlsSettings";
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Pin media player + lock screen media stay on; toggles are hidden from this page.
+        Settings.Secure.putInt(getContentResolver(), MEDIA_CONTROLS_RESUME, 1);
+        Settings.Secure.putInt(getContentResolver(), MEDIA_CONTROLS_LOCK_SCREEN, 1);
+        // Assistant recommendations off; toggle hidden from this page.
+        Settings.Secure.putInt(getContentResolver(), MEDIA_CONTROLS_RECOMMENDATION, 0);
+    }
 
     @Override
     protected int getPreferenceScreenResId() {

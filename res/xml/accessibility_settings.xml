@@ -17,10 +17,17 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="accessibility_settings_screen"
     android:persistent="false"
     android:title="@string/accessibility_settings"
     settings:keywords="@string/keywords_accessibility">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="access_illust_video"
+        app:searchable="false"
+        android:order="-1000"
+        app:lottie_rawRes="@raw/accessibility"/>
 
     <PreferenceCategory
         android:key="user_installed_services_category"
@@ -43,6 +50,7 @@
             android:key="text_reading_options"
             android:persistent="false"
             android:title="@string/accessibility_text_reading_options_title"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:controller="com.android.settings.accessibility.TextReadingFragmentForA11ySettingsController"/>
 
         <Preference
@@ -51,6 +59,7 @@
             android:icon="@drawable/ic_color_and_motion"
             android:persistent="false"
             android:title="@string/accessibility_color_and_motion_title"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:searchable="true"/>
 
         <com.android.settingslib.PrimarySwitchPreference
@@ -59,6 +68,7 @@
             android:icon="@drawable/ic_reduce_bright_colors"
             android:persistent="false"
             android:title="@string/reduce_bright_colors_preference_title"
+            settings:layout="@layout/adaptive_preference_card"
             settings:keywords="@string/keywords_reduce_bright_colors"
             settings:controller="com.android.settings.accessibility.ReduceBrightColorsPreferenceController"/>
 
@@ -75,6 +85,7 @@
             android:icon="@drawable/ic_accessibility_magnification"
             android:persistent="false"
             android:title="@string/accessibility_screen_magnification_title"
+            settings:layout="@layout/adaptive_preference_card"
             settings:keywords="@string/keywords_magnification"
             settings:controller="com.android.settings.accessibility.MagnificationPreferenceController"/>
 
@@ -91,6 +102,7 @@
             android:icon="@drawable/ic_tap_assistance"
             android:persistent="false"
             android:title="@string/accessibility_tap_assistance_title"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:searchable="true"/>
 
         <Preference
@@ -98,6 +110,7 @@
             android:key="system_controls_preference_screen"
             android:icon="@drawable/ic_system_controls"
             android:title="@string/accessibility_system_controls_title"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:searchable="true"/>
 
         <Preference
@@ -106,6 +119,7 @@
             android:icon="@drawable/ic_vibration"
             android:persistent="false"
             android:title="@string/accessibility_vibration_settings_title"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.accessibility.VibrationPreferenceController"
             settings:keywords="@string/keywords_vibration"
             android:summary="@string/accessibility_vibration_settings_summary"/>
@@ -117,6 +131,7 @@
             android:persistent="false"
             android:title="@string/accessibility_pointer_and_touchpad_title"
             android:summary="@string/accessibility_pointer_and_touchpad_summary"
+            settings:layout="@layout/adaptive_preference_card"
             settings:controller="com.android.settings.inputmethod.PointerTouchpadPreferenceController"
             settings:searchable="true"/>
 
@@ -126,6 +141,7 @@
             android:title="@string/keyboard_a11y_settings"
             android:summary="@string/keyboard_a11y_settings_summary"
             android:persistent="false"
+            settings:layout="@layout/adaptive_preference_card"
             android:fragment="com.android.settings.inputmethod.PhysicalKeyboardA11yFragment"
             settings:controller="com.android.settings.inputmethod.PhysicalKeyboardA11yPreferenceController" />
     </PreferenceCategory>
@@ -141,6 +157,7 @@
             android:persistent="false"
             android:summary="@string/live_caption_summary"
             android:title="@string/live_caption_title"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:keywords="@string/keywords_live_caption"
             settings:controller="com.android.settings.accessibility.LiveCaptionPreferenceController"/>
 
@@ -149,6 +166,7 @@
             android:key="captioning_preference_screen"
             android:icon="@drawable/ic_captioning"
             android:title="@string/accessibility_captioning_title"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.accessibility.CaptioningPreferenceController"/>
 
         <Preference
@@ -156,6 +174,7 @@
             android:icon="@drawable/ic_rtt_settings"
             android:summary="@string/summary_placeholder"
             android:title="@string/rtt_settings_title"
+            settings:layout="@layout/adaptive_preference_card"
             settings:keywords="@string/keywords_rtt"
             settings:controller="com.android.settings.accessibility.RTTSettingPreferenceController"/>
 
@@ -182,6 +201,7 @@
             android:icon="@drawable/ic_flash_notification"
             android:persistent="false"
             android:title="@string/flash_notifications_title"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:keywords="@string/flash_notifications_keywords"
             settings:searchable="true"
             settings:controller="com.android.settings.accessibility.FlashNotificationsPreferenceController" />
@@ -192,6 +212,7 @@
             android:persistent="false"
             android:summary="@string/accessibility_hearingaid_not_connected_summary"
             android:title="@string/accessibility_hearingaid_title"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:keywords="@string/keywords_hearing_aids"
             settings:controller="com.android.settings.accessibility.AccessibilityHearingAidPreferenceController"/>
 
@@ -201,6 +222,7 @@
             android:icon="@drawable/ic_audio_adjustment"
             android:persistent="false"
             android:title="@string/accessibility_audio_adjustment_title"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:searchable="true"/>
 
     </PreferenceCategory>
@@ -219,6 +241,7 @@
             android:key="accessibility_shortcuts_preference_screen"
             android:persistent="false"
             android:title="@string/accessibility_shortcuts_settings_title"
+            settings:layout="@layout/adaptive_preference_card"
             settings:searchable="true"/>
 
         <Preference
@@ -226,6 +249,7 @@
             android:key="tts_settings_preference"
             android:persistent="false"
             android:title="@string/tts_settings_title"
+            settings:layout="@layout/adaptive_preference_card"
             settings:controller="com.android.settings.language.TtsPreferenceController"/>
 
     </PreferenceCategory>

@@ -84,6 +84,7 @@ public final class AdaptivePreferenceCardHelper {
             "com.android.settings.network.tether.TetherSettings",
             "com.android.settings.display.ScreenTimeoutSettings",
             "com.bmobile.fragments.StudyHelperSettingsFragment",
+            "com.bmobile.fragments.InboxAiSettingsFragment",
             "com.bmobile.fragments.SecurityPrivacyGrid",
             "com.bmobile.fragments.YrSecurityPrivacyGrid",
             "com.bmobile.fragments.SystemGrid",
@@ -298,6 +299,11 @@ public final class AdaptivePreferenceCardHelper {
         }
     }
 
+    /** Restores the type-specific adaptive seekbar card layout for a preference row. */
+    public static void repairSeekBarCardLayout(@NonNull Preference preference) {
+        repairSeekBarLayout(preference);
+    }
+
     private static void repairSeekBarLayout(@NonNull Preference preference) {
         if (preference instanceof LabeledSeekBarPreference) {
             preference.setLayoutResource(R.layout.adaptive_labeled_seekbar_card_progress);
@@ -373,6 +379,41 @@ public final class AdaptivePreferenceCardHelper {
                 }
                 changed = true;
             }
+        }
+        return changed;
+    }
+
+    /**
+     * Assign top / middle / bottom card layouts to an ordered list of rows (e.g. recent-app
+     * lists). Includes non-selectable placeholder rows so empty-state banners stay in the stack.
+     *
+     * @return true if any preference layout changed
+     */
+    public static boolean applyListCardLayouts(@Nullable List<Preference> preferences) {
+        if (preferences == null || preferences.isEmpty()) {
+            return false;
+        }
+        final List<Preference> visible = new ArrayList<>();
+        for (Preference preference : preferences) {
+            if (preference != null && preference.isVisible()) {
+                visible.add(preference);
+            }
+        }
+        final int size = visible.size();
+        if (size == 0) {
+            return false;
+        }
+        boolean changed = false;
+        for (int i = 0; i < size; i++) {
+            final Preference preference = visible.get(i);
+            final int layout = resolveLayout(CardLayoutKind.PLAIN, i, size);
+            if (preference.getLayoutResource() == layout
+                    && preference.getExtras().getBoolean(EXTRA_DYNAMIC_ADAPTIVE_CARD, false)) {
+                continue;
+            }
+            preference.setLayoutResource(layout);
+            preference.getExtras().putBoolean(EXTRA_DYNAMIC_ADAPTIVE_CARD, true);
+            changed = true;
         }
         return changed;
     }

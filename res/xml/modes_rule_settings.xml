@@ -51,7 +51,8 @@
         <Preference
             android:key="zen_add_automatic_trigger"
             android:title="@string/zen_mode_select_schedule"
-            android:icon="@drawable/ic_add_24dp" />
+            android:icon="@drawable/ic_add_24dp"
+            settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -84,11 +85,13 @@
         <Preference
                 android:key="mode_display_settings"
                 android:title="@string/mode_display_settings_title"
-                android:icon="@drawable/ic_zen_mode_category_display" />
+                android:icon="@drawable/ic_zen_mode_category_display"
+                settings:layout="@layout/adaptive_preference_card_top" />
 
         <Preference
                 android:key="mode_manual_duration"
                 android:title="@string/zen_category_duration"
-                android:icon="@drawable/ic_zen_mode_category_duration" />
+                android:icon="@drawable/ic_zen_mode_category_duration"
+                settings:layout="@layout/adaptive_preference_card_bottom" />
     </PreferenceCategory>
 </PreferenceScreen>

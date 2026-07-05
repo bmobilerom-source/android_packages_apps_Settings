@@ -18,8 +18,15 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/zen_modes_list_title"
     android:key="modes_list_settings">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="modes_list_illustration"
+        android:order="-1000"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/dnd" />
 
     <com.android.settingslib.widget.TopIntroPreference
         android:title="@string/zen_modes_list_intro" />
@@ -33,6 +40,7 @@
         android:key="add_mode"
         android:title="@string/zen_modes_add_mode"
         android:icon="@drawable/ic_add_24dp"
+        settings:layout="@layout/adaptive_preference_card"
         settings:allowDividerAbove="false"/>
 
 </PreferenceScreen>

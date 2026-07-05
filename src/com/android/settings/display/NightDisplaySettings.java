@@ -173,6 +173,11 @@ public class NightDisplaySettings extends DashboardFragment
         return TAG;
     }
 
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return false;
+    }
+
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.night_display_settings) {
 

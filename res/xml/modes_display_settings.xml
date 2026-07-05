@@ -17,6 +17,7 @@
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/mode_display_settings_title">
 
     <PreferenceCategory
@@ -25,26 +26,31 @@
         <Preference
                 android:key="notification_visibility"
                 android:title="@string/zen_mode_restrict_notifications_title"
-                android:icon="@drawable/ic_zen_mode_category_display" />
+                android:icon="@drawable/ic_zen_mode_category_display"
+                settings:layout="@layout/adaptive_preference_card" />
         <SwitchPreferenceCompat
                 android:key="effect_greyscale"
                 android:title="@string/mode_grayscale_title"
                 android:summary="@string/mode_grayscale_summary"
-                android:icon="@drawable/ic_zen_mode_display_grayscale" />
+                android:icon="@drawable/ic_zen_mode_display_grayscale"
+                settings:layout="@layout/adaptive_preference_card_top_switch" />
         <SwitchPreferenceCompat
                 android:key="effect_aod"
                 android:title="@string/mode_aod_title"
                 android:summary="@string/mode_aod_summary"
-                android:icon="@drawable/ic_zen_mode_display_aod" />
+                android:icon="@drawable/ic_zen_mode_display_aod"
+                settings:layout="@layout/adaptive_preference_card_middle_switch" />
         <SwitchPreferenceCompat
                 android:key="effect_wallpaper"
                 android:title="@string/mode_wallpaper_title"
                 android:summary="@string/mode_wallpaper_summary"
-                android:icon="@drawable/ic_zen_mode_display_wallpaper" />
+                android:icon="@drawable/ic_zen_mode_display_wallpaper"
+                settings:layout="@layout/adaptive_preference_card_middle_switch" />
         <SwitchPreferenceCompat
                 android:key="effect_dark_theme"
                 android:title="@string/mode_dark_theme_title"
                 android:summary="@string/mode_dark_theme_summary"
-                android:icon="@drawable/ic_zen_mode_display_dark_theme" />
+                android:icon="@drawable/ic_zen_mode_display_dark_theme"
+                settings:layout="@layout/adaptive_preference_card_bottom_switch" />
     </PreferenceCategory>
 </PreferenceScreen>

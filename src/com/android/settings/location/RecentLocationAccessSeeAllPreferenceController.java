@@ -30,6 +30,7 @@ import com.android.internal.config.sysui.SystemUiDeviceConfigFlags;
 import com.android.settings.R;
 import com.android.settings.dashboard.profileselector.ProfileSelectFragment;
 import com.android.settings.overlay.FeatureFactory;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 import com.android.settingslib.widget.AppPreference;
@@ -87,20 +88,26 @@ public class RecentLocationAccessSeeAllPreferenceController
             }
         }
 
+        final List<Preference> listRows = new ArrayList<>();
         if (recentLocationAccesses.isEmpty()) {
             // If there's no item to display, add a "No recent apps" item.
+            // Keep selectable so adaptive list-card grouping retains the row.
             final Preference banner = new AppPreference(mContext);
             banner.setTitle(R.string.location_no_recent_apps);
-            banner.setSelectable(false);
+            banner.setSelectable(true);
+            banner.setEnabled(false);
+            listRows.add(banner);
             mCategoryAllRecentLocationAccess.addPreference(banner);
         } else {
             for (RecentAppOpsAccess.Access request : recentLocationAccesses) {
                 final Preference appPreference = createAppPreference(
                         preference.getContext(),
                         request, mFragment);
+                listRows.add(appPreference);
                 mCategoryAllRecentLocationAccess.addPreference(appPreference);
             }
         }
+        AdaptivePreferenceCardHelper.applyListCardLayouts(listRows);
     }
 
     /**

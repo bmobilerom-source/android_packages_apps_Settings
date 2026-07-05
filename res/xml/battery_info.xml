@@ -22,9 +22,19 @@
     settings:keywords="@string/keywords_battery_info">
 
     <Preference
+        android:key="battery_mainuser_hub"
+        android:order="-10"
+        android:icon="@drawable/ic_settings_battery_filled"
+        android:title="@string/battery_dev_user_hub_title"
+        android:summary="@string/battery_dev_user_hub_summary"
+        settings:layout="@layout/adaptive_preference_card_top"
+        android:fragment="com.bmobile.fragments.DisplayPageGrid" />
+
+    <Preference
         android:key="battery_info_technology"
         android:title="@string/battery_technology"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryTechnologyPreferenceController"
         settings:enableCopying="true"/>
 
@@ -32,6 +42,7 @@
         android:key="battery_info_health"
         android:title="@string/battery_health"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryHealthPreferenceController"
         settings:enableCopying="true"/>
 
@@ -39,6 +50,7 @@
         android:key="battery_info_temperature"
         android:title="@string/battery_temperature"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryTemperaturePreferenceController"
         settings:enableCopying="true"/>
 
@@ -46,6 +58,7 @@
         android:key="battery_info_voltage"
         android:title="@string/battery_voltage"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryVoltagePreferenceController"
         settings:enableCopying="true"/>
 
@@ -53,6 +66,7 @@
         android:key="battery_info_design_capacity"
         android:title="@string/battery_design_capacity"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryDesignCapacityPreferenceController"
         settings:enableCopying="true"/>
 
@@ -60,6 +74,7 @@
         android:key="battery_info_maximum_capacity"
         android:title="@string/battery_maximum_capacity"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryMaximumCapacityPreferenceController"
         settings:enableCopying="true"/>
 
@@ -67,6 +82,7 @@
         android:key="battery_info_manufacture_date"
         android:title="@string/battery_manufacture_date"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryManufactureDatePreferenceController"
         settings:enableCopying="true"/>
 
@@ -74,6 +90,7 @@
         android:key="battery_info_first_use_date"
         android:title="@string/battery_first_use_date"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_middle"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryFirstUseDatePreferenceController"
         settings:enableCopying="true"/>
 
@@ -81,6 +98,7 @@
         android:key="battery_info_cycle_count"
         android:title="@string/battery_cycle_count"
         android:summary="@string/summary_placeholder"
+        settings:layout="@layout/adaptive_preference_card_bottom"
         settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryCycleCountPreferenceController"
         settings:enableCopying="true"/>
 

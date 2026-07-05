@@ -23,7 +23,9 @@ import android.content.pm.ResolveInfo;
 
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 import java.util.List;
@@ -52,8 +54,20 @@ public class LiveCaptionPreferenceController extends BasePreferenceController {
     }
 
     @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        final Preference preference = screen.findPreference(getPreferenceKey());
+        if (preference != null && isAvailable()) {
+            preference.setLayoutResource(R.layout.adaptive_preference_card);
+        }
+    }
+
+    @Override
     public void updateState(Preference preference) {
         super.updateState(preference);
         preference.setIntent(LIVE_CAPTION_INTENT);
+        if (isAvailable()) {
+            preference.setLayoutResource(R.layout.adaptive_preference_card);
+        }
     }
 }

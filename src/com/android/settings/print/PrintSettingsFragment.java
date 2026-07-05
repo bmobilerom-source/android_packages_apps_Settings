@@ -280,6 +280,7 @@ public class PrintSettingsFragment extends ProfileSettingsPreferenceFragment
             if (addNewServicePreference != null) {
                 mPrintServicesCategory.addPreference(addNewServicePreference);
             }
+            applyAdaptivePreferenceCards();
         }
 
         @Override
@@ -440,6 +441,7 @@ public class PrintSettingsFragment extends ProfileSettingsPreferenceFragment
                     mActivePrintJobsCategory.addPreference(preference);
                 }
             }
+            applyAdaptivePreferenceCards();
         }
 
         @Override

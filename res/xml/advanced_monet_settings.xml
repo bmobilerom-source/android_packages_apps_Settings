@@ -71,7 +71,7 @@
             android:max="200"
             android:min="50"
             android:defaultValue="100"
-            settings:layout="@layout/adaptive_preference_card_top" />
+            settings:layout="@layout/adaptive_preference_card_seekbar" />
 
         <com.android.settings.widget.SeekBarPreference
             android:key="monet_bg_lightness"
@@ -80,7 +80,7 @@
             android:max="200"
             android:min="50"
             android:defaultValue="100"
-            settings:layout="@layout/adaptive_preference_card_bottom" />
+            settings:layout="@layout/adaptive_preference_card_seekbar" />
 
     </PreferenceCategory>
 
@@ -105,8 +105,8 @@
         <Preference
             android:key="monet_reset_custom_color"
             android:title="@string/monet_reset_to_wallpaper_title"
-            android:summary="@string/monet_reset_to_wallpaper_warning_summary"
-            settings:layout="@layout/system_warning_preference_card" />
+            android:summary="@string/monet_reset_to_wallpaper_warning_summary" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     </PreferenceCategory>
 

@@ -27,6 +27,7 @@ import androidx.annotation.VisibleForTesting;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settingslib.search.SearchIndexable;
 
 /**
@@ -60,6 +61,19 @@ public class VibrationSettings extends DashboardFragment {
     @Override
     protected String getLogTag() {
         return TAG;
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        boolean changed = applyVibrationCategoryCards("vibration_category_call");
+        changed |= applyVibrationCategoryCards("vibration_category_notification_alarm");
+        changed |= applyVibrationCategoryCards("vibration_category_haptics");
+        return changed;
+    }
+
+    private boolean applyVibrationCategoryCards(String categoryKey) {
+        return AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference(categoryKey));
     }
 
     @VisibleForTesting

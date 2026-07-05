@@ -21,15 +21,26 @@
     android:persistent="false"
     android:title="@string/accessibility_audio_adjustment_title">
 
+
+
+  <com.android.settingslib.widget.IllustrationPreference
+        android:key="access_illust_video"
+        settings:searchable="false"
+        android:order="-1000"
+        settings:lottie_rawRes="@raw/sound"/>
+
+
     <SwitchPreferenceCompat
         android:key="toggle_primary_mono"
         android:persistent="false"
         android:summary="@string/accessibility_toggle_primary_mono_summary"
         android:title="@string/accessibility_toggle_primary_mono_title"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:controller="com.android.settings.accessibility.PrimaryMonoPreferenceController"/>
 
     <com.android.settings.accessibility.BalanceSeekBarPreference
         android:key="seekbar_primary_balance"
         android:persistent="false"
-        android:title="@string/accessibility_toggle_primary_balance_title"/>
+        android:title="@string/accessibility_toggle_primary_balance_title"
+        settings:layout="@layout/adaptive_balance_seekbar_card_progress"/>
 </PreferenceScreen>

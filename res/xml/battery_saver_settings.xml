@@ -17,8 +17,15 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/battery_saver"
     settings:keywords="@string/keywords_battery_saver">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="battery_saver_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/batterysaver"/>
 
     <com.android.settingslib.widget.MainSwitchPreference
         android:order="-100"
@@ -32,6 +39,7 @@
         android:fragment="com.android.settings.fuelgauge.batterysaver.BatterySaverScheduleSettings"
         android:title="@string/battery_saver_schedule_settings_title"
         settings:keywords="@string/keywords_battery_saver_schedule"
+        settings:layout="@layout/adaptive_preference_card_top"
         settings:controller="com.android.settings.fuelgauge.batterysaver.BatterySaverSchedulePreferenceController"/>
 
     <SwitchPreferenceCompat
@@ -40,6 +48,7 @@
         android:title="@string/battery_saver_sticky_title_new"
         android:summary="@string/summary_placeholder"
         settings:keywords="@string/keywords_battery_saver_sticky"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"
         settings:controller="com.android.settings.fuelgauge.batterysaver.BatterySaverStickyPreferenceController"/>
 
     <com.android.settingslib.widget.FooterPreference

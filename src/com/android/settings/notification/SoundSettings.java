@@ -34,14 +34,19 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.RingtonePreference;
 import com.android.settings.core.OnActivityResultListener;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.homepage.DashboardStyleHelper;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.sound.HandsFreeProfileOutputPreferenceController;
+import com.android.settings.sound.MediaOutputPreferenceController;
 import com.android.settings.widget.PreferenceCategoryController;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.widget.UpdatableListPreferenceDialogFragment;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.instrumentation.Instrumentable;
@@ -51,6 +56,7 @@ import com.android.settingslib.search.SearchIndexable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 @SearchIndexable
 public class SoundSettings extends DashboardFragment implements OnActivityResultListener {
@@ -129,6 +135,24 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
     }
 
     @Override
+    public void onCategoriesChanged(Set<String> categories) {
+        super.onCategoriesChanged(categories);
+        applyAdaptivePreferenceCards();
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return false;
+        }
+        boolean changed = AdaptivePreferenceCardHelper.applyInjectedDashboardTileCards(screen);
+        changed |= AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                screen.findPreference("remote_media_group"));
+        return changed;
+    }
+
+    @Override
     public void onPause() {
         super.onPause();
         mVolumeCallback.stopSample();
@@ -157,7 +181,8 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
             return;
         }
         final int metricsCategory;
-        if (mHfpOutputControllerKey.equals(preference.getKey())) {
+        if (mHfpOutputControllerKey != null
+                && mHfpOutputControllerKey.equals(preference.getKey())) {
             metricsCategory = SettingsEnums.DIALOG_SWITCH_HFP_DEVICES;
         } else {
             metricsCategory = Instrumentable.METRICS_CATEGORY_UNKNOWN;
@@ -203,6 +228,12 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
+        wireVolumeControllers();
+        wireAudioOutputControllers();
+    }
+
+    /** Volume seekbars declared in {@code sound_settings.xml} / {@code ks_sound_settings.xml}. */
+    protected void wireVolumeControllers() {
         ArrayList<VolumeSeekBarPreferenceController> volumeControllers = new ArrayList<>();
         volumeControllers.add(use(AlarmVolumePreferenceController.class));
         volumeControllers.add(use(MediaVolumePreferenceController.class));
@@ -210,14 +241,31 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
         volumeControllers.add(use(NotificationVolumePreferenceController.class));
         volumeControllers.add(use(CallVolumePreferenceController.class));
 
-        use(HandsFreeProfileOutputPreferenceController.class).setCallback(listPreference ->
-                onPreferenceDataChanged(listPreference));
-        mHfpOutputControllerKey =
-                use(HandsFreeProfileOutputPreferenceController.class).getPreferenceKey();
-
         for (VolumeSeekBarPreferenceController controller : volumeControllers) {
+            if (controller == null) {
+                continue;
+            }
             controller.setCallback(mVolumeCallback);
             getSettingsLifecycle().addObserver(controller);
+        }
+    }
+
+    /**
+     * Optional audio-output list prefs (media output, take call on device). No-op when absent
+     * (e.g. {@link com.bmobile.fragments.KsSoundSettings}).
+     */
+    protected void wireAudioOutputControllers() {
+        final HandsFreeProfileOutputPreferenceController hfpOutputController =
+                use(HandsFreeProfileOutputPreferenceController.class);
+        if (hfpOutputController != null) {
+            hfpOutputController.setCallback(this::onPreferenceDataChanged);
+            mHfpOutputControllerKey = hfpOutputController.getPreferenceKey();
+        }
+
+        final MediaOutputPreferenceController mediaOutputController =
+                use(MediaOutputPreferenceController.class);
+        if (mediaOutputController != null) {
+            mediaOutputController.setCallback(this::onPreferenceDataChanged);
         }
     }
 
@@ -269,6 +317,10 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
         controllers.add(new AlarmRingtonePreferenceController(context));
         controllers.add(new NotificationRingtonePreferenceController(context));
 
+        // === Live Caption (injected tile on some builds) ===
+        controllers.add(new com.android.settings.accessibility.LiveCaptionPreferenceController(
+                context, "live_caption"));
+
         // === Other Sound Settings ===
         final DialPadTonePreferenceController dialPadTonePreferenceController =
                 new DialPadTonePreferenceController(context, fragment, lifecycle);
@@ -317,6 +369,11 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.sound_settings) {
+
+                @Override
+                protected boolean isPageSearchEnabled(Context context) {
+                    return !DashboardStyleHelper.usesSimplifiedSoundPage(context);
+                }
 
                 @Override
                 public List<AbstractPreferenceController> createPreferenceControllers(

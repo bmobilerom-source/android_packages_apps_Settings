@@ -17,33 +17,34 @@
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/zen_category_exceptions" >
 
-    <!-- Alarms -->
     <SwitchPreferenceCompat
         android:key="zen_mode_alarms"
-        android:title="@string/zen_mode_alarms"/>
+        android:title="@string/zen_mode_alarms"
+        settings:layout="@layout/adaptive_preference_card_top_switch"/>
 
-    <!-- Media -->
     <SwitchPreferenceCompat
         android:key="zen_mode_media"
         android:title="@string/zen_mode_media"
-        android:summary="@string/zen_mode_media_summary"/>
+        android:summary="@string/zen_mode_media_summary"
+        settings:layout="@layout/adaptive_preference_card_middle_switch"/>
 
-    <!-- System -->
     <SwitchPreferenceCompat
         android:key="zen_mode_system"
         android:title="@string/zen_mode_system"
-        android:summary="@string/zen_mode_system_summary"/>
+        android:summary="@string/zen_mode_system_summary"
+        settings:layout="@layout/adaptive_preference_card_middle_switch"/>
 
-    <!-- Reminders -->
     <SwitchPreferenceCompat
         android:key="zen_mode_reminders"
-        android:title="@string/zen_mode_reminders"/>
+        android:title="@string/zen_mode_reminders"
+        settings:layout="@layout/adaptive_preference_card_middle_switch"/>
 
-    <!-- Events -->
     <SwitchPreferenceCompat
         android:key="zen_mode_events"
-        android:title="@string/zen_mode_events"/>
+        android:title="@string/zen_mode_events"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"/>
 
 </PreferenceScreen>

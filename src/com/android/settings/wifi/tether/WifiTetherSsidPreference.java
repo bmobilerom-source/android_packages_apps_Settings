@@ -82,6 +82,10 @@ public class WifiTetherSsidPreference extends ValidatedEditTextPreference {
         final View dividerView = holder.findViewById(
                 com.android.settingslib.widget.preference.twotarget.R.id.two_target_divider);
 
+        if (shareButton == null) {
+            return;
+        }
+
         if (mVisible) {
             shareButton.setOnClickListener(mClickListener);
             shareButton.setVisibility(View.VISIBLE);
@@ -93,7 +97,9 @@ public class WifiTetherSsidPreference extends ValidatedEditTextPreference {
         } else {
             shareButton.setVisibility(View.GONE);
 
-            dividerView.setVisibility(View.GONE);
+            if (dividerView != null) {
+                dividerView.setVisibility(View.GONE);
+            }
         }
     }
 

@@ -29,14 +29,6 @@
         settings:searchable="false"
         app:lottie_rawRes="@raw/emergancy" />
 
-    <Preference
-        android:key="emergency_intro"
-        android:title="@string/emergency_settings_preference_title"
-        android:summary="@string/emergency_intro_summary"
-        android:selectable="false"
-        android:order="-100"
-        settings:searchable="false" />
-
     <PreferenceCategory
         android:key="emergency_sos_category"
         android:order="10">
@@ -45,23 +37,35 @@
             android:key="gesture_emergency_summary"
             android:title="@string/emergency_gesture_screen_title"
             android:order="11"
+            settings:layout="@layout/adaptive_preference_card_top"
             android:fragment="com.android.settings.emergency.EmergencyGestureSettings"
             settings:controller="com.android.settings.emergency.EmergencyGestureEntrypointPreferenceController" />
+
+        <Preference
+            android:key="emergency_info"
+            android:title="@string/emergency_info_title"
+            android:order="12"
+            settings:layout="@layout/adaptive_preference_card_bottom"
+            settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController" />
     </PreferenceCategory>
 
-    <!-- IA_SETTINGS tiles (SafeAlert, Emergency information, …) are moved here at runtime -->
+    <!-- IA_SETTINGS tiles (SafeAlert, Medical info, …) are moved here at runtime -->
     <PreferenceCategory
         android:key="emergency_apps_category"
+        android:title="@string/emergency_apps_category_title"
+        android:summary="@string/emergency_apps_category_summary"
         android:order="50" />
 
     <PreferenceCategory
         android:key="emergency_alerts_category"
+        android:title="@string/cell_broadcast_settings"
         android:order="150">
 
         <com.android.settingslib.RestrictedPreference
             android:key="app_and_notif_cell_broadcast_settings"
             android:title="@string/cell_broadcast_settings"
             android:order="151"
+            settings:layout="@layout/adaptive_preference_card"
             settings:useAdminDisabledSummary="true">
             <intent
                 android:action="android.intent.action.MAIN"

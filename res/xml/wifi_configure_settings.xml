@@ -47,11 +47,13 @@
 
     <Preference
         android:key="install_credentials"
-        android:title="@string/wifi_install_credentials"/>
+        android:title="@string/wifi_install_credentials"
+        settings:layout="@layout/adaptive_preference_card_top" />
 
     <Preference
         android:key="wifi_direct"
         android:title="@string/wifi_menu_p2p"
-        android:fragment="com.android.settings.wifi.p2p.WifiP2pSettings" />
+        android:fragment="com.android.settings.wifi.p2p.WifiP2pSettings" 
+        settings:layout="@layout/adaptive_preference_card_bottom" />
 
 </PreferenceScreen>

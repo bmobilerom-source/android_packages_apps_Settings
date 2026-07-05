@@ -59,6 +59,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.internal.accessibility.common.ShortcutConstants;
 import com.android.settings.R;
 import com.android.settings.SettingsActivity;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.accessibility.AccessibilityUtil.QuickSettingsTooltipType;
 import com.android.settings.accessibility.shortcuts.EditShortcutsPreferenceFragment;
 import com.android.settings.dashboard.DashboardFragment;
@@ -292,6 +293,15 @@ public abstract class ToggleFeaturePreferenceFragment extends DashboardFragment
     }
 
     @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        final PreferenceCategory generalCategory = findPreference(KEY_GENERAL_CATEGORY);
+        if (generalCategory == null) {
+            return false;
+        }
+        return AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(generalCategory);
+    }
+
+    @Override
     public int getMetricsCategory() {
         return SettingsEnums.ACCESSIBILITY_SERVICE;
     }
@@ -502,6 +512,7 @@ public abstract class ToggleFeaturePreferenceFragment extends DashboardFragment
         mShortcutPreference.setKey(getShortcutPreferenceKey());
         mShortcutPreference.setOnClickCallback(this);
         mShortcutPreference.setTitle(getShortcutTitle());
+        mShortcutPreference.setLayoutResource(R.layout.adaptive_preference_card);
 
         final PreferenceCategory generalCategory = findPreference(KEY_GENERAL_CATEGORY);
         generalCategory.addPreference(mShortcutPreference);

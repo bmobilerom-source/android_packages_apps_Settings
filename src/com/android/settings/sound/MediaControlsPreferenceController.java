@@ -49,7 +49,8 @@ public class MediaControlsPreferenceController extends TogglePreferenceControlle
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        // Hidden: QS pin/resume stays enabled via MediaControlsSettings defaults.
+        return UNSUPPORTED_ON_DEVICE;
     }
 
     @Override

@@ -171,6 +171,7 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
             screen.addPreference(pref);
         }
         mayCheckOnlyRadioButton();
+        applyAdaptivePreferenceCards();
     }
 
     @Override

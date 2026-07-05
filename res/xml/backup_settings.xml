@@ -19,12 +19,21 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/privacy_settings_title">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="apps_illustration_video"
+        settings:searchable="false"
+        android:order="-1000"
+        settings:lottie_rawRes="@raw/powermenu1"/>
+
+
     <!-- Backup settings provided by the backup transport or the default settings -->
     <Preference
-        android:key="backup_settings" />
+        android:key="backup_settings" 
+        settings:layout="@layout/adaptive_preference_card_top" />
 
     <!-- Backup settings provided by the manufacturer -->
     <Preference
-        android:key="manufacturer_backup" />
+        android:key="manufacturer_backup" 
+        settings:layout="@layout/adaptive_preference_card_bottom" />
 
 </PreferenceScreen>

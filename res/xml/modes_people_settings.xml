@@ -20,7 +20,6 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/zen_category_people" >
 
-   <!-- Calls & Messages -->
    <PreferenceCategory
        android:key="zen_mode_people_calls_messages_section"
        android:title="@string/zen_mode_people_calls_messages_section_title">
@@ -28,12 +27,14 @@
       <Preference
           android:key="zen_mode_people_messages"
           android:title="@string/zen_mode_messages_title"
-          android:icon="@drawable/ic_zen_mode_people_messages" />
+          android:icon="@drawable/ic_zen_mode_people_messages"
+          settings:layout="@layout/adaptive_preference_card_top" />
 
       <Preference
           android:key="zen_mode_people_calls"
           android:title="@string/zen_mode_calls_title"
-          android:icon="@drawable/ic_zen_mode_people_calls" />
+          android:icon="@drawable/ic_zen_mode_people_calls"
+          settings:layout="@layout/adaptive_preference_card_bottom" />
    </PreferenceCategory>
 
    <com.android.settingslib.widget.FooterPreference

@@ -17,8 +17,15 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="privacy_controls_page"
     android:title="@string/privacy_controls_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="privacy_controls_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/privacy"/>
 
     <com.android.settingslib.widget.TopIntroPreference
         android:key="privacy_controls_intro"

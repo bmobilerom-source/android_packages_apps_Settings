@@ -20,6 +20,7 @@ import android.content.Context;
 import android.provider.Settings;
 
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
@@ -41,6 +42,19 @@ public class MonetBgLightnessController extends BasePreferenceController
     @Override
     public int getAvailabilityStatus() {
         return AVAILABLE;
+    }
+
+    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        final Preference preference = screen.findPreference(getPreferenceKey());
+        if (preference instanceof SeekBarPreference) {
+            final SeekBarPreference seekBar = (SeekBarPreference) preference;
+            seekBar.setLayoutResource(R.layout.adaptive_preference_card_seekbar);
+            seekBar.setContinuousUpdates(true);
+            seekBar.setMin(50);
+            seekBar.setMax(200);
+        }
     }
 
     @Override

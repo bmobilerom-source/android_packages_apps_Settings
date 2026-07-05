@@ -16,38 +16,39 @@
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/sound_work_settings">
 
-    <!-- Use the same sounds of the work profile -->
     <SwitchPreferenceCompat
         android:key="work_use_personal_sounds"
         android:title="@string/work_use_personal_sounds_title"
         android:summary="@string/work_use_personal_sounds_summary"
-        android:disableDependentsState="true"/>
+        android:disableDependentsState="true"
+        settings:layout="@layout/adaptive_preference_card_top_switch"/>
 
-    <!-- Work phone ringtone -->
     <com.android.settings.DefaultRingtonePreference
         android:key="work_ringtone"
         android:title="@string/work_ringtone_title"
         android:dialogTitle="@string/work_alarm_ringtone_title"
         android:ringtoneType="ringtone"
-        android:dependency="work_use_personal_sounds"/>
+        android:dependency="work_use_personal_sounds"
+        settings:layout="@layout/adaptive_preference_card_top"/>
 
-    <!-- Default work notification ringtone -->
     <com.android.settings.DefaultRingtonePreference
         android:key="work_notification_ringtone"
         android:title="@string/work_notification_ringtone_title"
         android:dialogTitle="@string/work_alarm_ringtone_title"
         android:ringtoneType="notification"
-        android:dependency="work_use_personal_sounds"/>
+        android:dependency="work_use_personal_sounds"
+        settings:layout="@layout/adaptive_preference_card_middle"/>
 
-    <!-- Default work alarm ringtone -->
     <com.android.settings.DefaultRingtonePreference
         android:key="work_alarm_ringtone"
         android:title="@string/work_alarm_ringtone_title"
         android:dialogTitle="@string/work_alarm_ringtone_title"
         android:persistent="false"
         android:ringtoneType="alarm"
-        android:dependency="work_use_personal_sounds"/>
+        android:dependency="work_use_personal_sounds"
+        settings:layout="@layout/adaptive_preference_card_bottom"/>
 
 </PreferenceScreen>

@@ -20,6 +20,13 @@
     android:key="network_provider_and_internet_screen"
     android:title="@string/network_dashboard_title">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="network_provider_internet_illustration"
+        settings:searchable="false"
+        android:order="-1999"
+        settings:lottie_rawRes="@raw/net_illustration"/>
+
+
     <com.android.settingslib.RestrictedPreference
         android:fragment="com.android.settings.network.NetworkProviderSettings"
         android:key="internet_settings"
@@ -83,7 +90,8 @@
         android:order="10"
         android:persistent="false"
         settings:isPreferenceVisible="@bool/config_show_data_saver"
-        android:fragment="com.android.settings.datausage.DataSaverSummary"/>
+        android:fragment="com.android.settings.datausage.DataSaverSummary"
+        settings:layout="@layout/adaptive_preference_card" />
 
     <com.android.settings.vpn2.VpnInfoPreference
         android:fragment="com.android.settings.vpn2.VpnSettings"
@@ -103,7 +111,8 @@
         android:dialogTitle="@string/select_private_dns_configuration_dialog_title"
         android:dialogLayout="@layout/private_dns_mode_dialog"
         android:positiveButtonText="@string/save"
-        android:negativeButtonText="@android:string/cancel" />
+        android:negativeButtonText="@android:string/cancel" 
+        settings:layout="@layout/adaptive_preference_card" />
 
     <Preference
         android:fragment="com.android.settings.network.AdaptiveConnectivitySettings"
@@ -118,5 +127,6 @@
         android:title="@string/cellular_security_title"
         android:summary="@string/cellular_security_summary"
         android:order="30"
-        settings:controller="com.android.settings.network.CellularSecurityPreferenceController"/>
+        settings:controller="com.android.settings.network.CellularSecurityPreferenceController"
+        settings:layout="@layout/adaptive_preference_card" />
 </PreferenceScreen>

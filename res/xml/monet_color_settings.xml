@@ -57,7 +57,7 @@
             android:title="@string/monet_color_cycling_title"
             android:summary="@string/monet_color_cycling_summary"
             android:defaultValue="false"
-            settings:layout="@layout/adaptive_preference_card" />
+            settings:layout="@layout/system_features_preference_card" />
 
     </PreferenceCategory>
 

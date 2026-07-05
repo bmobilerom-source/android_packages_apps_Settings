@@ -55,7 +55,7 @@
             android:defaultValue="precise"
             android:order="7"
             android:selectable="true"
-            settings:layout="@layout/adaptive_preference_card"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:controller="com.android.settings.location.LocationPrecisionController"/>
 
         <Preference
@@ -63,7 +63,7 @@
             android:title="@string/location_time_restrictions_title"
             android:summary="@string/location_time_restrictions_summary"
             android:order="8"
-            settings:layout="@layout/adaptive_preference_card_top"
+            settings:layout="@layout/adaptive_preference_card_middle"
             android:fragment="com.android.settings.location.LocationTimeRestrictionsFragment"/>
 
         <Preference

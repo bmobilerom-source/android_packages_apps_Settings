@@ -20,6 +20,13 @@
     android:key="custom_gradients_settings_screen"
     android:title="@string/monet_custom_gradients_title">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="apps_illustration_video"
+        settings:searchable="false"
+        android:order="-1000"
+        settings:lottie_rawRes="@raw/monet3dots"/>
+
+
     <com.android.settingslib.widget.LayoutPreference
         android:key="custom_gradients_grid_pref"
         android:selectable="false"

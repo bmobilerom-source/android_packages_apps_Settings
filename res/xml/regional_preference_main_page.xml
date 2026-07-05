@@ -31,6 +31,7 @@
             android:key="key_temperature_unit"
             android:title="@string/temperature_preferences_title"
             android:summary="@string/default_string_of_regional_preference"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:controller="com.android.settings.regionalpreferences.TemperatureUnitController"
             settings:fragment="com.android.settings.regionalpreferences.TemperatureUnitFragment">
             <extra
@@ -42,6 +43,7 @@
             android:key="key_first_day_of_week"
             android:title="@string/first_day_of_week_preferences_title"
             android:summary="@string/default_string_of_regional_preference"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:controller="com.android.settings.regionalpreferences.FirstDayOfWeekController"
             settings:fragment="com.android.settings.regionalpreferences.FirstDayOfWeekItemFragment">
             <extra
@@ -53,6 +55,7 @@
             android:key="key_numbering_system"
             android:title="@string/numbers_preferences_title"
             android:summary="@string/default_string_of_regional_preference"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.regionalpreferences.NumberingSystemController"
             settings:fragment="com.android.settings.regionalpreferences.NumberingPreferencesFragment">
             <extra

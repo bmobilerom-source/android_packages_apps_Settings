@@ -59,6 +59,7 @@ import com.android.settings.Utils;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
 import com.android.settings.datausage.DataSaverBackend;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.widget.AdaptivePreferenceCardHelper;
 import com.android.settings.wifi.tether.WifiTetherPreferenceController;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedSwitchPreference;
@@ -153,6 +154,12 @@ public class TetherSettings extends RestrictedDashboardFragment
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.tether_prefs;
+    }
+
+    @Override
+    protected boolean onApplyExtraAdaptivePreferenceCards() {
+        return AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference("tether_options_category"));
     }
 
     @SuppressWarnings("NullAway")

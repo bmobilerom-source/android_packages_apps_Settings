@@ -39,14 +39,16 @@
             android:title="@string/tts_default_rate_title"
             android:summary="@string/tts_default_rate_summary"
             android:defaultValue="50"
-            android:max="600"/>
+            android:max="600"
+            settings:layout="@layout/adaptive_preference_card_seekbar"/>
 
         <com.android.settings.widget.SeekBarPreference
             android:key="tts_default_pitch"
             android:title="@string/tts_default_pitch_title"
             android:summary="@string/tts_default_pitch_summary"
             android:defaultValue="100"
-            android:max="400"/>
+            android:max="400"
+            settings:layout="@layout/adaptive_preference_card_seekbar"/>
 
         <com.android.settingslib.widget.ActionButtonsPreference
             android:key="action_buttons" />

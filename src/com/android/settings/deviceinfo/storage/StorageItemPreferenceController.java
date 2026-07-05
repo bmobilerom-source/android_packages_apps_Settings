@@ -227,8 +227,7 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
                 launchActivityWithUri(mAudioUri);
                 return true;
             case APPS_KEY:
-                launchAppsIntent();
-                return true;
+                return false;
             case GAMES_KEY:
                 launchGamesIntent();
                 return true;
@@ -449,7 +448,8 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
             mAudioPreference.setLayoutResource(R.layout.adaptive_preference_card);
         }
         if (mAppsPreference != null) {
-            mAppsPreference.setLayoutResource(R.layout.adaptive_preference_card);
+            mAppsPreference.setSelectable(false);
+            mAppsPreference.setLayoutResource(R.layout.storage_item);
         }
         if (mGamesPreference != null) {
             mGamesPreference.setLayoutResource(R.layout.adaptive_preference_card);

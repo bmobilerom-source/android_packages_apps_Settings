@@ -44,7 +44,7 @@
             android:title="@string/smart_pixels_enable_title"
             android:summary="@string/smart_pixels_enable_summary"
             android:defaultValue="false"
-            settings:layout="@layout/adaptive_preference_card_top_switch" />
+            settings:layout="@layout/system_features_preference_card" />
 
         <SwitchPreferenceCompat
             android:key="smart_pixels_on_power_save"

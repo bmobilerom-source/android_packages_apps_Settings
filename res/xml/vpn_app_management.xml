@@ -21,7 +21,8 @@
                 android:theme="@style/VpnAppManagementPreferenceStyle"
                 android:title="@string/vpn_version"
                 android:key="version"
-                android:selectable="false"/>
+                android:selectable="false"
+        settings:layout="@layout/adaptive_preference_card" />
 
         <com.android.settingslib.RestrictedSwitchPreference
                 android:key="always_on_vpn"

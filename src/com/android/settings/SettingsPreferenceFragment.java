@@ -133,6 +133,8 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     private boolean mPreferenceHighlighted = false;
     private boolean mApplyingAdaptiveCards;
     private boolean mSuppressAdaptiveSchedule;
+    /** True while the SystemUI gate is open for this fragment (skip session revoke). */
+    private boolean mAppLockChallengePending;
 
     @Override
     public void onAttach(Context context) {
@@ -243,16 +245,36 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     @Override
     public void onResume() {
         if (com.bmobile.fragments.AppLockChecker.shouldChallenge(this)) {
-            com.bmobile.fragments.AppLockChecker.launchChallenge(getActivity(),
+            mAppLockChallengePending = true;
+            com.bmobile.fragments.AppLockChecker.launchChallenge(this,
                     getClass().getName());
-            if (getActivity() != null) {
-                getActivity().finish();
-            }
             return;
         }
+        mAppLockChallengePending = false;
         super.onResume();
         applyAdaptivePreferenceCards();
         highlightPreferenceIfNeeded();
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == com.bmobile.fragments.AppLockChecker.REQUEST_APP_LOCK_CHALLENGE) {
+            mAppLockChallengePending = false;
+            if (com.bmobile.fragments.AppLockChecker.handleChallengeResult(requestCode, resultCode)
+                    && getActivity() != null) {
+                getActivity().getOnBackPressedDispatcher().onBackPressed();
+                return;
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    @Override
+    public void onPause() {
+        if (!mAppLockChallengePending) {
+            com.bmobile.fragments.AppLockChecker.revokeSession(this);
+        }
+        super.onPause();
     }
 
     /** Recompute top/middle/bottom adaptive card layouts for visible preference neighbors. */

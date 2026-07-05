@@ -5,29 +5,36 @@
     android:key="auto_reboot_settings_screen"
     android:title="@string/auto_reboot_title">
 
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="auto_reboot_illustration"
+        android:order="-2000"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/system" />
+
     <PreferenceCategory
         android:title="@string/auto_reboot_title"
         android:order="-1000"
-        android:layout="@layout/settings_title_header_small">
-    </PreferenceCategory>
+        android:layout="@layout/settings_title_header_small" />
 
     <!-- Main Switch — controllers registered manually in AutoRebootSettings -->
     <SwitchPreference
         android:key="auto_reboot_main_switch"
-        android:title="@string/auto_reboot_title"
-        android:order="-1000" />
+        android:title="@string/auto_reboot_enabled_title"
+        android:summary="@string/auto_reboot_enabled_summary"
+        android:order="10"
+        settings:layout="@layout/system_warning_preference_card" />
 
     <!-- Interval — controller registered manually in AutoRebootSettings -->
     <ListPreference
         android:key="auto_reboot_interval"
         android:title="@string/auto_reboot_interval_title"
-        android:order="0" />
+        android:summary="@string/auto_reboot_interval_summary"
+        android:order="20" />
 
     <com.android.settingslib.widget.FooterPreference
         android:key="auto_reboot_footer"
         android:title="@string/auto_reboot_footer"
         android:selectable="false"
-        android:order="999"
         settings:searchable="false" />
 
 </PreferenceScreen>
