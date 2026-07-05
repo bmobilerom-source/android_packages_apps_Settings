@@ -68,6 +68,12 @@ android_library {
     aaptflags: [
         "--extra-packages",
         "github.com.st235.lib_expandablebottombar",
+        "--extra-packages",
+        "com.andrognito.pinlockview",
+        "--extra-packages",
+        "com.hanks.passcodeview",
+        "--extra-packages",
+        "com.bmobile.applock.ui",
     ],
     static_libs: [
         // External dependencies
@@ -119,6 +125,7 @@ android_library {
         "device_policy_aconfig_flags_lib",
         "keyboard_flags_lib",
         "expandable-bottombar",
+        "bmobile-applock-ui",
         "kotlin-stdlib",
 
         // Lineage dependencies

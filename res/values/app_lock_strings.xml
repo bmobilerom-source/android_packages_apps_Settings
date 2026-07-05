@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_lock_settings_title">Private page lock</string>
+    <string name="app_lock_settings_summary">Password-protect Settings pages and system screens</string>
+    <string name="app_lock_enable_title">Use private page lock</string>
+    <string name="app_lock_enable_summary">Require a separate password to open protected pages</string>
+    <string name="app_lock_pin_ui_style_title">Lock screen style</string>
+    <string name="app_lock_pin_ui_style_summary">Choose the PIN keypad appearance for unlock and password setup</string>
+    <string name="app_lock_pin_ui_style_passcode">Material passcode</string>
+    <string name="app_lock_pin_ui_style_pinlock">Pin keypad</string>
+    <string name="app_lock_password_status_title">Password status</string>
+    <string name="app_lock_password_not_set">No password set</string>
+    <string name="app_lock_password_set">Password is set</string>
+    <string name="app_lock_set_password_title">Set master password</string>
+    <string name="app_lock_change_password_title">Change master password</string>
+    <string name="app_lock_locked_pages_category">Protected pages</string>
+    <string name="app_lock_locked_pages_empty">Choose pages below to require your master password</string>
+    <string name="app_lock_locked_pages_hint">Set a master password first, then turn on pages to protect.</string>
+    <string name="app_lock_page_group_top_level">Top-level dashboard</string>
+    <string name="app_lock_page_user_hub_detail">Parent profile user info and action hub</string>
+    <string name="app_lock_page_group_action_hub">Action hub page</string>
+    <string name="app_lock_page_group_system">System Settings</string>
+    <string name="app_lock_page_group_apps">Installed app</string>
+    <string name="app_lock_add_installed_app_title">Add installed app</string>
+    <string name="app_lock_add_installed_app_summary">Pick any app to require your master password when opening it</string>
+    <string name="app_lock_custom_apps_category">Your added apps</string>
+    <string name="app_lock_app_added">App added to protected pages</string>
+    <string name="app_lock_app_already_protected">That app is already protected</string>
+    <string name="app_lock_footer">Uses a password separate from your screen lock. Protected pages lock again when you leave them.</string>
+    <string name="app_lock_enter_password">Enter master password</string>
+    <string name="app_lock_confirm_password">Confirm master password</string>
+    <string name="app_lock_wrong_password">Wrong password</string>
+    <string name="app_lock_password_mismatch">Passwords do not match</string>
+    <string name="app_lock_set_password_button">Save password</string>
+    <string name="app_lock_service_unavailable">Private page lock is unavailable. Reboot after updating system.</string>
+</resources>

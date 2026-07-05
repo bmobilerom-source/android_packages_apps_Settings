@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_lock_pin_ui_style_entries">
+        <item>@string/app_lock_pin_ui_style_passcode</item>
+        <item>@string/app_lock_pin_ui_style_pinlock</item>
+    </string-array>
+    <string-array name="app_lock_pin_ui_style_values" translatable="false">
+        <item>passcode_view</item>
+        <item>pin_lock_view</item>
+    </string-array>
+</resources>
