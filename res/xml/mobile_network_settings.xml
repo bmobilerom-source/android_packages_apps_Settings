@@ -103,7 +103,7 @@
             android:key="button_roaming_key"
             settings:searchable="false"
             settings:controller="com.android.settings.network.telephony.RoamingPreferenceController"
-        settings:layout="@layout/adaptive_preference_card_bottom" />
+        settings:layout="@layout/adaptive_preference_compose_card_bottom" />
 
         <!-- Settings search is handled by DataUsageSearchItem. -->
         <Preference

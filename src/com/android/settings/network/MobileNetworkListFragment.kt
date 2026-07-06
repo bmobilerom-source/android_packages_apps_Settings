@@ -47,7 +47,12 @@ class MobileNetworkListFragment : DashboardFragment() {
         super.onCreate(icicle)
 
         if (Flags.isDualSimOnboardingEnabled()) {
-            context?.startSpaActivity(NetworkCellularGroupProvider.fileName)
+            try {
+                context?.startSpaActivity(NetworkCellularGroupProvider.fileName)
+            } catch (e: Exception) {
+                android.util.Log.e(LOG_TAG, "Failed to open cellular SPA; staying on SIM list", e)
+                return
+            }
             finish()
         }
     }
@@ -57,7 +62,7 @@ class MobileNetworkListFragment : DashboardFragment() {
         // Disable the animation of the preference list
         listView.itemAnimator = null
 
-        findPreference<Preference>(KEY_ADD_SIM)!!.isVisible =
+        findPreference<Preference>(KEY_ADD_SIM)?.isVisible =
             EuiccRepository(requireContext()).showEuiccSettings()
     }
 

@@ -18,6 +18,7 @@ package com.android.settings.spa.preference
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.View
 import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
@@ -67,7 +68,7 @@ open class ComposePreference @JvmOverloads constructor(
 
         val composeView = when (val itemView = holder.itemView) {
             is ComposeView -> itemView
-            else -> itemView.findViewById(R.id.compose_view)
+            else -> itemView.findViewById<View>(R.id.compose_view) as? ComposeView
         } ?: return
 
         composeView.apply {
