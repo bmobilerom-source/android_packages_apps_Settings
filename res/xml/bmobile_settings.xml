@@ -58,6 +58,18 @@
             settings:layout="@layout/adaptive_preference_card_middle" />
     </PreferenceCategory>
     <Preference
+        android:key="bmobile_workingspace_settings"
+        android:title="@string/bmobile_workingspace_settings_title"
+        android:summary="@string/bmobile_workingspace_settings_summary"
+        android:order="210"
+        settings:controller="com.bmobile.fragments.WorkingSpacePreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle">
+        <intent
+            android:action="com.bmobile.workingspace.OPEN_SETTINGS"
+            android:targetPackage="com.bmobile.workingspace"
+            android:targetClass="com.bmobile.workingspace.settings.SettingsActivity" />
+    </Preference>
+    <Preference
         android:key="dav"
         android:title="@string/dav_title"
         android:summary="@string/dav_summary"
