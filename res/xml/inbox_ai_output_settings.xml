@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_output_title">
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_out_overlay"
+        android:title="@string/inbox_ai_out_overlay_title"
+        android:summary="@string/inbox_ai_out_overlay_summary"
+        android:order="0"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
+        settings:controller="com.bmobile.fragments.InboxAiOutOverlayController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_overlay_urgent_only"
+        android:title="@string/inbox_ai_overlay_urgent_only_title"
+        android:summary="@string/inbox_ai_overlay_urgent_only_summary"
+        android:order="1"
+        settings:controller="com.bmobile.fragments.InboxAiOverlayUrgentOnlyController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_digest_enabled"
+        android:title="@string/inbox_ai_digest_enabled_title"
+        android:summary="@string/inbox_ai_digest_enabled_summary"
+        android:order="5"
+        settings:controller="com.bmobile.fragments.InboxAiDigestEnableController" />
+
+    <ListPreference
+        android:key="inbox_ai_digest_morning"
+        android:title="@string/inbox_ai_digest_morning_title"
+        android:summary="@string/inbox_ai_digest_morning_summary"
+        android:entries="@array/inbox_ai_digest_hour_entries"
+        android:entryValues="@array/inbox_ai_digest_hour_values"
+        android:dependency="inbox_ai_digest_enabled"
+        android:order="6"
+        settings:controller="com.bmobile.fragments.InboxAiDigestMorningController" />
+
+    <ListPreference
+        android:key="inbox_ai_digest_evening"
+        android:title="@string/inbox_ai_digest_evening_title"
+        android:summary="@string/inbox_ai_digest_evening_summary"
+        android:entries="@array/inbox_ai_digest_hour_entries"
+        android:entryValues="@array/inbox_ai_digest_hour_values"
+        android:dependency="inbox_ai_digest_enabled"
+        android:order="7"
+        settings:controller="com.bmobile.fragments.InboxAiDigestEveningController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_out_aod"
+        android:title="@string/inbox_ai_out_aod_title"
+        android:summary="@string/inbox_ai_out_aod_summary"
+        android:order="10"
+        settings:controller="com.bmobile.fragments.InboxAiOutAodController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_out_notif"
+        android:title="@string/inbox_ai_out_notif_title"
+        android:summary="@string/inbox_ai_out_notif_fallback_summary"
+        android:order="11"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"
+        settings:controller="com.bmobile.fragments.InboxAiOutNotifController" />
+
+</PreferenceScreen>

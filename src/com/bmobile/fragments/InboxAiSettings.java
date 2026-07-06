@@ -30,6 +30,17 @@ public final class InboxAiSettings {
     public static final String KEY_RETENTION_DAYS = "bmobile_inboxai_retention_days";
     public static final String KEY_ALLOWLIST_ENABLED = "bmobile_inboxai_allowlist_enabled";
     public static final String KEY_PACKAGE_ALLOWLIST = "bmobile_inboxai_package_allowlist";
+    public static final String KEY_ALLOWLIST_CONTACTS = "bmobile_inboxai_allowlist_contacts";
+    public static final String KEY_GATE_SCREEN_OFF = "bmobile_inboxai_gate_screen_off";
+    public static final String KEY_GATE_DND = "bmobile_inboxai_gate_dnd";
+    public static final String KEY_OVERLAY_URGENT_ONLY = "bmobile_inboxai_overlay_urgent_only";
+    public static final String KEY_DIGEST_ENABLED = "bmobile_inboxai_digest_enabled";
+    public static final String KEY_DIGEST_MORNING = "bmobile_inboxai_digest_morning_hour";
+    public static final String KEY_DIGEST_EVENING = "bmobile_inboxai_digest_evening_hour";
+    public static final String KEY_FEED_VIEW = "bmobile_inboxai_feed_view";
+
+    public static final int DEFAULT_DIGEST_MORNING = 8;
+    public static final int DEFAULT_DIGEST_EVENING = 18;
 
     public static final int DEFAULT_RETENTION_DAYS = 30;
 

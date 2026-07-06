@@ -49,6 +49,7 @@ public class InboxAiFeedFragment extends DashboardFragment {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
         mFeedListController = new InboxAiFeedListController(context, "inbox_ai_feed_items");
         controllers.add(mFeedListController);
+        controllers.add(new InboxAiFeedViewController(context, "inbox_ai_feed_view"));
         return controllers;
     }
 

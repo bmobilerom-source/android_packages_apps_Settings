@@ -4,14 +4,15 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/inbox_ai_feed_title">
 
-    <Preference
-        android:key="inbox_ai_feed_intro"
-        android:title="@string/inbox_ai_feed_intro_title"
-        android:summary="@string/inbox_ai_feed_intro_summary"
-        android:selectable="false"
-        android:order="-100"
-        settings:layout="@layout/adaptive_preference_card"
-        settings:searchable="false" />
+    <ListPreference
+        android:key="inbox_ai_feed_view"
+        android:title="@string/inbox_ai_feed_view_title"
+        android:summary="@string/inbox_ai_feed_view_summary"
+        android:entries="@array/inbox_ai_feed_view_entries"
+        android:entryValues="@array/inbox_ai_feed_view_values"
+        android:order="-10"
+        settings:layout="@layout/adaptive_preference_card_top"
+        settings:controller="com.bmobile.fragments.InboxAiFeedViewController" />
 
     <PreferenceCategory
         android:key="inbox_ai_feed_items"

@@ -36,6 +36,36 @@ public class InboxAiFeedListController extends BasePreferenceController {
             Uri.parse("content://com.bmobile.inboxai.feed/messages?limit="
                     + FEED_LIMIT + "&include_raw=1");
 
+    private Uri buildFeedUri() {
+        boolean savedOnly = Settings.System.getInt(mContext.getContentResolver(),
+                InboxAiSettings.KEY_FEED_SAVED_ONLY, 0) == 1;
+        String view = Settings.System.getString(mContext.getContentResolver(),
+                InboxAiSettings.KEY_FEED_VIEW);
+        if (view == null) {
+            view = "all";
+        }
+        StringBuilder uri = new StringBuilder(
+                "content://com.bmobile.inboxai.feed/messages?limit="
+                        + FEED_LIMIT + "&include_raw=1");
+        if (savedOnly) {
+            uri.append("&saved=1");
+        }
+        switch (view) {
+            case "urgent":
+                uri.append("&urgency_min=2");
+                break;
+            case "week":
+                uri.append("&week=1");
+                break;
+            case "grouped":
+                uri.append("&group=1");
+                break;
+            default:
+                break;
+        }
+        return Uri.parse(uri.toString());
+    }
+
     private PreferenceScreen mScreen;
     private final Set<Long> mExpandedIds = new HashSet<>();
     private final Map<Long, FeedRow> mRows = new HashMap<>();
@@ -107,10 +137,7 @@ public class InboxAiFeedListController extends BasePreferenceController {
 
         boolean savedOnly = Settings.System.getInt(mContext.getContentResolver(),
                 InboxAiSettings.KEY_FEED_SAVED_ONLY, 0) == 1;
-        Uri feedUri = savedOnly
-                ? Uri.parse("content://com.bmobile.inboxai.feed/messages?limit="
-                        + FEED_LIMIT + "&saved=1&include_raw=1")
-                : FEED_URI;
+        Uri feedUri = buildFeedUri();
 
         int order = 0;
         DateFormat timeFmt = DateFormat.getTimeInstance(DateFormat.SHORT, Locale.getDefault());

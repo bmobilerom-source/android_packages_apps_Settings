@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_summarize_hub_title">
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_ingest_calls"
+        android:title="@string/inbox_ai_ingest_calls_title"
+        android:summary="@string/inbox_ai_ingest_calls_summary"
+        android:order="0"
+        settings:layout="@layout/adaptive_preference_card_top_switch"
+        settings:controller="com.bmobile.fragments.InboxAiIngestCallsController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_ingest_incoming"
+        android:title="@string/inbox_ai_ingest_incoming_title"
+        android:summary="@string/inbox_ai_ingest_incoming_summary"
+        android:order="1"
+        settings:controller="com.bmobile.fragments.InboxAiIngestIncomingController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_allowlist_enable"
+        android:title="@string/inbox_ai_allowlist_enable_title"
+        android:summary="@string/inbox_ai_allowlist_enable_summary"
+        android:order="2"
+        settings:controller="com.bmobile.fragments.InboxAiAllowlistEnableController" />
+
+    <EditTextPreference
+        android:key="inbox_ai_package_allowlist"
+        android:title="@string/inbox_ai_allowlist_packages_title"
+        android:summary="@string/inbox_ai_allowlist_default_summary"
+        android:dialogTitle="@string/inbox_ai_allowlist_packages_title"
+        android:dependency="inbox_ai_allowlist_enable"
+        android:order="3"
+        settings:controller="com.bmobile.fragments.InboxAiPackageAllowlistController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_allowlist_contacts"
+        android:title="@string/inbox_ai_allowlist_contacts_title"
+        android:summary="@string/inbox_ai_allowlist_contacts_summary"
+        android:order="4"
+        settings:controller="com.bmobile.fragments.InboxAiAllowlistContactsController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_gate_screen_off"
+        android:title="@string/inbox_ai_gate_screen_off_title"
+        android:summary="@string/inbox_ai_gate_screen_off_summary"
+        android:order="5"
+        settings:controller="com.bmobile.fragments.InboxAiGateScreenOffController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_gate_dnd"
+        android:title="@string/inbox_ai_gate_dnd_title"
+        android:summary="@string/inbox_ai_gate_dnd_summary"
+        android:order="6"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch"
+        settings:controller="com.bmobile.fragments.InboxAiGateDndController" />
+
+</PreferenceScreen>

@@ -62,4 +62,40 @@
         <item>60</item>
         <item>90</item>
     </string-array>
+    <string-array name="inbox_ai_digest_hour_entries">
+        <item>6:00</item>
+        <item>7:00</item>
+        <item>8:00</item>
+        <item>9:00</item>
+        <item>12:00</item>
+        <item>18:00</item>
+        <item>19:00</item>
+        <item>20:00</item>
+        <item>21:00</item>
+        <item>22:00</item>
+    </string-array>
+    <string-array name="inbox_ai_digest_hour_values">
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>12</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+    </string-array>
+    <string-array name="inbox_ai_feed_view_entries">
+        <item>All summaries</item>
+        <item>Urgent only</item>
+        <item>This week</item>
+        <item>Grouped by conversation</item>
+    </string-array>
+    <string-array name="inbox_ai_feed_view_values">
+        <item>all</item>
+        <item>urgent</item>
+        <item>week</item>
+        <item>grouped</item>
+    </string-array>
 </resources>

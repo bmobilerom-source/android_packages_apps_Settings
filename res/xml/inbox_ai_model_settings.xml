@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_model_hub_title">
+
+    <ListPreference
+        android:key="inbox_ai_model_mode"
+        android:title="@string/inbox_ai_model_mode_title"
+        android:summary="@string/inbox_ai_model_mode_summary"
+        android:entries="@array/inbox_ai_model_mode_entries"
+        android:entryValues="@array/inbox_ai_model_mode_values"
+        android:order="0"
+        settings:layout="@layout/adaptive_preference_card_top"
+        settings:controller="com.bmobile.fragments.InboxAiModelModeController" />
+
+    <Preference
+        android:key="inbox_ai_download"
+        android:title="@string/inbox_ai_download_title"
+        android:summary="@string/inbox_ai_model_mode_summary"
+        android:order="1"
+        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:controller="com.bmobile.fragments.InboxAiDownloadController" />
+
+</PreferenceScreen>

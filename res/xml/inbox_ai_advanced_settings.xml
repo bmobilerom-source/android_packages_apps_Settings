@@ -5,97 +5,27 @@
     android:title="@string/inbox_ai_advanced_title">
 
     <Preference
-        android:key="inbox_ai_advanced_intro"
-        android:title="@string/inbox_ai_advanced_intro_title"
-        android:summary="@string/inbox_ai_advanced_intro_summary"
-        android:selectable="false"
-        android:order="-100"
-        settings:layout="@layout/adaptive_preference_card"
-        settings:searchable="false" />
-
-    <ListPreference
-        android:key="inbox_ai_model_mode"
-        android:title="@string/inbox_ai_model_mode_title"
-        android:summary="@string/inbox_ai_model_mode_summary"
-        android:entries="@array/inbox_ai_model_mode_entries"
-        android:entryValues="@array/inbox_ai_model_mode_values"
+        android:key="inbox_ai_model_hub"
+        android:title="@string/inbox_ai_model_hub_title"
+        android:summary="@string/inbox_ai_model_hub_summary"
         android:order="0"
         settings:layout="@layout/adaptive_preference_card_top"
-        settings:controller="com.bmobile.fragments.InboxAiModelModeController" />
+        settings:controller="com.bmobile.fragments.InboxAiModelHubController" />
 
     <Preference
-        android:key="inbox_ai_download"
-        android:title="@string/inbox_ai_download_title"
-        android:summary="@string/inbox_ai_model_mode_summary"
+        android:key="inbox_ai_summarize_hub"
+        android:title="@string/inbox_ai_summarize_hub_title"
+        android:summary="@string/inbox_ai_summarize_hub_summary"
         android:order="1"
-        settings:layout="@layout/system_help_preference_card"
-        settings:controller="com.bmobile.fragments.InboxAiDownloadController" />
+        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:controller="com.bmobile.fragments.InboxAiSummarizeHubController" />
 
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_out_notif"
-        android:title="@string/inbox_ai_out_notif_title"
-        android:summary="@string/inbox_ai_out_notif_summary"
-        android:order="10"
-        settings:controller="com.bmobile.fragments.InboxAiOutNotifController" />
-
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_out_feed"
-        android:title="@string/inbox_ai_out_feed_title"
-        android:summary="@string/inbox_ai_out_feed_summary"
-        android:order="11"
-        settings:controller="com.bmobile.fragments.InboxAiOutFeedController" />
-
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_feed_saved_only"
-        android:title="@string/inbox_ai_feed_saved_only_title"
-        android:summary="@string/inbox_ai_feed_saved_only_summary"
-        android:order="12"
-        settings:controller="com.bmobile.fragments.InboxAiSavedFeedController" />
-
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_ingest_calls"
-        android:title="@string/inbox_ai_ingest_calls_title"
-        android:summary="@string/inbox_ai_ingest_calls_summary"
-        android:order="13"
-        settings:controller="com.bmobile.fragments.InboxAiIngestCallsController" />
-
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_ingest_incoming"
-        android:title="@string/inbox_ai_ingest_incoming_title"
-        android:summary="@string/inbox_ai_ingest_incoming_summary"
-        android:order="14"
-        settings:controller="com.bmobile.fragments.InboxAiIngestIncomingController" />
-
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_allowlist_enable"
-        android:title="@string/inbox_ai_allowlist_enable_title"
-        android:summary="@string/inbox_ai_allowlist_enable_summary"
-        android:order="15"
-        settings:controller="com.bmobile.fragments.InboxAiAllowlistEnableController" />
-
-    <EditTextPreference
-        android:key="inbox_ai_package_allowlist"
-        android:title="@string/inbox_ai_allowlist_packages_title"
-        android:summary="@string/inbox_ai_allowlist_default_summary"
-        android:dialogTitle="@string/inbox_ai_allowlist_packages_title"
-        android:order="16"
-        settings:controller="com.bmobile.fragments.InboxAiPackageAllowlistController" />
-
-    <ListPreference
-        android:key="inbox_ai_retention_days"
-        android:title="@string/inbox_ai_retention_title"
-        android:summary="@string/inbox_ai_retention_summary_default"
-        android:entries="@array/inbox_ai_retention_entries"
-        android:entryValues="@array/inbox_ai_retention_values"
-        android:order="17"
-        settings:controller="com.bmobile.fragments.InboxAiRetentionController" />
-
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_out_aod"
-        android:title="@string/inbox_ai_out_aod_title"
-        android:summary="@string/inbox_ai_out_aod_summary"
-        android:order="18"
-        settings:layout="@layout/adaptive_preference_card_bottom_switch"
-        settings:controller="com.bmobile.fragments.InboxAiOutAodController" />
+    <Preference
+        android:key="inbox_ai_privacy_hub"
+        android:title="@string/inbox_ai_privacy_hub_title"
+        android:summary="@string/inbox_ai_privacy_hub_summary"
+        android:order="2"
+        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:controller="com.bmobile.fragments.InboxAiPrivacyHubController" />
 
 </PreferenceScreen>
