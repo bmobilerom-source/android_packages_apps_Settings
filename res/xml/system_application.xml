@@ -87,6 +87,19 @@
         android:fragment="com.android.settings.applications.specialaccess.AppSecSettings"
         settings:layout="@layout/system_warning_preference_card" />
 
+    <Preference
+        android:key="apps_workingspace_settings"
+        android:title="@string/bmobile_workingspace_settings_title"
+        android:summary="@string/bmobile_workingspace_settings_summary"
+        android:order="27"
+        settings:isPreferenceVisible="false"
+        settings:controller="com.bmobile.fragments.WorkingSpacePreferenceController"
+        settings:layout="@layout/system_features_preference_card">
+        <intent
+            android:action="com.bmobile.workingspace.OPEN_SETTINGS"
+            android:targetPackage="com.bmobile.workingspace"
+            android:targetClass="com.bmobile.workingspace.settings.SettingsActivity" />
+    </Preference>
 
         <!-- Native Alpha Browser (dynamically shown if installed) -->
         <Preference

@@ -89,6 +89,8 @@ public class BMobileSettingsFragment extends DashboardFragment {
                 SafeAlertTestPreferenceController.KEY_SOS_MODE));
         controllers.add(new SafeAlertTestPreferenceController(context,
                 SafeAlertTestPreferenceController.KEY_FULL_SETTINGS));
+        controllers.add(new WorkingSpacePreferenceController(context,
+                WorkingSpacePreferenceController.KEY));
         return controllers;
     }
 

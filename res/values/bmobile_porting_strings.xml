@@ -55,6 +55,18 @@
     <string name="bmobile_safealert_not_installed">Emergency information is not installed — SafeAlert is unavailable</string>
     <string name="bmobile_safealert_open_failed">Could not open SafeAlert</string>
 
+    <string name="bmobile_workingspace_category">Working Space</string>
+    <string name="bmobile_workingspace_settings_title">Working Space hub</string>
+    <string name="bmobile_workingspace_settings_summary">App library, session overlay, and focus mode</string>
+    <string name="bmobile_workingspace_not_installed">Working Space is not installed</string>
+    <string name="bmobile_workingspace_open_failed">Could not open Working Space</string>
+
+    <!-- Find My Device (de.nulide.findmydevice) — WRITE_SECURE_SETTINGS grant -->
+    <string name="fmd_secure_settings_not_installed">Find My Device is not installed</string>
+    <string name="fmd_secure_settings_not_requested">Find My Device does not request secure settings access</string>
+    <string name="fmd_secure_settings_grant_summary">Allow Find My Device to change secure system settings</string>
+    <string name="fmd_secure_settings_grant_failed">Could not change secure settings permission for Find My Device</string>
+
     <!-- DAVx⁵ (CalDAV / CardDAV) -->
     <string name="dav_title">DAV</string>
     <string name="dav_summary">Sync calendars and contacts with CalDAV and CardDAV accounts</string>
