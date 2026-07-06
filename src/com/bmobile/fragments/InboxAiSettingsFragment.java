@@ -20,15 +20,14 @@ import com.android.settingslib.core.AbstractPreferenceController;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Parent settings for BMobile Inbox AI. */
+/** Main Inbox AI settings — compact hub with setup and advanced sub-pages. */
 public class InboxAiSettingsFragment extends DashboardFragment {
 
     private static final String TAG = "InboxAiSettings";
 
     private InboxAiStatusController mStatusController;
-    private InboxAiFeedController mFeedController;
-    private InboxAiDownloadController mDownloadController;
-    private InboxAiModelModeController mModelModeController;
+    private InboxAiRecentSummariesController mRecentSummariesController;
+    private InboxAiSetupHubController mSetupHubController;
     private BroadcastReceiver mFeedReceiver;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
@@ -51,29 +50,14 @@ public class InboxAiSettingsFragment extends DashboardFragment {
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
         controllers.add(new InboxAiEnableController(context, "inbox_ai_enable"));
-        controllers.add(new InboxAiNotificationAccessController(context,
-                "inbox_ai_notification_access"));
-        controllers.add(new InboxAiSmsPermissionController(context, "inbox_ai_sms_permission"));
-        controllers.add(new InboxAiOverlayPermissionController(context,
-                "inbox_ai_overlay_permission"));
-        mModelModeController = new InboxAiModelModeController(context, "inbox_ai_model_mode");
-        controllers.add(mModelModeController);
-        mDownloadController = new InboxAiDownloadController(context, "inbox_ai_download");
-        controllers.add(mDownloadController);
-        controllers.add(new InboxAiOutNotifController(context, "inbox_ai_out_notif"));
-        controllers.add(new InboxAiOutFeedController(context, "inbox_ai_out_feed"));
-        controllers.add(new InboxAiSavedFeedController(context, "inbox_ai_feed_saved_only"));
-        controllers.add(new InboxAiIngestCallsController(context, "inbox_ai_ingest_calls"));
-        controllers.add(new InboxAiIngestIncomingController(context, "inbox_ai_ingest_incoming"));
-        controllers.add(new InboxAiAllowlistEnableController(context, "inbox_ai_allowlist_enable"));
-        controllers.add(new InboxAiPackageAllowlistController(context, "inbox_ai_package_allowlist"));
-        controllers.add(new InboxAiRetentionController(context, "inbox_ai_retention_days"));
-        controllers.add(new InboxAiOutAodController(context, "inbox_ai_out_aod"));
+        mSetupHubController = new InboxAiSetupHubController(context, "inbox_ai_setup");
+        controllers.add(mSetupHubController);
         controllers.add(new InboxAiOutOverlayController(context, "inbox_ai_out_overlay"));
         mStatusController = new InboxAiStatusController(context, "inbox_ai_status");
         controllers.add(mStatusController);
-        mFeedController = new InboxAiFeedController(context, "inbox_ai_feed");
-        controllers.add(mFeedController);
+        mRecentSummariesController = new InboxAiRecentSummariesController(context, "inbox_ai_feed");
+        controllers.add(mRecentSummariesController);
+        controllers.add(new InboxAiAdvancedHubController(context, "inbox_ai_advanced"));
         controllers.add(new InboxAiExportSavedController(context, "inbox_ai_export_saved"));
         controllers.add(new InboxAiEraseModelsController(context, "inbox_ai_erase_delete_models"));
         controllers.add(new InboxAiEraseController(context, "inbox_ai_erase"));
@@ -117,15 +101,11 @@ public class InboxAiSettingsFragment extends DashboardFragment {
             if (mStatusController != null) {
                 mStatusController.refreshSummary();
             }
-            if (mFeedController != null) {
-                mFeedController.refreshSummary();
+            if (mRecentSummariesController != null) {
+                mRecentSummariesController.refreshSummary();
             }
-            if (mDownloadController != null) {
-                mDownloadController.refreshSummary();
-            }
-            if (mModelModeController != null) {
-                mModelModeController.updateState(
-                        getPreferenceScreen().findPreference("inbox_ai_model_mode"));
+            if (mSetupHubController != null) {
+                mSetupHubController.refreshSummary();
             }
         });
     }

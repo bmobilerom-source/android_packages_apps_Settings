@@ -156,6 +156,7 @@ import com.android.settings.location.MockLocationsSettings;
 import com.android.settings.location.WifiScanningFragment;
 import com.android.settings.network.MobileNetworkListFragment;
 import com.android.settings.network.NetworkDashboardFragment;
+import com.android.settings.network.NetworkProviderCallsSmsFragment;
 import com.android.settings.network.NetworkProviderSettings;
 import com.android.settings.network.apn.ApnEditor;
 import com.android.settings.network.apn.ApnSettings;
@@ -419,6 +420,7 @@ public class SettingsGateway {
             InteractAcrossProfilesSettings.class.getName(),
             InteractAcrossProfilesDetails.class.getName(),
             MediaControlsSettings.class.getName(),
+            NetworkProviderCallsSmsFragment.class.getName(),
             NetworkProviderSettings.class.getName(),
             NetworkSelectSettings.class.getName(),
             AlarmsAndRemindersDetails.class.getName(),
@@ -485,6 +487,9 @@ public class SettingsGateway {
             com.bmobile.fragments.AppLockSettings.class.getName(),
             com.bmobile.fragments.StudyHelperSettingsFragment.class.getName(),
             com.bmobile.fragments.InboxAiSettingsFragment.class.getName(),
+            com.bmobile.fragments.InboxAiFeedFragment.class.getName(),
+            com.bmobile.fragments.InboxAiSetupFragment.class.getName(),
+            com.bmobile.fragments.InboxAiAdvancedFragment.class.getName(),
             com.android.settings.applications.specialaccess.SpecialAccessSettings.class.getName(),
             DisplayCustomizationsSettings.class.getName(),
             DisplayCustomizations3.class.getName(),

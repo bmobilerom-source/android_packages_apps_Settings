@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_feed_title">
+
+    <Preference
+        android:key="inbox_ai_feed_intro"
+        android:title="@string/inbox_ai_feed_intro_title"
+        android:summary="@string/inbox_ai_feed_intro_summary"
+        android:selectable="false"
+        android:order="-100"
+        settings:layout="@layout/adaptive_preference_card"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="inbox_ai_feed_items"
+        android:title="@string/inbox_ai_feed_list_title"
+        android:order="0"
+        settings:searchable="false" />
+
+</PreferenceScreen>

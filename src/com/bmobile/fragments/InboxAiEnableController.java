@@ -57,24 +57,14 @@ public class InboxAiEnableController extends TogglePreferenceController {
             return;
         }
         final boolean enabled = isChecked();
+        setEnabled("inbox_ai_setup", enabled);
         setEnabled("inbox_ai_erase", enabled);
         setEnabled("inbox_ai_feed", enabled);
         setEnabled("inbox_ai_status", enabled);
-        setEnabled("inbox_ai_download", enabled);
-        setEnabled("inbox_ai_model_mode", enabled);
-        setEnabled("inbox_ai_out_notif", enabled);
-        setEnabled("inbox_ai_out_feed", enabled);
-        setEnabled("inbox_ai_feed_saved_only", enabled);
-        setEnabled("inbox_ai_ingest_calls", enabled);
-        setEnabled("inbox_ai_ingest_incoming", enabled);
-        setEnabled("inbox_ai_allowlist_enable", enabled);
-        setEnabled("inbox_ai_package_allowlist", enabled);
-        setEnabled("inbox_ai_retention_days", enabled);
+        setEnabled("inbox_ai_advanced", enabled);
         setEnabled("inbox_ai_export_saved", enabled);
         setEnabled("inbox_ai_erase_delete_models", enabled);
-        setEnabled("inbox_ai_out_aod", enabled);
         setEnabled("inbox_ai_out_overlay", enabled);
-        setEnabled("inbox_ai_overlay_permission", enabled);
     }
 
     private void setEnabled(String key, boolean enabled) {

@@ -85,6 +85,9 @@ public final class AdaptivePreferenceCardHelper {
             "com.android.settings.display.ScreenTimeoutSettings",
             "com.bmobile.fragments.StudyHelperSettingsFragment",
             "com.bmobile.fragments.InboxAiSettingsFragment",
+            "com.bmobile.fragments.InboxAiFeedFragment",
+            "com.bmobile.fragments.InboxAiSetupFragment",
+            "com.bmobile.fragments.InboxAiAdvancedFragment",
             "com.bmobile.fragments.SecurityPrivacyGrid",
             "com.bmobile.fragments.YrSecurityPrivacyGrid",
             "com.bmobile.fragments.SystemGrid",
@@ -760,7 +763,7 @@ public final class AdaptivePreferenceCardHelper {
 
     /** Icon + title rows (RestrictedPreference, etc.) — not inline primary switches. */
     private static boolean isTwoTargetCardPreference(@NonNull Preference preference) {
-        return preference instanceof TwoTargetPreference;
+        return preference instanceof TwoTargetPreference && preference.getIcon() != null;
     }
 
     private static boolean isSwitchPreference(@NonNull Preference preference) {
