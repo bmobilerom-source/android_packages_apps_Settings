@@ -40,7 +40,6 @@
         android:key="connected_ethernet_network"
         android:title="@string/ethernet"
         android:summary="@string/to_switch_networks_disconnect_ethernet"
-        android:icon="@drawable/ic_settings_ethernet"
         settings:layout="@layout/adaptive_preference_card" />
 
     <SwitchPreferenceCompat
@@ -79,7 +78,6 @@
         <com.android.settings.wifi.AddWifiNetworkPreference
             android:key="add_wifi_network"
             android:title="@string/wifi_add_network"
-            android:icon="@drawable/ic_add_24dp"
         settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 

@@ -93,7 +93,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private static final int TOP_LEVEL_BOTTOM_NAV_PADDING_DP = 96;
 
     private static final String FRAGMENT_NETWORK =
-            "com.android.settings.network.NetworkDashboardFragment";
+            DashboardStyleHelper.getNetworkDashboardFragmentClass();
 
     private static final String KEY_AFTERLABS_TAB_STRIP = "afterlabs_tab_strip";
     private static final String SAVE_AFTERLABS_TAB_INDEX = "afterlabs_tab_index";
@@ -1045,7 +1045,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.network_dashboard_title,
                     R.string.summary_placeholder,
-                    "com.android.settings.network.NetworkDashboardFragment",
+                    FRAGMENT_NETWORK,
                     R.drawable.ic_settings_wireless_filled));
 
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
@@ -1489,7 +1489,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.network_dashboard_title,
                     R.string.summary_placeholder,
-                    "com.android.settings.network.NetworkDashboardFragment",
+                    FRAGMENT_NETWORK,
                     R.drawable.ic_settings_wireless_filled));
             items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                     R.string.connected_devices_dashboard_title,
@@ -1548,7 +1548,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 R.drawable.ic_settings_system_dashboard_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.network_dashboard_title, R.string.summary_placeholder,
-                "com.android.settings.network.NetworkDashboardFragment",
+                DashboardStyleHelper.getNetworkDashboardFragmentClass(),
                 R.drawable.ic_settings_wireless_filled));
         items.add(new com.bmobile.fragments.FunDisplaySettingsAdapter.CardItem(type,
                 R.string.connected_devices_dashboard_title,

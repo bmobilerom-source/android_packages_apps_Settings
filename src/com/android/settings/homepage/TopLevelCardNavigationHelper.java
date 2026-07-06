@@ -33,7 +33,7 @@ public final class TopLevelCardNavigationHelper {
     private static final String KEY_EXTRAS_NAV = "top_level_extras_navigation";
 
     private static final String FRAGMENT_NETWORK =
-            "com.android.settings.network.NetworkDashboardFragment";
+            DashboardStyleHelper.getNetworkDashboardFragmentClass();
     private static final String AURORA_STORE_PACKAGE = "com.aurora.store";
     private static final String SEED_VAULT_PACKAGE = "com.stevesoltys.seedvault";
     private static final String SEED_VAULT_SETTINGS_ACTIVITY =

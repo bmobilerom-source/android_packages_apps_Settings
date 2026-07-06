@@ -40,7 +40,6 @@
         settings:useAdminDisabledSummary="true"
         settings:searchable="false"
         android:title="@string/mobile_network_list_add_more"
-        android:icon="@drawable/ic_menu_add_activated_tint"
         android:order="100"
         settings:layout="@layout/adaptive_preference_card">
         <intent android:action="android.telephony.euicc.action.PROVISION_EMBEDDED_SUBSCRIPTION"

@@ -19,14 +19,12 @@ package com.android.settings.network;
 import static com.android.settings.network.InternetUpdater.INTERNET_ETHERNET;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 
 import androidx.lifecycle.Lifecycle;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
-import com.android.settingslib.Utils;
 import com.android.settingslib.core.AbstractPreferenceController;
 
 /**
@@ -61,12 +59,6 @@ public class ConnectedEthernetNetworkController extends AbstractPreferenceContro
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
         mPreference = screen.findPreference(KEY);
-        final Drawable drawable = mContext.getDrawable(R.drawable.ic_settings_ethernet);
-        if (drawable != null) {
-            drawable.setTintList(
-                    Utils.getColorAttr(mContext, android.R.attr.colorControlActivated));
-            mPreference.setIcon(drawable);
-        }
     }
 
     /**

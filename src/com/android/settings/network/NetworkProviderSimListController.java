@@ -17,7 +17,6 @@
 package com.android.settings.network;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.telephony.SubscriptionManager;
 import android.util.ArrayMap;
 
@@ -102,9 +101,6 @@ public class NetworkProviderSimListController extends BasePreferenceController i
             pref.setTitle(displayName);
             boolean isActiveSubscriptionId = info.isActiveSubscriptionId;
             pref.setSummary(getSummary(info, displayName));
-            final Drawable drawable = mContext.getDrawable(
-                    info.isEmbedded ? R.drawable.ic_sim_card_download : R.drawable.ic_sim_card);
-            pref.setIcon(drawable);
             if (SubscriptionUtil.isConvertedPsimSubscription(mContext, subId)) {
                 // If the subscription has been converted, disable the profile menu.
                 pref.setEnabled(false);

@@ -86,7 +86,7 @@ public class FunDisplaySettings extends SettingsPreferenceFragment {
                     FunDisplaySettingsAdapter.CARD_TYPE_STANDARD,
                     R.string.network_dashboard_title,
                     R.string.summary_placeholder,
-                    "com.android.settings.network.NetworkDashboardFragment",
+                    DashboardStyleHelper.getNetworkDashboardFragmentClass(),
                     R.drawable.ic_settings_wireless_filled));
             
             // Connected Devices

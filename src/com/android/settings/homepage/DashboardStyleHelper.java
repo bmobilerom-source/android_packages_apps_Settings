@@ -205,6 +205,12 @@ public class DashboardStyleHelper {
         return com.android.settings.R.string.custom_dashboard_summary;
     }
 
+    /** Network & internet dashboard (card grid lives in network_provider_internet.xml). */
+    @NonNull
+    public static String getNetworkDashboardFragmentClass() {
+        return "com.android.settings.network.NetworkDashboardFragment";
+    }
+
     /** Display page grid fragment class for the brand that owns {@code style}. */
     @NonNull
     public static String getBrandDisplayPageGridFragmentClass(int style) {
