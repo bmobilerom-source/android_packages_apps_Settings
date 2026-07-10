@@ -49,6 +49,9 @@
     <string name="display_grid_demo_settings_summary">App transitions and animation speed</string>
     <string name="qs_header_title">QS Header</string>
     <string name="qs_header_summary">Customize the Quick Settings header image and visibility</string>
+    <!-- Video Wallpaper (org.bmobile.videowallpaper, standalone app) -->
+    <string name="video_wallpaper_card_title">Video Wallpaper</string>
+    <string name="video_wallpaper_card_summary">Set an animated video or GIF as your wallpaper</string>
     <string name="qs_header_intro_title">Background behind Quick Settings</string>
     <string name="qs_header_intro_summary">Pick a header from the gallery (static images from SystemUI and bundled animated GIFs). No download required — animated headers ship in the ROM like static headers.</string>
     <string name="qs_header_image_category">Header image</string>
@@ -61,7 +64,6 @@
     <string name="qs_header_shadow_title">Header shadow fade</string>
     <string name="qs_header_shadow_summary">How strongly the header image fades at the bottom</string>
     <string name="qs_header_shadow_summary_value">Fade: %1$d</string>
-
     <string name="qs_ios_style_category">Quick Settings style</string>
     <string name="qs_ios_style_title">QS panel style</string>
     <string name="qs_ios_style_legacy">Android</string>

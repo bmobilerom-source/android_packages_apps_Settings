@@ -145,6 +145,13 @@ public class BmobileDisplayPageGrid extends SettingsPreferenceFragment implement
 
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
+                    R.string.video_wallpaper_card_title,
+                    R.string.video_wallpaper_card_summary,
+                    "video_wallpaper",
+                    null));
+
+            items.add(new DisplayPageGridAdapter.CardItem(
+                    DisplayPageGridAdapter.CARD_TYPE_SMALL,
                     R.string.screen_timeout,
                     R.string.screen_timeout_summary,
                     "com.android.settings.display.ScreenTimeoutSettings",

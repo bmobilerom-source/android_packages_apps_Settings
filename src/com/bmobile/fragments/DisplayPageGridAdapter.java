@@ -243,6 +243,11 @@ class DisplayPageGridAdapter extends RecyclerView.Adapter<DisplayPageGridAdapter
                 return;
             }
 
+            if ("video_wallpaper".equals(destFragment)) {
+                launchVideoWallpaper();
+                return;
+            }
+
             if ("livedisplay".equals(destFragment)) {
                 launchLiveDisplay();
                 return;
@@ -340,6 +345,37 @@ class DisplayPageGridAdapter extends RecyclerView.Adapter<DisplayPageGridAdapter
             showErrorToast();
         } catch (Exception e) {
             Log.e("DisplayPageGridAdapter", "Failed to launch Dynamic Island", e);
+            showErrorToast();
+        }
+    }
+
+    /**
+     * Launches the standalone, portable Video Wallpaper app
+     * (org.bmobile.videowallpaper). This is a plain unprivileged app, not a
+     * Settings fragment, so it is opened via an explicit intent guarded by
+     * resolveActivity() -- builds that don't ship the app simply show the
+     * error toast instead of crashing. See
+     * packages/apps/BmobileVideoWallpaper/docs/PORTING.md for how any other
+     * ROM can wire up an equivalent shortcut.
+     */
+    private void launchVideoWallpaper() {
+        try {
+            Intent intent = new Intent();
+            intent.setComponent(new ComponentName(
+                    "org.bmobile.videowallpaper",
+                    "org.bmobile.videowallpaper.VideoWallpaperSettingsActivity"));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+            PackageManager pm = activity.getPackageManager();
+            if (pm.resolveActivity(intent, 0) != null) {
+                activity.startActivity(intent);
+                return;
+            }
+
+            Log.w("DisplayPageGridAdapter", "Video Wallpaper app not installed on this build");
+            showErrorToast();
+        } catch (Exception e) {
+            Log.e("DisplayPageGridAdapter", "Failed to launch Video Wallpaper", e);
             showErrorToast();
         }
     }
