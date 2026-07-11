@@ -28,6 +28,9 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
     private static final String SAFEALERT_SETTINGS_ACTIVITY =
             "com.bmobile.safealert.ui.SafeAlertSettingsActivity";
     private static final String ACTION_OPEN_SETTINGS = "com.bmobile.safealert.OPEN_SETTINGS";
+    static final String TAPTAP_DESTINATION =
+            "component:com.kieronquinn.app.taptap/"
+                    + "com.kieronquinn.app.taptap.ui.activities.MainActivity";
 
     static final int CARD_ALTERNATING = 0;
     static final int CARD_RESET = 2;
@@ -113,7 +116,12 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
             }
         }
         holder.titleView.setText(item.titleResId);
-        holder.summaryView.setText(item.summaryResId);
+        if (item.summaryResId != 0) {
+            holder.summaryView.setVisibility(View.VISIBLE);
+            holder.summaryView.setText(item.summaryResId);
+        } else {
+            holder.summaryView.setVisibility(View.GONE);
+        }
         holder.itemView.setOnClickListener(v -> launchDestination(item));
     }
 

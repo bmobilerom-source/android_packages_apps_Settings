@@ -79,7 +79,7 @@ public class KsSystemGrid extends SettingsPreferenceFragment implements
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.accessibility_settings,
-                R.string.system_grid_accessibility_summary,
+                0,
                 "com.android.settings.accessibility.AccessibilitySettings"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
@@ -99,13 +99,13 @@ public class KsSystemGrid extends SettingsPreferenceFragment implements
         items.add(new SystemGridAdapter.CardItem(
                 R.drawable.ic_emergency_gesture_24dp,
                 R.string.emergency_settings_preference_title,
-                R.string.ks_system_grid_safety_summary,
+                0,
                 "safealert:settings"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
-                R.string.about_us_info,
-                R.string.system_grid_website_summary,
-                "url:" + getString(R.string.branding_website_url)));
+                R.string.system_grid_tap_title,
+                0,
+                SystemGridAdapter.TAPTAP_DESTINATION));
 
         bindGrid(rv, items);
     }

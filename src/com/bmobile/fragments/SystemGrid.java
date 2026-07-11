@@ -77,7 +77,7 @@ public class SystemGrid extends SettingsPreferenceFragment implements
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.accessibility_settings,
-                R.string.system_grid_accessibility_summary,
+                0,
                 "com.android.settings.accessibility.AccessibilitySettings"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
@@ -133,9 +133,9 @@ public class SystemGrid extends SettingsPreferenceFragment implements
                 "component:dev.sebaubuntu.athena/dev.sebaubuntu.athena.MainActivity"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
-                R.string.about_us_info,
-                R.string.system_grid_website_summary,
-                "url:" + getString(R.string.branding_website_url)));
+                R.string.system_grid_tap_title,
+                0,
+                SystemGridAdapter.TAPTAP_DESTINATION));
         items.add(new SystemGridAdapter.CardItem(
                 SystemGridAdapter.CARD_RESET,
                 0,

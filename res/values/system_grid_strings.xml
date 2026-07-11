@@ -27,6 +27,7 @@
     <string name="system_reset_summary">Reset options</string>
     <string name="system_grid_system_info_summary">Device details</string>
     <string name="system_grid_website_summary">Our website</string>
+    <string name="system_grid_tap_title">Tap</string>
     <string name="system_tuner_title">System tuner</string>
     <string name="system_grid_tuner_summary">Advanced system UI customization</string>
     <string name="system_grid_backup_summary">Backup and restore your data</string>

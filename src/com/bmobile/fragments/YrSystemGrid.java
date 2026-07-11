@@ -103,9 +103,9 @@ public class YrSystemGrid extends SettingsPreferenceFragment implements
                 "com.android.settings.emergency.EmergencyDashboardFragment"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
-                R.string.about_us_info,
-                R.string.system_grid_website_summary,
-                "url:" + getString(R.string.branding_website_url)));
+                R.string.system_grid_tap_title,
+                0,
+                SystemGridAdapter.TAPTAP_DESTINATION));
 
         bindGrid(rv, items);
     }
