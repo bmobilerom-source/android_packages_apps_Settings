@@ -44,8 +44,15 @@
             android:title="@string/lockscreen_widgets_title"
             android:summary="@string/lockscreen_widgets_summary"
             android:defaultValue="true"
-            settings:layout="@layout/adaptive_preference_card_bottom_switch"
+            settings:layout="@layout/adaptive_preference_card_middle_switch"
             settings:controller="com.bmobile.customization.LockscreenWidgetsPreferenceController" />
+        <Preference
+            android:key="lockscreen_weather_settings"
+            android:title="@string/lockscreen_weather_settings_title"
+            android:summary="@string/lockscreen_weather_settings_summary"
+            android:fragment="com.bmobile.fragments.LockscreenWeatherSettingsFragment"
+            settings:layout="@layout/adaptive_preference_card_bottom"
+            settings:controller="com.bmobile.customization.LockscreenWeatherSettingsPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -12,6 +12,7 @@ import com.bmobile.customization.AmbientCustomizationPreferenceController;
 import com.bmobile.customization.DeviceControlsPreferenceController;
 import com.bmobile.customization.LockscreenClockStyleController;
 import com.bmobile.customization.LockscreenClockTaglineController;
+import com.bmobile.customization.LockscreenWeatherSettingsPreferenceController;
 import com.bmobile.customization.LockscreenWidgetsPreferenceController;
 import com.bmobile.customization.QsHeaderClockStyleController;
 import java.util.ArrayList;
@@ -44,6 +45,8 @@ public class DisplayCustomizationsSettings extends DashboardFragment {
         controllers.add(new LockscreenClockStyleController(context, "lockscreen_clock_style"));
         controllers.add(new LockscreenClockTaglineController(context, "lockscreen_clock_tagline"));
         controllers.add(new LockscreenWidgetsPreferenceController(context, "lockscreen_widgets_enabled"));
+        controllers.add(new LockscreenWeatherSettingsPreferenceController(
+                context, "lockscreen_weather_settings"));
         DeviceControlsPreferenceController deviceControlsController =
                 new DeviceControlsPreferenceController(context, "lockscreen_device_controls");
         controllers.add(deviceControlsController);

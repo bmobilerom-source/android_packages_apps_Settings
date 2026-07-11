@@ -17,7 +17,7 @@ public class LockscreenClockStyleController extends BasePreferenceController {
     }
 
     public static int getDefaultValue() {
-        return 1;
+        return 11;
     }
 
     public static int readClockStyle(Context context) {

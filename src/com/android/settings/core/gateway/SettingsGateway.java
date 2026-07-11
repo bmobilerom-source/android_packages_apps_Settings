@@ -237,6 +237,7 @@ import com.bmobile.fragments.DeviceControlsSettingsFragment;
 import com.bmobile.fragments.DisplayCustomizations3;
 import com.bmobile.fragments.DisplayCustomizationsSettings;
 import com.bmobile.fragments.LockscreenClockStyleFragment;
+import com.bmobile.fragments.LockscreenWeatherSettingsFragment;
 import com.bmobile.fragments.QsHeaderClockStyleFragment;
 import com.bmobile.fragments.QsHeader;
 import com.bmobile.fragments.FunDisplaySettings;
@@ -505,6 +506,7 @@ public class SettingsGateway {
             ContextualColorsSupportedApps.class.getName(),
             CustomGradientsSettings.class.getName(),
             LockscreenClockStyleFragment.class.getName(),
+            LockscreenWeatherSettingsFragment.class.getName(),
             QsHeaderClockStyleFragment.class.getName(),
             QsHeader.class.getName(),
             DeviceControlsSettingsFragment.class.getName(),

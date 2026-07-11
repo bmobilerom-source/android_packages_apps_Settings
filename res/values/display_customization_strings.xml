@@ -27,6 +27,21 @@
     <string name="lockscreen_widgets_title">Lock screen widgets</string>
     <string name="lockscreen_widgets_summary">Show quick action widgets on the lock screen</string>
 
+    <string name="lockscreen_weather_settings_title">Lock screen weather</string>
+    <string name="lockscreen_weather_settings_summary">Weather on the Willow lock screen clock</string>
+    <string name="lockscreen_weather_enabled_title">Show weather</string>
+    <string name="lockscreen_weather_enabled_summary">Display weather on the lock screen when the Willow clock is selected</string>
+    <string name="lockscreen_weather_location_title">Location</string>
+    <string name="lockscreen_weather_location_summary">Show the city name with the temperature</string>
+    <string name="lockscreen_weather_text_title">Condition</string>
+    <string name="lockscreen_weather_text_summary">Show the weather condition text</string>
+    <string name="lockscreen_weather_wind_title">Wind</string>
+    <string name="lockscreen_weather_wind_summary">Show wind speed and direction</string>
+    <string name="lockscreen_weather_humidity_title">Humidity</string>
+    <string name="lockscreen_weather_humidity_summary">Show humidity percentage</string>
+    <string name="lockscreen_weather_configure_title">Configure weather service</string>
+    <string name="lockscreen_weather_configure_summary">Open OmniJaws to set API key, units, and location</string>
+
     <string name="lockscreen_widget_extras_title">Lock screen widget buttons</string>
     <string name="lockscreen_widget_extras_summary">Choose which shortcuts appear on the lock screen</string>
 

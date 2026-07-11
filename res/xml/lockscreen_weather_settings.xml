@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="lockscreen_weather_settings"
+    android:title="@string/lockscreen_weather_settings_title">
+
+    <SwitchPreferenceCompat
+        android:key="lockscreen_weather_enabled"
+        android:title="@string/lockscreen_weather_enabled_title"
+        android:summary="@string/lockscreen_weather_enabled_summary"
+        android:defaultValue="true"
+        settings:controller="com.bmobile.customization.LockscreenWeatherEnabledController" />
+
+    <SwitchPreferenceCompat
+        android:key="lockscreen_weather_location"
+        android:title="@string/lockscreen_weather_location_title"
+        android:summary="@string/lockscreen_weather_location_summary"
+        android:defaultValue="true"
+        settings:controller="com.bmobile.customization.LockscreenWeatherLocationController" />
+
+    <SwitchPreferenceCompat
+        android:key="lockscreen_weather_text"
+        android:title="@string/lockscreen_weather_text_title"
+        android:summary="@string/lockscreen_weather_text_summary"
+        android:defaultValue="true"
+        settings:controller="com.bmobile.customization.LockscreenWeatherTextController" />
+
+    <SwitchPreferenceCompat
+        android:key="lockscreen_weather_wind_info"
+        android:title="@string/lockscreen_weather_wind_title"
+        android:summary="@string/lockscreen_weather_wind_summary"
+        android:defaultValue="false"
+        settings:controller="com.bmobile.customization.LockscreenWeatherWindController" />
+
+    <SwitchPreferenceCompat
+        android:key="lockscreen_weather_humidity_info"
+        android:title="@string/lockscreen_weather_humidity_title"
+        android:summary="@string/lockscreen_weather_humidity_summary"
+        android:defaultValue="false"
+        settings:controller="com.bmobile.customization.LockscreenWeatherHumidityController" />
+
+    <Preference
+        android:key="configure_weather_service"
+        android:title="@string/lockscreen_weather_configure_title"
+        android:summary="@string/lockscreen_weather_configure_summary"
+        settings:controller="com.bmobile.customization.ConfigureWeatherServicePreferenceController" />
+</PreferenceScreen>
