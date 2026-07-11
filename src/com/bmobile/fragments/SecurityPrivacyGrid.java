@@ -40,7 +40,8 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import android.provider.Settings;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
-import com.android.settings.homepage.CustomDashboardLauncher;
+import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.deviceinfo.UserInfoFragement;
 import java.util.Locale;
 import android.text.TextUtils;
 import android.view.View;
@@ -52,6 +53,7 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
         OnPreferenceChangeListener {
 
     private static final int REQUEST_CODE_SECURITY_HEADER_CREDENTIAL = 2001;
+    private static final String USER_HUB_PAGE_ID = UserInfoFragement.class.getName();
 
     /**
      * BMobile Security Grid — portable card dashboard.
@@ -124,7 +126,7 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_SECURITY_HEADER_CREDENTIAL
                 && AutoRebootPinHelper.isMasterLockConfirmed(resultCode)) {
-            launchParentSecurityDashboard();
+            launchUserActionHub();
         }
     }
 
@@ -133,18 +135,30 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
         if (activity == null) {
             return;
         }
-        if (AutoRebootPinHelper.requiresChallenge(activity,
-                MasterLockPages.SECURITY_GRID_PARENT_DASHBOARD)) {
-            AutoRebootPinHelper.launchMasterLockConfirmation(activity,
-                    MasterLockPages.SECURITY_GRID_PARENT_DASHBOARD,
+        if (!AutoRebootPinHelper.isMasterLockReady(activity)) {
+            android.widget.Toast.makeText(activity, R.string.securitygrid_master_lock_required,
+                    android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (AutoRebootPinHelper.requiresChallenge(activity, USER_HUB_PAGE_ID)) {
+            AutoRebootPinHelper.launchMasterLockConfirmation(activity, USER_HUB_PAGE_ID,
                     REQUEST_CODE_SECURITY_HEADER_CREDENTIAL);
         } else {
-            launchParentSecurityDashboard();
+            launchUserActionHub();
         }
     }
 
-    private void launchParentSecurityDashboard() {
-        CustomDashboardLauncher.launchParentDashboard(getActivity());
+    /** Opens Parent User Info / Action Hub (master-password protected). */
+    private void launchUserActionHub() {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        new SubSettingLauncher(activity)
+                .setDestination(USER_HUB_PAGE_ID)
+                .setTitleRes(R.string.user_action_hub_title)
+                .setSourceMetricsCategory(getMetricsCategory())
+                .launch();
     }
 
     private void setupSecurityGrid() {
@@ -179,7 +193,7 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
 
             java.util.List<SecurityPrivacyGridAdapter.CardItem> items = new java.util.ArrayList<>();
 
-            // Row 1: Security Header (wide, spans 2 columns, non-clickable)
+            // Row 1: Security Header (wide, spans 2 columns) — master lock → User hub
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SECURITY_HEADER,
                     R.string.securitygrid_header_android_version,

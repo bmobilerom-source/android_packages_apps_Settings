@@ -34,7 +34,8 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
-import com.android.settings.homepage.CustomDashboardLauncher;
+import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.deviceinfo.UserInfoFragement;
 
 /**
  * YR Security Grid — reduced card dashboard for YR dashboard styles.
@@ -46,6 +47,7 @@ public class YrSecurityPrivacyGrid extends SettingsPreferenceFragment implements
 
     private static final int REQUEST_CODE_SECURITY_HEADER_CREDENTIAL = 2001;
     private static final String POCKET_MODE_DEFAULTS_INITIALIZED = "pocket_mode_defaults_initialized";
+    private static final String USER_HUB_PAGE_ID = UserInfoFragement.class.getName();
 
     @Override
     public void onCreate(Bundle icicle) {
@@ -109,7 +111,7 @@ public class YrSecurityPrivacyGrid extends SettingsPreferenceFragment implements
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_SECURITY_HEADER_CREDENTIAL
                 && AutoRebootPinHelper.isMasterLockConfirmed(resultCode)) {
-            launchParentSecurityDashboard();
+            launchUserActionHub();
         }
     }
 
@@ -118,18 +120,30 @@ public class YrSecurityPrivacyGrid extends SettingsPreferenceFragment implements
         if (activity == null) {
             return;
         }
-        if (AutoRebootPinHelper.requiresChallenge(activity,
-                MasterLockPages.SECURITY_GRID_PARENT_DASHBOARD)) {
-            AutoRebootPinHelper.launchMasterLockConfirmation(activity,
-                    MasterLockPages.SECURITY_GRID_PARENT_DASHBOARD,
+        if (!AutoRebootPinHelper.isMasterLockReady(activity)) {
+            android.widget.Toast.makeText(activity, R.string.securitygrid_master_lock_required,
+                    android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (AutoRebootPinHelper.requiresChallenge(activity, USER_HUB_PAGE_ID)) {
+            AutoRebootPinHelper.launchMasterLockConfirmation(activity, USER_HUB_PAGE_ID,
                     REQUEST_CODE_SECURITY_HEADER_CREDENTIAL);
         } else {
-            launchParentSecurityDashboard();
+            launchUserActionHub();
         }
     }
 
-    private void launchParentSecurityDashboard() {
-        CustomDashboardLauncher.launchParentDashboard(getActivity());
+    /** Opens Parent User Info / Action Hub (master-password protected). */
+    private void launchUserActionHub() {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        new SubSettingLauncher(activity)
+                .setDestination(USER_HUB_PAGE_ID)
+                .setTitleRes(R.string.user_action_hub_title)
+                .setSourceMetricsCategory(getMetricsCategory())
+                .launch();
     }
 
     private void setupSecurityGrid() {

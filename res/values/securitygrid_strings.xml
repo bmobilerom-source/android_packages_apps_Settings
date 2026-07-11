@@ -22,7 +22,7 @@
     <string name="securitygrid_special_access_title">Special Access</string>
     <string name="securitygrid_special_access_summary">Special access settings</string>
     <string name="securitygrid_disable_qs_title">Disable QS</string>
-    <string name="securitygrid_disable_qs_summary">Disable Quick Settings on lockscreen</string>
+    <string name="securitygrid_disable_qs_summary">Hide Quick Settings while the lock screen is showing</string>
     <string name="securitygrid_lockscreen_title">Lockscreen</string>
     <string name="securitygrid_lockscreen_summary">Customize lock screen</string>
     <string name="securitygrid_timeout_title">Timeout</string>
@@ -42,8 +42,9 @@
     <string name="securitygrid_header_api_level_summary">—</string>
     <string name="securitygrid_header_kernel_version">Kernel version</string>
     <string name="securitygrid_header_kernel_version_summary">—</string>
-    <string name="securitygrid_header_confirm_credential_title">Confirm device credentials</string>
-    <string name="securitygrid_header_confirm_credential_description">Enter your PIN, pattern, or password to open the Parent dashboard</string>
+    <string name="securitygrid_header_confirm_credential_title">Enter master password</string>
+    <string name="securitygrid_header_confirm_credential_description">Enter your master password to open the User hub</string>
+    <string name="securitygrid_master_lock_required">Set a master password first to open the User hub</string>
 
     <string name="securitygrid_pocket_page_title">Pocket Mode</string>
     <string name="securitygrid_pocket_intro_title">Prevent Accidental Touches</string>

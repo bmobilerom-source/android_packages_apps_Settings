@@ -34,6 +34,12 @@ public final class AutoRebootPinHelper {
         return AppLockChecker.shouldChallenge(context, pageId);
     }
 
+    /** True when private page lock is enabled and a master password is configured. */
+    public static boolean isMasterLockReady(Context context) {
+        AppLockHelper helper = AppLockHelper.get(context);
+        return helper != null && helper.isMasterLockReady();
+    }
+
     /** Opens the master-password gate; no-op when master lock is not configured. */
     public static void launchMasterLockConfirmation(Activity activity, String pageId,
             int requestCode) {
