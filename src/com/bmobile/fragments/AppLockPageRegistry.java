@@ -5,16 +5,12 @@
 package com.bmobile.fragments;
 
 import com.android.settings.R;
-import com.android.settings.applications.specialaccess.AppSecSettings;
-import com.android.settings.deviceinfo.BMobileUserInfoFragment;
-import com.android.settings.deviceinfo.UserInfoFragement;
-import com.android.settings.location.BLocationSettings;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** Catalog of Settings pages that can be protected with private page lock. */
+/** Optional Settings pages the user can add to private page lock. */
 final class AppLockPageRegistry {
 
     static final class Entry {
@@ -31,61 +27,43 @@ final class AppLockPageRegistry {
         }
     }
 
-    private static final List<Entry> ENTRIES = Collections.unmodifiableList(Arrays.asList(
-            // Top-level Settings dashboards (parent profile)
-            new Entry("app_lock_page_user_hub",
-                    BMobileUserInfoFragment.class.getName(),
-                    R.string.user_action_hub_title,
-                    R.string.app_lock_page_user_hub_detail),
-
-            // Action hub destinations (Atomichub2 cards)
-            new Entry("app_lock_page_apps",
-                    SystemApplicationSettings.class.getName(),
-                    R.string.apps_dashboard_title,
-                    R.string.app_lock_page_group_action_hub),
-            new Entry("app_lock_page_bmobile_settings",
-                    BMobileSettingsFragment.class.getName(),
-                    R.string.bmobile_settings_title,
-                    R.string.app_lock_page_group_action_hub),
-            new Entry("app_lock_page_study_helper",
-                    StudyHelperSettingsFragment.class.getName(),
-                    R.string.study_helper_title,
-                    R.string.app_lock_page_group_action_hub),
-            new Entry("app_lock_page_inbox_ai",
-                    InboxAiSettingsFragment.class.getName(),
-                    R.string.inbox_ai_title,
-                    R.string.app_lock_page_group_action_hub),
-            new Entry("app_lock_page_app_security",
-                    AppSecSettings.class.getName(),
-                    R.string.appsec_category_title,
-                    R.string.app_lock_page_group_action_hub),
-            new Entry("app_lock_page_location_privacy",
-                    BLocationSettings.class.getName(),
-                    R.string.location_privacy_dashboard_title,
-                    R.string.app_lock_page_group_action_hub),
-
-            // Legacy user hub class name (some dashboard layouts)
-            new Entry("app_lock_page_user_hub_legacy",
-                    UserInfoFragement.class.getName(),
-                    R.string.user_action_hub_title,
-                    R.string.app_lock_page_user_hub_detail),
-
-            // Installed apps (activity interceptor)
-            new Entry("app_lock_page_aurora_store",
-                    "com.aurora.store.MainActivity",
-                    R.string.aurora_store_title,
-                    R.string.app_lock_page_group_apps)
-    ));
+    /** Mandatory pages are managed by {@link MasterLockPages} and not listed here. */
+    private static final List<Entry> OPTIONAL_ENTRIES = Collections.unmodifiableList(
+            Arrays.asList(
+                    new Entry("app_lock_page_apps",
+                            SystemApplicationSettings.class.getName(),
+                            R.string.apps_dashboard_title,
+                            R.string.app_lock_page_apps_summary),
+                    new Entry("app_lock_page_study_helper",
+                            StudyHelperSettingsFragment.class.getName(),
+                            R.string.study_helper_title,
+                            R.string.app_lock_page_study_helper_summary),
+                    new Entry("app_lock_page_inbox_ai",
+                            InboxAiSettingsFragment.class.getName(),
+                            R.string.inbox_ai_title,
+                            R.string.app_lock_page_inbox_ai_summary),
+                    new Entry("app_lock_page_aurora_store",
+                            "com.aurora.store.MainActivity",
+                            R.string.aurora_store_title,
+                            R.string.app_lock_page_aurora_store_summary),
+                    new Entry("app_lock_page_hardened_protection",
+                            AdvancedProtectionSettings.class.getName(),
+                            R.string.ap_master_title,
+                            R.string.ap_device_tweaks_link_summary)
+            ));
 
     private AppLockPageRegistry() {
     }
 
     static List<Entry> getEntries() {
-        return ENTRIES;
+        return OPTIONAL_ENTRIES;
     }
 
     static boolean containsPageId(String pageId) {
-        for (Entry entry : ENTRIES) {
+        if (MasterLockPages.isMandatory(pageId)) {
+            return true;
+        }
+        for (Entry entry : OPTIONAL_ENTRIES) {
             if (entry.pageId.equals(pageId)) {
                 return true;
             }

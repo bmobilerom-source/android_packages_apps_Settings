@@ -44,6 +44,21 @@ public class AppLockSettings extends DashboardFragment implements OnActivityResu
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // #region agent log
+        try {
+            AgentDebugLog.log("A", "AppLockSettings.onResume", "subpage_opened",
+                    new org.json.JSONObject()
+                            .put("page", "app_lock")
+                            .put("hasLottie", findPreference("app_lock_illustration") != null)
+                            .put("hasTitleHeader", false));
+        } catch (Throwable ignored) {
+        }
+        // #endregion
+    }
+
+    @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode != Activity.RESULT_OK) {
@@ -55,7 +70,7 @@ public class AppLockSettings extends DashboardFragment implements OnActivityResu
             AppLockLockedPagesController pagesController =
                     (AppLockLockedPagesController) use(AppLockLockedPagesController.class);
             if (pagesController != null) {
-                Preference category = findPreference("app_lock_locked_pages_category");
+                Preference category = findPreference("app_lock_optional_pages_category");
                 if (category != null) {
                     pagesController.updateState(category);
                 }
@@ -83,7 +98,6 @@ public class AppLockSettings extends DashboardFragment implements OnActivityResu
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
         controllers.add(new AppLockEnableController(context, "app_lock_enable"));
         controllers.add(new AppLockPinUiStyleController(context, "app_lock_pin_ui_style"));
-        controllers.add(new AppLockPasswordStatusController(context, "app_lock_password_status"));
         controllers.add(new AppLockSetPasswordPreferenceController(context, "app_lock_set_password"));
         controllers.add(new AppLockChangePasswordPreferenceController(context,
                 "app_lock_change_password"));

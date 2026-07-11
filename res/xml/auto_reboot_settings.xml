@@ -31,10 +31,4 @@
         android:summary="@string/auto_reboot_interval_summary"
         android:order="20" />
 
-    <com.android.settingslib.widget.FooterPreference
-        android:key="auto_reboot_footer"
-        android:title="@string/auto_reboot_footer"
-        android:selectable="false"
-        settings:searchable="false" />
-
 </PreferenceScreen>

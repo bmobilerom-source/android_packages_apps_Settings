@@ -52,6 +52,42 @@
         settings:layout="@layout/adaptive_preference_card_top_switch"
         settings:requiresPackage="org.lineageos.overlay.customization.blacktheme" />
 
+    <SwitchPreference
+        android:key="dark_force_dark_apps"
+        android:dependency="dark_ui_activated"
+        android:title="@string/dark_force_dark_apps_title"
+        android:summary="@string/dark_force_dark_apps_summary"
+        android:defaultValue="false"
+        settings:layout="@layout/adaptive_preference_card_middle_switch"
+        settings:controller="com.bmobile.fragments.DarkThemeForceDarkController" />
+
+    <PreferenceCategory
+        android:key="dark_monet_bg_category"
+        android:dependency="dark_ui_activated"
+        android:title="@string/monet_dark_background_category_title">
+
+        <com.android.settings.widget.SeekBarPreference
+            android:key="monet_bg_saturation"
+            android:title="@string/monet_bg_saturation_title"
+            android:summary="@string/monet_bg_saturation_summary"
+            android:max="200"
+            android:min="50"
+            android:defaultValue="100"
+            settings:layout="@layout/adaptive_preference_card_seekbar"
+            settings:controller="com.android.settings.display.MonetBgSaturationController" />
+
+        <com.android.settings.widget.SeekBarPreference
+            android:key="monet_bg_lightness"
+            android:title="@string/monet_bg_lightness_title"
+            android:summary="@string/monet_bg_lightness_summary"
+            android:max="200"
+            android:min="50"
+            android:defaultValue="100"
+            settings:layout="@layout/adaptive_preference_card_seekbar"
+            settings:controller="com.android.settings.display.MonetBgLightnessController" />
+
+    </PreferenceCategory>
+
     <ListPreference
         android:key="dark_ui_auto_mode"
         android:title="@string/dark_ui_auto_mode_title"

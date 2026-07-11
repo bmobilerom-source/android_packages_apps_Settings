@@ -35,6 +35,13 @@ public class UsbDebuggingController extends TogglePreferenceController {
     @Override
     public boolean setChecked(boolean isChecked) {
         boolean result = SecurityFeaturesHelper.setUsbDebuggingEnabled(mContext, isChecked);
+        // #region agent log
+        try {
+            AgentDebugLog.log("C", "UsbDebuggingController.setChecked", "usb_debug_toggle",
+                    new org.json.JSONObject().put("isChecked", isChecked).put("result", result));
+        } catch (Throwable ignored) {
+        }
+        // #endregion
         if (result) {
             String message = isChecked ? 
                 mContext.getString(R.string.usb_debugging_enabled_toast) :

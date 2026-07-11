@@ -23,7 +23,10 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 import com.android.settingslib.core.AbstractPreferenceController;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,6 +55,30 @@ public class DeviceTweaksSettings extends DashboardFragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // #region agent log
+        try {
+            PreferenceScreen screen = getPreferenceScreen();
+            JSONObject data = new JSONObject();
+            data.put("prefCount", screen != null ? screen.getPreferenceCount() : -1);
+            data.put("hasUsbDebugging", screen != null && screen.findPreference("usb_debugging") != null);
+            data.put("hasUsbRestrict", screen != null && screen.findPreference("usb_restrict_mode") != null);
+            data.put("hasApLink", screen != null && screen.findPreference("advanced_protection_settings") != null);
+            data.put("hasAutoReboot", screen != null && screen.findPreference("auto_reboot_settings") != null);
+            data.put("hasAntiForensic", screen != null && screen.findPreference("anti_forensic_settings") != null);
+            data.put("hasAppLock", screen != null && screen.findPreference("app_lock_settings") != null);
+            data.put("hasUsageGlow", screen != null && screen.findPreference("usage_glow_settings") != null);
+            data.put("hasBackup", screen != null && screen.findPreference("nav_settings_backup_restore") != null);
+            data.put("hasMoreSecurity", screen != null && screen.findPreference("security_advanced_settings") != null);
+            data.put("hasSysOpt", screen != null && screen.findPreference("system_optimization_settings") != null);
+            AgentDebugLog.log("A", "DeviceTweaksSettings.onResume", "hub_opened", data);
+        } catch (Throwable ignored) {
+        }
+        // #endregion
+    }
+
+    @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         return buildPreferenceControllers(context);
     }
@@ -66,6 +93,10 @@ public class DeviceTweaksSettings extends DashboardFragment {
 
         // Developer & USB Security
         controllers.add(new UsbDebuggingController(context, "usb_debugging"));
+        controllers.add(new UsbRestrictPreferenceController(context, "usb_restrict_mode"));
+
+        // Usage Glow (product package; hides if not installed)
+        controllers.add(new UsageGlowController(context, "usage_glow_settings"));
 
         return controllers;
     }

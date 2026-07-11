@@ -58,17 +58,10 @@ public class BMobileSettingsFragment extends DashboardFragment {
 
     private static List<AbstractPreferenceController> buildPreferenceControllers(
             Context context) {
-        final List<AbstractPreferenceController> controllers = new ArrayList<>();
-        controllers.add(new AuroraServicesPreferenceController(context, "aurora_services_pref"));
-        controllers.add(new FirewallPreferenceController(context, "firewall_pref"));
-        controllers.add(new AdServicesPreferenceController(context, "ad_services_pref"));
-        controllers.add(new InboxAiPreferenceController(context, "inbox_ai_settings"));
-        controllers.add(new SafeAlertTestPreferenceController(context,
-                SafeAlertTestPreferenceController.KEY_FULL_SETTINGS));
-        controllers.add(new WorkingSpacePreferenceController(context,
-                WorkingSpacePreferenceController.KEY));
-        controllers.add(new DavPreferenceController(context, DavPreferenceController.KEY));
-        return controllers;
+        // Feature rows are hidden — page is a test shell for future entries.
+        // Controllers intentionally not registered so DashboardFragment cannot
+        // re-show preferences via isAvailable() → setVisible(true).
+        return new ArrayList<>();
     }
 
     @Override

@@ -11,6 +11,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreference;
+
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
@@ -22,18 +23,19 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Builds and manages per-page lock toggles under Protected pages. */
+/** Builds always-protected labels and optional page toggles. */
 public class AppLockLockedPagesController extends BasePreferenceController {
 
-    private static final String CATEGORY_KEY = "app_lock_locked_pages_category";
+    private static final String ALWAYS_CATEGORY_KEY = "app_lock_always_protected_category";
+    private static final String OPTIONAL_CATEGORY_KEY = "app_lock_optional_pages_category";
     private static final String CUSTOM_CATEGORY_KEY = "app_lock_custom_apps_category";
-    private static final String EMPTY_KEY = "app_lock_locked_pages_empty";
+    private static final String ALWAYS_KEY_PREFIX = "app_lock_always_";
     private static final String CUSTOM_KEY_PREFIX = "app_lock_custom_app_";
 
     private PreferenceScreen mScreen;
 
     public AppLockLockedPagesController(Context context) {
-        super(context, CATEGORY_KEY);
+        super(context, ALWAYS_CATEGORY_KEY);
     }
 
     @Override
@@ -44,7 +46,7 @@ public class AppLockLockedPagesController extends BasePreferenceController {
     @Override
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
-        ensureScreen(screen);
+        mScreen = screen;
         rebuildProtectedPages();
     }
 
@@ -56,109 +58,125 @@ public class AppLockLockedPagesController extends BasePreferenceController {
         rebuildProtectedPages();
     }
 
-    /** Refreshes the protected-pages list (catalog + user-picked apps). */
+    /** Refreshes always-protected labels and optional toggles. */
     public void refreshProtectedPages() {
         rebuildProtectedPages();
-    }
-
-    private void ensureScreen(PreferenceScreen screen) {
-        mScreen = screen;
     }
 
     private void rebuildProtectedPages() {
         if (mScreen == null) {
             return;
         }
-        PreferenceCategory catalogCategory = mScreen.findPreference(CATEGORY_KEY);
-        if (catalogCategory == null) {
+        AppLockHelper helper = AppLockHelper.get(mContext);
+        boolean ready = helper != null && helper.isPasswordSet();
+
+        rebuildAlwaysProtected(mScreen.findPreference(ALWAYS_CATEGORY_KEY), ready);
+        rebuildOptionalPages(mScreen.findPreference(OPTIONAL_CATEGORY_KEY), ready);
+        rebuildCustomApps(mScreen.findPreference(CUSTOM_CATEGORY_KEY), ready);
+    }
+
+    private void rebuildAlwaysProtected(PreferenceCategory category, boolean ready) {
+        if (category == null) {
+            return;
+        }
+        category.setVisible(ready);
+        if (!ready) {
+            clearDynamicChildren(category, ALWAYS_KEY_PREFIX);
             return;
         }
 
-        PreferenceCategory customCategory = ensureCustomAppsCategory(catalogCategory);
+        int order = 0;
+        Set<String> activeKeys = new HashSet<>();
+        for (MasterLockPages.DisplayEntry entry : MasterLockPages.getDisplayEntries()) {
+            String key = ALWAYS_KEY_PREFIX + entry.pageId.replace('.', '_');
+            activeKeys.add(key);
+            Preference row = category.findPreference(key);
+            if (row == null) {
+                row = new Preference(mContext);
+                row.setKey(key);
+                row.setSelectable(false);
+                row.setPersistent(false);
+                category.addPreference(row);
+            }
+            row.setOrder(order++);
+            row.setTitle(entry.titleRes);
+            row.setSummary(R.string.app_lock_always_protected_item_summary);
+            row.setIcon(R.drawable.ic_lock);
+        }
+        removeStaleChildren(category, ALWAYS_KEY_PREFIX, activeKeys);
+    }
 
-        Preference empty = mScreen.findPreference(EMPTY_KEY);
-        if (empty != null) {
-            empty.setVisible(false);
+    private void rebuildOptionalPages(PreferenceCategory category, boolean ready) {
+        if (category == null) {
+            return;
+        }
+        category.setVisible(ready);
+        if (!ready) {
+            clearDynamicChildren(category, "app_lock_page_");
+            return;
         }
 
         int order = 0;
+        Set<String> activeKeys = new HashSet<>();
         for (AppLockPageRegistry.Entry entry : AppLockPageRegistry.getEntries()) {
-            SwitchPreference switchPref = ensureCatalogSwitch(catalogCategory, mScreen, entry);
+            activeKeys.add(entry.preferenceKey);
+            SwitchPreference switchPref = category.findPreference(entry.preferenceKey);
+            if (switchPref == null) {
+                switchPref = new SwitchPreference(mContext);
+                switchPref.setKey(entry.preferenceKey);
+                switchPref.setTitle(entry.titleRes);
+                switchPref.setSummary(entry.summaryRes);
+                switchPref.setPersistent(false);
+                switchPref.setOnPreferenceChangeListener((preference, newValue) ->
+                        onPageToggled(entry.pageId, (boolean) newValue));
+                category.addPreference(switchPref);
+            }
             switchPref.setOrder(order++);
             updateSwitchState(switchPref, entry.pageId);
         }
-        refreshCustomAppSwitches(customCategory, 0);
+        removeStaleChildren(category, "app_lock_page_", activeKeys);
     }
 
-    private PreferenceCategory ensureCustomAppsCategory(PreferenceCategory catalogCategory) {
-        PreferenceCategory customCategory = mScreen.findPreference(CUSTOM_CATEGORY_KEY);
-        if (customCategory == null) {
-            customCategory = new PreferenceCategory(mContext);
-            customCategory.setKey(CUSTOM_CATEGORY_KEY);
-            customCategory.setTitle(R.string.app_lock_custom_apps_category);
-            customCategory.setOrder(catalogCategory.getOrder() + 1);
-            mScreen.addPreference(customCategory);
+    private void rebuildCustomApps(PreferenceCategory category, boolean ready) {
+        if (category == null) {
+            return;
         }
-        List<AppLockCustomApp> customApps = AppLockHelper.get(mContext) != null
-                ? collectCustomApps(AppLockHelper.get(mContext))
-                : Collections.emptyList();
-        customCategory.setVisible(!customApps.isEmpty());
-        return customCategory;
-    }
-
-    private SwitchPreference ensureCatalogSwitch(PreferenceCategory category,
-            PreferenceScreen screen, AppLockPageRegistry.Entry entry) {
-        SwitchPreference switchPref = screen.findPreference(entry.preferenceKey);
-        if (switchPref == null) {
-            switchPref = new SwitchPreference(mContext);
-            switchPref.setKey(entry.preferenceKey);
-            switchPref.setTitle(entry.titleRes);
-            switchPref.setSummary(entry.summaryRes);
-            switchPref.setPersistent(false);
-            switchPref.setOnPreferenceChangeListener((preference, newValue) ->
-                    onPageToggled(entry.pageId, (boolean) newValue));
-            category.addPreference(switchPref);
+        if (!ready) {
+            category.setVisible(false);
+            clearDynamicChildren(category, CUSTOM_KEY_PREFIX);
+            return;
         }
-        return switchPref;
-    }
 
-    private void refreshCustomAppSwitches(PreferenceCategory customCategory, int startOrder) {
         AppLockHelper helper = AppLockHelper.get(mContext);
         Set<String> activeKeys = new HashSet<>();
-        int order = startOrder;
+        int order = 0;
 
         if (helper != null) {
             List<AppLockCustomApp> customApps = collectCustomApps(helper);
-            customCategory.setVisible(!customApps.isEmpty());
+            category.setVisible(!customApps.isEmpty());
             for (AppLockCustomApp app : customApps) {
                 final String pageId = app.pageId;
                 String key = customKeyFor(app.packageName);
                 activeKeys.add(key);
-                SwitchPreference switchPref = customCategory.findPreference(key);
+                SwitchPreference switchPref = category.findPreference(key);
                 if (switchPref == null) {
                     switchPref = new SwitchPreference(mContext);
                     switchPref.setKey(key);
                     switchPref.setPersistent(false);
-                    customCategory.addPreference(switchPref);
+                    category.addPreference(switchPref);
                 }
                 switchPref.setOnPreferenceChangeListener((preference, newValue) ->
-                        onCustomPageToggled(pageId, (boolean) newValue));
+                        onPageToggled(pageId, (boolean) newValue));
                 switchPref.setOrder(order++);
                 switchPref.setTitle(app.label);
                 switchPref.setSummary(app.packageName);
                 updateSwitchState(switchPref, pageId);
             }
         } else {
-            customCategory.setVisible(false);
+            category.setVisible(false);
         }
 
-        for (int i = customCategory.getPreferenceCount() - 1; i >= 0; i--) {
-            Preference pref = customCategory.getPreference(i);
-            String key = pref.getKey();
-            if (key != null && key.startsWith(CUSTOM_KEY_PREFIX) && !activeKeys.contains(key)) {
-                customCategory.removePreference(pref);
-            }
-        }
+        removeStaleChildren(category, CUSTOM_KEY_PREFIX, activeKeys);
     }
 
     private List<AppLockCustomApp> collectCustomApps(AppLockHelper helper) {
@@ -219,10 +237,9 @@ public class AppLockLockedPagesController extends BasePreferenceController {
     }
 
     private boolean onPageToggled(String pageId, boolean checked) {
-        return onCustomPageToggled(pageId, checked);
-    }
-
-    private boolean onCustomPageToggled(String pageId, boolean checked) {
+        if (!checked && MasterLockPages.isMandatory(pageId)) {
+            return false;
+        }
         AppLockHelper helper = AppLockHelper.get(mContext);
         if (helper == null) {
             Toast.makeText(mContext, R.string.app_lock_service_unavailable, Toast.LENGTH_LONG)
@@ -250,5 +267,26 @@ public class AppLockLockedPagesController extends BasePreferenceController {
             helper.removeLockedPage(pageId);
         }
         return true;
+    }
+
+    private static void removeStaleChildren(PreferenceCategory category, String keyPrefix,
+            Set<String> activeKeys) {
+        for (int i = category.getPreferenceCount() - 1; i >= 0; i--) {
+            Preference pref = category.getPreference(i);
+            String key = pref.getKey();
+            if (key != null && key.startsWith(keyPrefix) && !activeKeys.contains(key)) {
+                category.removePreference(pref);
+            }
+        }
+    }
+
+    private static void clearDynamicChildren(PreferenceCategory category, String keyPrefix) {
+        for (int i = category.getPreferenceCount() - 1; i >= 0; i--) {
+            Preference pref = category.getPreference(i);
+            String key = pref.getKey();
+            if (key != null && key.startsWith(keyPrefix)) {
+                category.removePreference(pref);
+            }
+        }
     }
 }

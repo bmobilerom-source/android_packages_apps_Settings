@@ -20,150 +20,136 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/appsec_category_title">
+
     <com.android.settingslib.widget.IllustrationPreference
         android:key="apps_illustration_video"
         settings:searchable="false"
         android:order="-1000"
         settings:lottie_rawRes="@raw/powermenu1"/>
-    <!-- Page Introduction -->
-    <Preference
-        android:key="appsec_intro"
-        android:title="Application Security &amp; Access Control"
-        android:summary="Configure advanced security restrictions and access controls to protect your device from unauthorized applications and system modifications."
-        android:order="0"
-        settings:searchable="false"
-        settings:layout="@layout/adaptive_preference_card" />
 
-    <!-- Security Status Indicator -->
+    <Preference
+        android:key="ad_services_pref"
+        android:title="@string/bmobile_ad_services_title"
+        android:summary="@string/bmobile_ad_services_summary"
+        android:order="2"
+        settings:controller="com.bmobile.fragments.AdServicesPreferenceController"
+        settings:layout="@layout/system_features_preference_card" />
+
+    <SwitchPreference
+        android:key="install_app_whitelist_toggle"
+        android:title="@string/appsec_install_whitelist_title"
+        android:summary="@string/appsec_install_whitelist_summary"
+        android:order="10"
+        settings:layout="@layout/system_warning_preference_card" />
+
+    <SwitchPreference
+        android:key="block_usb_popup_toggle"
+        android:title="@string/appsec_block_usb_popup_title"
+        android:summary="@string/appsec_block_usb_popup_summary"
+        android:order="11"
+        settings:layout="@layout/adaptive_preference_card_bottom_switch" />
+
+    <PreferenceCategory
+        android:key="appsec_child_tools_category"
+        android:title="@string/appsec_child_tools_title"
+        android:order="20">
+
+        <SwitchPreference
+            android:key="appsec_aurora_grant_perms"
+            android:title="@string/appsec_aurora_grant_title"
+            android:summary="@string/appsec_aurora_grant_summary"
+            android:order="21"
+            settings:layout="@layout/adaptive_preference_card_top_switch" />
+
+        <SwitchPreference
+            android:key="appsec_hide_notif_enabled"
+            android:title="@string/appsec_hide_notif_title"
+            android:summary="@string/appsec_hide_notif_summary"
+            android:order="22"
+            settings:layout="@layout/adaptive_preference_card_middle_switch" />
+
+        <Preference
+            android:key="appsec_hide_notif_add"
+            android:title="@string/appsec_hide_notif_add_title"
+            android:summary="@string/appsec_hide_notif_add_summary"
+            android:order="23"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="appsec_hide_notif_apps"
+        android:title="@string/appsec_hide_notif_apps_title"
+        android:order="24" />
+
+    <!-- Hidden: retained for Settings.Secure state + controllers -->
     <Preference
         android:key="security_score_indicator"
         android:title="@string/appsec_security_score"
         android:summary="@string/appsec_security_level_advanced"
-        android:order="1"
-        settings:controller="com.android.settings.applications.specialaccess.SecurityScoreController"
-        settings:layout="@layout/adaptive_preference_card_top"/>
+        android:order="89"
+        settings:isPreferenceVisible="false" />
 
-    <!-- Installation Security Category -->
-    <PreferenceCategory
-        android:key="installation_security_category"
-        android:title="@string/appsec_installation_security_title"
-        android:summary="@string/appsec_installation_security_summary"
-        android:order="10"
-        settings:layout="@layout/adaptive_preference_card">
+    <Preference
+        android:key="appsec_intro"
+        android:title="Application Security &amp; Access Control"
+        android:summary="Configure advanced security restrictions and access controls to protect your device from unauthorized applications and system modifications."
+        android:order="90"
+        settings:isPreferenceVisible="false"
+        settings:searchable="false" />
 
-        <!-- Restrict app installation to whitelisted sources only -->
-        <SwitchPreference
-            android:key="install_app_whitelist_toggle"
-            android:title="@string/appsec_install_whitelist_title"
-            android:summary="@string/appsec_install_whitelist_summary"
-            android:order="11"
-            android:selectable="true"
-            android:enabled="true"
-            settings:controller="com.android.settings.applications.specialaccess.InstallAppWhitelistController"
-            settings:layout="@layout/system_warning_preference_card" />
+    <SwitchPreference
+        android:key="block_location_settings_toggle"
+        android:title="@string/appsec_block_location_settings_title"
+        android:summary="@string/appsec_block_location_settings_summary"
+        android:order="99"
+        settings:isPreferenceVisible="false" />
 
-    </PreferenceCategory>
+    <SwitchPreference
+        android:key="block_app_dashboard_toggle"
+        android:title="@string/appsec_block_app_dashboard_title"
+        android:summary="@string/appsec_block_app_dashboard_summary"
+        android:order="100"
+        settings:isPreferenceVisible="false" />
 
-    <!-- Access Control Category -->
-    <PreferenceCategory
-        android:key="access_control_category"
-        android:title="@string/appsec_access_control_title"
-        android:summary="@string/appsec_access_control_summary"
-        android:order="20"
-        settings:layout="@layout/adaptive_preference_card">
+    <SwitchPreference
+        android:key="block_account_dashboard_toggle"
+        android:title="@string/appsec_block_account_dashboard_title"
+        android:summary="@string/appsec_block_account_dashboard_summary"
+        android:order="101"
+        settings:isPreferenceVisible="false" />
 
-        <!-- Block access to the main app settings dashboard (hidden) -->
-        <SwitchPreference
-            android:key="block_app_dashboard_toggle"
-            android:title="@string/appsec_block_app_dashboard_title"
-            android:summary="@string/appsec_block_app_dashboard_summary"
-            android:order="21"
-            android:selectable="true"
-            android:enabled="true"
-            settings:isPreferenceVisible="false"
-            settings:controller="com.android.settings.applications.specialaccess.BlockAppDashboardController"
-            settings:layout="@layout/system_warning_preference_card" />
+    <SwitchPreference
+        android:key="block_safety_center_toggle"
+        android:title="@string/appsec_block_safety_center_title"
+        android:summary="@string/appsec_block_safety_center_summary"
+        android:order="102"
+        settings:isPreferenceVisible="false" />
 
-        <!-- Block USB connection permission dialogs -->
-        <SwitchPreference
-            android:key="block_usb_popup_toggle"
-            android:title="@string/appsec_block_usb_popup_title"
-            android:summary="@string/appsec_block_usb_popup_summary"
-            android:order="23"
-            android:selectable="true"
-            android:enabled="true"
-            settings:controller="com.android.settings.applications.specialaccess.BlockUsbPopupController" />
+    <SwitchPreference
+        android:key="block_device_tweaks_toggle"
+        android:title="@string/appsec_block_device_tweaks_title"
+        android:summary="@string/appsec_block_device_tweaks_summary"
+        android:order="103"
+        settings:isPreferenceVisible="false" />
 
-    </PreferenceCategory>
+    <SwitchPreference
+        android:key="block_system_optimization_toggle"
+        android:title="@string/appsec_block_system_optimization_title"
+        android:summary="@string/appsec_block_system_optimization_summary"
+        android:order="104"
+        settings:isPreferenceVisible="false" />
 
-    <!-- System Protection Category -->
-    <PreferenceCategory
-        android:key="system_protection_category"
-        android:title="@string/appsec_system_protection_title"
-        android:summary="@string/appsec_system_protection_summary"
-        android:order="30"
-        settings:layout="@layout/adaptive_preference_card">
+    <SwitchPreference
+        android:key="block_blocation_toggle"
+        android:title="@string/appsec_block_blocation_title"
+        android:summary="@string/appsec_block_blocation_summary"
+        android:order="105"
+        settings:isPreferenceVisible="false" />
 
-        <!-- Block access to location settings and controls -->
-        <SwitchPreference
-            android:key="block_location_settings_toggle"
-            android:title="@string/appsec_block_location_settings_title"
-            android:summary="@string/appsec_block_location_settings_summary"
-            android:order="31"
-            settings:controller="com.android.settings.applications.specialaccess.BlockLocationSettingsController" />
-
-        <!-- Block access to account management and sync settings -->
-        <SwitchPreference
-            android:key="block_account_dashboard_toggle"
-            android:title="@string/appsec_block_account_dashboard_title"
-            android:summary="@string/appsec_block_account_dashboard_summary"
-            android:order="33"
-            settings:controller="com.android.settings.applications.specialaccess.BlockAccountDashboardController" />
-
-        <!-- Block access to device safety and security center (hidden) -->
-        <SwitchPreference
-            android:key="block_safety_center_toggle"
-            android:title="@string/appsec_block_safety_center_title"
-            android:summary="@string/appsec_block_safety_center_summary"
-            android:order="35"
-            android:selectable="false"
-            android:enabled="true"
-            settings:isPreferenceVisible="false"
-            settings:controller="com.android.settings.applications.specialaccess.BlockSafetyCenterController" />
-
-        <!-- Block access to Device Tweaks settings (hidden) -->
-        <SwitchPreference
-            android:key="block_device_tweaks_toggle"
-            android:title="@string/appsec_block_device_tweaks_title"
-            android:summary="@string/appsec_block_device_tweaks_summary"
-            android:order="37"
-            settings:isPreferenceVisible="false"
-            settings:controller="com.android.settings.applications.specialaccess.BlockDeviceTweaksController" />
-
-        <!-- Block access to System Optimization settings (hidden) -->
-        <SwitchPreference
-            android:key="block_system_optimization_toggle"
-            android:title="@string/appsec_block_system_optimization_title"
-            android:summary="@string/appsec_block_system_optimization_summary"
-            android:order="39"
-            settings:isPreferenceVisible="false"
-            settings:controller="com.android.settings.applications.specialaccess.BlockSystemOptimizationController" />
-
-        <!-- Block access to Enhanced Location settings (hidden) -->
-        <SwitchPreference
-            android:key="block_blocation_toggle"
-            android:title="@string/appsec_block_blocation_title"
-            android:summary="@string/appsec_block_blocation_summary"
-            android:order="41"
-            settings:isPreferenceVisible="false"
-            settings:controller="com.android.settings.applications.specialaccess.BlockBLocationController" />
-
-    </PreferenceCategory>
-
-    <!-- Security Footer -->
     <com.android.settingslib.widget.FooterPreference
         android:title="These security features help protect your device from unauthorized access and potential security threats. Use caution when enabling advanced restrictions."
         android:key="security_footer"
+        android:order="200"
         settings:searchable="false"
         settings:controller="com.android.settings.applications.specialaccess.SecurityFooterController"/>
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="anti_forensic_settings_screen"
+    android:title="@string/anti_forensic_settings_title">
+
+    <!-- Lottie always first -->
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="anti_forensic_illustration"
+        android:order="-2000"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/security" />
+
+    <!-- Warning-card stack: high-impact actions grouped together -->
+    <SwitchPreference
+        android:key="duress_pin_main_switch"
+        android:title="@string/duress_pin_enabled_title"
+        android:summary="@string/duress_pin_enabled_summary"
+        android:order="20"
+        settings:layout="@layout/system_warning_preference_card_top" />
+
+    <Preference
+        android:key="duress_pin_set"
+        android:title="@string/duress_pin_set_title"
+        android:summary="@string/duress_pin_not_configured_summary"
+        android:order="30"
+        settings:layout="@layout/system_warning_preference_card_middle" />
+
+    <ListPreference
+        android:key="usb_restrict_mode"
+        android:title="@string/bmobile_usb_restrict_title"
+        android:summary="@string/bmobile_usb_restrict_summary"
+        android:entries="@array/bmobile_usb_restrict_entries"
+        android:entryValues="@array/bmobile_usb_restrict_values"
+        android:defaultValue="0"
+        android:order="40"
+        settings:layout="@layout/system_warning_preference_card_middle" />
+
+    <SwitchPreference
+        android:key="telemetry_blocker_switch"
+        android:title="@string/telemetry_blocker_title"
+        android:summary="@string/telemetry_blocker_summary"
+        android:order="50"
+        settings:layout="@layout/system_warning_preference_card_bottom" />
+
+    <!-- Feature cards (non-warning) -->
+    <SwitchPreference
+        android:key="pin_scramble_switch"
+        android:title="@string/pin_scramble_title"
+        android:summary="@string/pin_scramble_summary"
+        android:order="110"
+        settings:layout="@layout/system_features_preference_card" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="anti_forensic_footer"
+        android:title="@string/anti_forensic_footer"
+        android:order="1000"
+        settings:searchable="false" />
+
+</PreferenceScreen>

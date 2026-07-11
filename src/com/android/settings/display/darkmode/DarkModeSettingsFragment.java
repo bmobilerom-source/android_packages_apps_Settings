@@ -79,6 +79,12 @@ public class DarkModeSettingsFragment extends DashboardFragment {
         controllers.add(mScheduleController);
         controllers.add(mCustomStartController);
         controllers.add(mCustomEndController);
+        controllers.add(new com.bmobile.fragments.DarkThemeForceDarkController(context,
+                "dark_force_dark_apps"));
+        controllers.add(new com.android.settings.display.MonetBgSaturationController(context,
+                "monet_bg_saturation"));
+        controllers.add(new com.android.settings.display.MonetBgLightnessController(context,
+                "monet_bg_lightness"));
         return controllers;
     }
 

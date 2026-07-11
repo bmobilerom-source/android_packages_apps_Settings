@@ -9,19 +9,15 @@
     <com.android.settingslib.widget.IllustrationPreference
         android:key="app_lock_illustration"
         android:order="-1001"
+        settings:searchable="false"
         app:lottie_rawRes="@raw/system" />
-
-    <PreferenceCategory
-        android:title="@string/app_lock_settings_title"
-        android:order="-1000"
-        android:layout="@layout/settings_title_header_small" />
 
     <SwitchPreference
         android:key="app_lock_enable"
         android:title="@string/app_lock_enable_title"
         android:summary="@string/app_lock_enable_summary"
         android:order="0"
-        settings:layout="@layout/system_help_preference_card" />
+        settings:layout="@layout/adaptive_preference_card_top_switch" />
 
     <ListPreference
         android:key="app_lock_pin_ui_style"
@@ -30,43 +26,40 @@
         android:entries="@array/app_lock_pin_ui_style_entries"
         android:entryValues="@array/app_lock_pin_ui_style_values"
         android:defaultValue="passcode_view"
-        android:order="5"
-        settings:layout="@layout/system_help_preference_card" />
-
-    <Preference
-        android:key="app_lock_password_status"
-        android:title="@string/app_lock_password_status_title"
-        android:selectable="false"
-        android:order="10" />
+        android:order="5" />
 
     <Preference
         android:key="app_lock_set_password"
         android:title="@string/app_lock_set_password_title"
-        android:order="20" />
+        android:order="10" />
 
     <Preference
         android:key="app_lock_change_password"
         android:title="@string/app_lock_change_password_title"
+        android:order="11" />
+
+    <PreferenceCategory
+        android:key="app_lock_always_protected_category"
+        android:title="@string/app_lock_always_protected_category"
+        android:summary="@string/app_lock_always_protected_summary"
+        android:order="20" />
+
+    <PreferenceCategory
+        android:key="app_lock_optional_pages_category"
+        android:title="@string/app_lock_optional_pages_category"
+        android:summary="@string/app_lock_optional_pages_summary"
         android:order="30" />
 
     <PreferenceCategory
-        android:key="app_lock_locked_pages_category"
-        android:title="@string/app_lock_locked_pages_category"
-        android:summary="@string/app_lock_locked_pages_hint"
+        android:key="app_lock_custom_apps_category"
+        android:title="@string/app_lock_custom_apps_category"
         android:order="40" />
-
-    <Preference
-        android:key="app_lock_locked_pages_empty"
-        android:title="@string/app_lock_locked_pages_empty"
-        android:selectable="false"
-        android:enabled="false"
-        android:order="41" />
 
     <Preference
         android:key="app_lock_add_installed_app"
         android:title="@string/app_lock_add_installed_app_title"
         android:summary="@string/app_lock_add_installed_app_summary"
-        android:order="42"
+        android:order="50"
         settings:layout="@layout/system_help_preference_card" />
 
 </PreferenceScreen>

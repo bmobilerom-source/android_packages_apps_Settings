@@ -16,69 +16,45 @@
         android:title="@string/bmobile_settings_intro_title"
         android:summary="@string/bmobile_settings_description"
         android:selectable="false"
-        settings:layout="@layout/adaptive_preference_card" 
-        android:order="-999" />
+        android:order="-999"
+        settings:layout="@layout/adaptive_preference_card" />
+
+    <!-- Hidden: test-page shell — see errors/bmobile-settings-test-page.md -->
     <Preference
-        android:key="microg_pref"
-        android:title="@string/bmobile_microg_title"
-        android:summary="@string/bmobile_microg_summary"
-        settings:controller="com.bmobile.fragments.MicroGPreferenceController"
+        android:key="enhanced_location_features"
+        android:title="@string/location_privacy_dashboard_title"
+        android:summary="@string/location_privacy_dashboard_summary"
+        android:icon="@drawable/ic_settings_location_filled"
+        android:order="20"
+        android:fragment="com.android.settings.location.BLocationSettings"
+        settings:isPreferenceVisible="false"
         settings:layout="@layout/adaptive_preference_card_top" />
 
     <Preference
-        android:key="ad_services_pref"
-        android:title="@string/bmobile_ad_services_title"
-        android:summary="@string/bmobile_ad_services_summary"
-        settings:controller="com.bmobile.fragments.AdServicesPreferenceController"
+        android:key="inbox_ai_settings"
+        android:title="@string/inbox_ai_title"
+        android:summary="@string/inbox_ai_summary"
+        android:order="30"
+        android:fragment="com.bmobile.fragments.InboxAiSettingsFragment"
+        settings:isPreferenceVisible="false"
+        settings:keywords="@string/keywords_inbox_ai"
         settings:layout="@layout/adaptive_preference_card_middle" />
 
-        <Preference
-            android:key="enhanced_location_features"
-            android:title="@string/location_privacy_dashboard_title"
-            android:summary="@string/location_privacy_dashboard_summary"
-            android:icon="@drawable/ic_settings_location_filled"
-            android:order="4"
-            settings:layout="@layout/adaptive_preference_card_middle"
-            android:fragment="com.android.settings.location.BLocationSettings"/>
-    <PreferenceCategory
-        android:key="bmobile_safealert_category"
-        android:title="@string/bmobile_safealert_category"
-        android:order="200">
-        <Preference
-            android:key="bmobile_safealert_sos_mode"
-            android:title="@string/bmobile_safealert_sos_mode_title"
-            android:summary="@string/bmobile_safealert_sos_mode_summary"
-            settings:controller="com.bmobile.fragments.SafeAlertTestPreferenceController"
-            settings:layout="@layout/adaptive_preference_card_middle" />
-        <Preference
-            android:key="bmobile_safealert_settings"
-            android:title="@string/bmobile_safealert_settings_title"
-            android:summary="@string/bmobile_safealert_settings_summary"
-            settings:controller="com.bmobile.fragments.SafeAlertTestPreferenceController"
-            settings:layout="@layout/adaptive_preference_card_middle" />
-    </PreferenceCategory>
     <Preference
-        android:key="bmobile_workingspace_settings"
-        android:title="@string/bmobile_workingspace_settings_title"
-        android:summary="@string/bmobile_workingspace_settings_summary"
-        android:order="210"
-        settings:controller="com.bmobile.fragments.WorkingSpacePreferenceController"
-        settings:layout="@layout/adaptive_preference_card_middle">
-        <intent
-            android:action="com.bmobile.workingspace.OPEN_SETTINGS"
-            android:targetPackage="com.bmobile.workingspace"
-            android:targetClass="com.bmobile.workingspace.settings.SettingsActivity" />
-    </Preference>
-    <Preference
-        android:key="dav"
-        android:title="@string/dav_title"
-        android:summary="@string/dav_summary"
-        android:order="220"
-        settings:layout="@layout/adaptive_preference_card_bottom">
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="at.bitfire.davdroid"
-                android:targetClass="at.bitfire.davdroid.ui.account.AccountActivity" />
-    </Preference>
-</PreferenceScreen>
+        android:key="fmd_app_settings"
+        android:title="@string/fmd_app_title"
+        android:summary="@string/fmd_app_summary"
+        android:icon="@drawable/ic_settings_location_filled"
+        android:order="35"
+        settings:isPreferenceVisible="false"
+        settings:layout="@layout/adaptive_preference_card_middle" />
 
+    <Preference
+        android:key="bmobile_safealert_settings"
+        android:title="@string/bmobile_safealert_settings_title"
+        android:summary="@string/bmobile_safealert_settings_summary"
+        android:order="40"
+        settings:isPreferenceVisible="false"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
+
+</PreferenceScreen>

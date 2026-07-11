@@ -30,11 +30,26 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.bmobile.fragments.MasterLockGate;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @SearchIndexable
 public class AppSecSettings extends DashboardFragment {
 
     private static final String TAG = "AppSecSettings";
     private final MasterLockGate mMasterLockGate = new MasterLockGate();
+
+    private static final String[] HIDDEN_UI_PREFERENCE_KEYS = {
+            "security_score_indicator",
+            "appsec_intro",
+            "block_location_settings_toggle",
+            "block_app_dashboard_toggle",
+            "block_account_dashboard_toggle",
+            "block_safety_center_toggle",
+            "block_device_tweaks_toggle",
+            "block_system_optimization_toggle",
+            "block_blocation_toggle",
+    };
 
     // Controllers
     private BlockAppDashboardController mBlockAppDashboardController;
@@ -57,6 +72,21 @@ public class AppSecSettings extends DashboardFragment {
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         initializeControllers();
+        enforceHiddenUiPreferences();
+    }
+
+    /** Keep XML-hidden rows off-screen; controllers stay wired for secure settings state. */
+    private void enforceHiddenUiPreferences() {
+        final PreferenceScreen prefScreen = getPreferenceScreen();
+        if (prefScreen == null) {
+            return;
+        }
+        for (String key : HIDDEN_UI_PREFERENCE_KEYS) {
+            final androidx.preference.Preference preference = prefScreen.findPreference(key);
+            if (preference != null) {
+                preference.setVisible(false);
+            }
+        }
     }
 
     private void initializeControllers() {
@@ -254,6 +284,19 @@ public class AppSecSettings extends DashboardFragment {
             }
         }
         refreshSecurityScore();
+        enforceHiddenUiPreferences();
+        final Context context = getContext();
+        if (context != null) {
+            // Strip push/a11y packages from the hide list and restore sticky bans/mutes.
+            AppSecHiddenNotificationHelper.sanitizeAndRepair(context);
+            if (AppSecHiddenNotificationHelper.isEnabled(context)) {
+                // Re-bind silencer after Settings updates (needed for SYSTEM_FIXED apps like Aurora).
+                AppSecHiddenNotificationHelper.ensureSilencerAccess(context, true);
+                AppSecHiddenNotificationHelper.applyAll(context);
+            }
+            AuroraStorePermissionsGrantController.reapplyIfEnabled(context);
+        }
+        refreshHiddenNotificationApps();
     }
 
     @Override
@@ -267,6 +310,27 @@ public class AppSecSettings extends DashboardFragment {
         if (mMasterLockGate.handleActivityResult(this, requestCode, resultCode)) {
             if (resultCode == android.app.Activity.RESULT_OK) {
                 initializeControllers();
+                wireHideNotificationUi();
+                refreshHiddenNotificationApps();
+            }
+            return;
+        }
+        if (requestCode == REQUEST_PICK_HIDE_NOTIF_APP) {
+            if (resultCode == Activity.RESULT_OK && data != null) {
+                final String pkg = data.getAction();
+                if (!TextUtils.isEmpty(pkg)) {
+                    final Context ctx = requireContext();
+                    final int msg;
+                    if (AppSecHiddenNotificationHelper.isProtectedFromHide(ctx, pkg)) {
+                        msg = R.string.appsec_hide_notif_protected;
+                    } else if (AppSecHiddenNotificationHelper.addPackage(ctx, pkg)) {
+                        msg = R.string.appsec_hide_notif_added;
+                    } else {
+                        msg = R.string.appsec_hide_notif_already_added;
+                    }
+                    Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show();
+                    refreshHiddenNotificationApps();
+                }
             }
             return;
         }
@@ -276,6 +340,16 @@ public class AppSecSettings extends DashboardFragment {
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.appsec;
+    }
+
+    @Override
+    protected List<com.android.settingslib.core.AbstractPreferenceController> createPreferenceControllers(
+            Context context) {
+        final List<com.android.settingslib.core.AbstractPreferenceController> controllers =
+                new ArrayList<>();
+        controllers.add(new com.bmobile.fragments.AdServicesPreferenceController(
+                context, "ad_services_pref"));
+        return controllers;
     }
 
     @Override

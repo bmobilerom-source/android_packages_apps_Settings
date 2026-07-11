@@ -79,11 +79,15 @@ public class AppLockEnableController extends TogglePreferenceController {
         if (mScreen == null) {
             return;
         }
-        Preference status = mScreen.findPreference("app_lock_password_status");
+        Preference status = mScreen.findPreference("app_lock_set_password");
         if (status != null) {
-            new AppLockPasswordStatusController(mContext, status.getKey()).updateState(status);
+            new AppLockSetPasswordPreferenceController(mContext, status.getKey()).updateState(status);
         }
-        Preference pagesCategory = mScreen.findPreference("app_lock_locked_pages_category");
+        Preference change = mScreen.findPreference("app_lock_change_password");
+        if (change != null) {
+            new AppLockChangePasswordPreferenceController(mContext, change.getKey()).updateState(change);
+        }
+        Preference pagesCategory = mScreen.findPreference("app_lock_optional_pages_category");
         if (pagesCategory != null) {
             new AppLockLockedPagesController(mContext).updateState(pagesCategory);
         }

@@ -6,23 +6,28 @@
 package com.android.settings.preferences.ui;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
-import com.bmobile.fragments.StudyHelperPreferenceController;
-import com.bmobile.fragments.StudyHelperSettingsFragment;
+import com.bmobile.fragments.SystemAiSettingsFragment;
 
 /**
  * Self-contained widget container for Atomichub2 that wires click actions for all cards.
  */
 public class Atomichub2View extends LinearLayout {
+
+    private static final String AURORA_STORE_PACKAGE = "com.aurora.store";
+    private static final String MICROG_PACKAGE = "com.google.android.gms";
+    private static final String MICROG_SETTINGS_ACTIVITY = "org.microg.gms.ui.SettingsActivity";
 
     public Atomichub2View(Context context) {
         super(context);
@@ -61,30 +66,19 @@ public class Atomichub2View extends LinearLayout {
                 "com.bmobile.fragments.SystemApplicationSettings",
                 R.string.apps_dashboard_title));
         setInteractiveClick(card3, () -> launchFragment(activity,
-                "com.bmobile.fragments.BMobileSettingsFragment",
-                R.string.bmobile_settings_title));
-        setInteractiveClick(card4, () -> launchApp(activity,
-                "nethical.locklock", "nethical.locklock.MainActivity"));
+                "com.android.settings.location.BLocationSettings",
+                R.string.location_privacy_dashboard_title));
+        setInteractiveClick(card4, () -> launchFragment(activity,
+                "com.bmobile.fragments.CustomDashboardSettings",
+                R.string.custom_dashboard_title));
         setInteractiveClick(card5, () -> launchFragment(activity,
                 "com.bmobile.fragments.DeviceTweaksSettings",
                 R.string.device_tweaks_title));
-        setInteractiveClick(card6, () -> launchFragment(activity,
-                "com.bmobile.fragments.SystemOptimizationSettings",
-                R.string.system_optimization_title));
-        setInteractiveClick(card7, () -> launchFragment(activity,
-                "com.android.settings.applications.specialaccess.AppSecSettings",
-                R.string.appsec_category_title));
-        setInteractiveClick(bigCard, () -> {
-            if (StudyHelperPreferenceController.isInstalled(getContext())) {
-                launchFragment(activity,
-                        StudyHelperSettingsFragment.class.getName(),
-                        R.string.study_helper_title);
-            } else {
-                launchFragment(activity,
-                        "com.bmobile.fragments.BMobileSettingsFragment",
-                        R.string.bmobile_settings_title);
-            }
-        });
+        setInteractiveClick(card6, () -> launchMicroGSettings(activity));
+        setInteractiveClick(card7, () -> launchAuroraStore(activity));
+        setInteractiveClick(bigCard, () -> launchFragment(activity,
+                SystemAiSettingsFragment.class.getName(),
+                R.string.system_ai_title));
     }
 
     private void setInteractiveClick(View v, Runnable action) {
@@ -124,6 +118,41 @@ public class Atomichub2View extends LinearLayout {
             activity.startActivity(intent);
         } catch (Exception e) {
             android.util.Log.e("Atomichub2View", "Failed to launch app: " + packageName, e);
+        }
+    }
+
+    private void launchMicroGSettings(Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setComponent(new ComponentName(MICROG_PACKAGE, MICROG_SETTINGS_ACTIVITY));
+            intent.addCategory(Intent.CATEGORY_DEFAULT);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            android.util.Log.e("Atomichub2View", "Failed to launch MicroG settings", e);
+            Toast.makeText(activity, R.string.bmobile_microg_summary, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void launchAuroraStore(Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        try {
+            Intent launch = activity.getPackageManager().getLaunchIntentForPackage(
+                    AURORA_STORE_PACKAGE);
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                activity.startActivity(launch);
+                return;
+            }
+            Toast.makeText(activity, R.string.aurora_store_summary, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            android.util.Log.e("Atomichub2View", "Failed to launch Aurora Store", e);
+            Toast.makeText(activity, R.string.aurora_store_summary, Toast.LENGTH_SHORT).show();
         }
     }
 

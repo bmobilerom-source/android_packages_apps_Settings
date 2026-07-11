@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="bmobile_usb_restrict_entries">
+        <item>@string/bmobile_usb_restrict_disabled</item>
+        <item>@string/bmobile_usb_restrict_when_locked</item>
+        <item>@string/bmobile_usb_restrict_always</item>
+    </string-array>
+    <!-- Matches Lineage Trust: 0=allow, 1=when locked, 2=deny -->
+    <string-array name="bmobile_usb_restrict_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

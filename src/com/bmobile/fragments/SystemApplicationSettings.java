@@ -43,14 +43,13 @@ import com.android.internal.logging.MetricsLogger;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.applications.DefaultAppsPreferenceController;
-import com.android.settings.applications.HibernatedAppsPreferenceController;
 import com.android.settings.core.BasePreferenceController;
 
 public class SystemApplicationSettings extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     private DefaultAppsPreferenceController mDefaultAppsController;
-    private HibernatedAppsPreferenceController mHibernatedAppsController;
+    private WorkingSpacePreferenceController mWorkingSpaceController;
     private Preference mSeeAllAppsPref;
     private Preference mDefaultAppsPref;
     private Preference mHibernatedAppsPref;
@@ -89,19 +88,25 @@ public class SystemApplicationSettings extends SettingsPreferenceFragment implem
             recentAppsCategory.setVisible(true);
         }
         
-        // Initialize HibernatedAppsPreferenceController
+        // Unused apps (hibernation) is intentionally hidden on this ROM build.
         mHibernatedAppsPref = prefScreen.findPreference("hibernated_apps");
         if (mHibernatedAppsPref != null) {
-            mHibernatedAppsController = new HibernatedAppsPreferenceController(getContext(), "hibernated_apps");
-            mHibernatedAppsController.displayPreference(prefScreen);
-            // Register with lifecycle for summary updates
-            getSettingsLifecycle().addObserver(mHibernatedAppsController);
-            // Set initial summary
-            CharSequence summary = mHibernatedAppsController.getSummary();
-            if (summary != null) {
-                mHibernatedAppsPref.setSummary(summary);
+            mHibernatedAppsPref.setVisible(false);
+        }
+
+        mWorkingSpaceController = new WorkingSpacePreferenceController(
+                getContext(), "apps_workingspace_settings");
+        Preference workingSpacePref = prefScreen.findPreference("apps_workingspace_settings");
+        if (workingSpacePref != null) {
+            if (mWorkingSpaceController.getAvailabilityStatus()
+                    == BasePreferenceController.AVAILABLE) {
+                mWorkingSpaceController.displayPreference(prefScreen);
+                mWorkingSpaceController.updateState(workingSpacePref);
+                workingSpacePref.setOnPreferenceClickListener(
+                        preference -> mWorkingSpaceController.handlePreferenceTreeClick(preference));
+            } else {
+                workingSpacePref.setVisible(false);
             }
-            mHibernatedAppsController.updateState(mHibernatedAppsPref);
         }
     }
     
@@ -118,14 +123,8 @@ public class SystemApplicationSettings extends SettingsPreferenceFragment implem
             }
         }
         
-        // Update hibernated apps controller (it implements LifecycleObserver and will update automatically)
-        if (mHibernatedAppsController != null && mHibernatedAppsPref != null) {
-            mHibernatedAppsController.updateState(mHibernatedAppsPref);
-            // Update summary
-            CharSequence summary = mHibernatedAppsController.getSummary();
-            if (summary != null) {
-                mHibernatedAppsPref.setSummary(summary);
-            }
+        if (mHibernatedAppsPref != null) {
+            mHibernatedAppsPref.setVisible(false);
         }
     }
 

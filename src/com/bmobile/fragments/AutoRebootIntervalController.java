@@ -22,7 +22,7 @@ public class AutoRebootIntervalController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "AutoRebootInterval";
-    private static final long MIN_INTERVAL_MS = 60L * 60L * 1000L;
+    private static final long MIN_INTERVAL_MS = 10L * 60L * 1000L;
 
     private ListPreference mPreference;
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BLocation time & sharing hub -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/blocation_time_sharing_title">
+
+    <Preference
+        android:key="location_time_restrictions"
+        android:title="@string/location_time_restrictions_title"
+        android:summary="@string/location_time_restrictions_summary"
+        android:order="10"
+        settings:layout="@layout/adaptive_preference_card_top"
+        android:fragment="com.android.settings.location.LocationTimeRestrictionsFragment"/>
+
+    <Preference
+        android:key="location_sharing_controls"
+        android:title="@string/location_sharing_controls_title"
+        android:summary="@string/location_sharing_controls_summary"
+        android:order="20"
+        settings:layout="@layout/adaptive_preference_card_bottom"
+        android:fragment="com.android.settings.location.LocationSharingControlsFragment"/>
+
+</PreferenceScreen>

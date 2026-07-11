@@ -55,6 +55,7 @@
         android:summary="@string/summary_placeholder"
         android:order="15"
         settings:keywords="app_hibernation_key"
+        settings:isPreferenceVisible="false"
         settings:controller="com.android.settings.applications.HibernatedAppsPreferenceController"
         settings:layout="@layout/adaptive_preference_card_middle"/>
 
@@ -92,7 +93,6 @@
         android:title="@string/bmobile_workingspace_settings_title"
         android:summary="@string/bmobile_workingspace_settings_summary"
         android:order="27"
-        settings:isPreferenceVisible="false"
         settings:controller="com.bmobile.fragments.WorkingSpacePreferenceController"
         settings:layout="@layout/system_features_preference_card">
         <intent
@@ -113,20 +113,6 @@
                 android:action="android.intent.action.MAIN"
                 android:targetPackage="com.cylonid.nativealpha"
                 android:targetClass="com.cylonid.nativealpha.MainActivity" />
-        </Preference>
-
-        <!-- DigPaws (dynamically shown if installed) -->
-        <Preference
-            android:key="digpaws_pref"
-            android:title="DigPaws"
-            android:summary="Open DigPaws settings"
-            android:order="29"
-            settings:controller="com.android.settings.applications.DigPawsPreferenceController"
-            settings:layout="@layout/system_features_preference_card">
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="nethical.digipaws"
-                android:targetClass="nethical.digipaws.ui.activity.MainActivity" />
         </Preference>
 
         <!-- Sidebar App (dynamically shown if installed) -->

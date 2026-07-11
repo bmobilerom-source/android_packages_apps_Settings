@@ -46,7 +46,7 @@ public class AppLockAddAppPreferenceController extends BasePreferenceController
         }
         if (!helper.isPasswordSet()) {
             preference.setEnabled(false);
-            preference.setSummary(R.string.app_lock_locked_pages_hint);
+            preference.setSummary(R.string.app_lock_set_password_title);
             return;
         }
         preference.setEnabled(true);

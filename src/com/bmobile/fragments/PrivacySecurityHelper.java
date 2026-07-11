@@ -49,9 +49,12 @@ public final class PrivacySecurityHelper {
                 Settings.Secure.AUTO_REBOOT_ENABLED, enabled ? 1 : 0);
     }
 
+    /** Default interval when unset: 18 hours (Graphene-class default; feature stays opt-in). */
+    public static final long DEFAULT_AUTO_REBOOT_DELAY_MS = 18L * 60L * 60L * 1000L;
+
     public static long getAutoRebootInterval(Context context) {
         return Settings.Secure.getLong(context.getContentResolver(),
-                Settings.Secure.AUTO_REBOOT_DELAY, 60L * 60L * 1000L);
+                Settings.Secure.AUTO_REBOOT_DELAY, DEFAULT_AUTO_REBOOT_DELAY_MS);
     }
 
     public static boolean setAutoRebootInterval(Context context, long delayMs) {
@@ -109,5 +112,76 @@ public final class PrivacySecurityHelper {
         return Settings.Secure.putIntForUser(context.getContentResolver(),
                 Settings.Secure.CLIPBOARD_SHOW_ACCESS_NOTIFICATIONS, enabled ? 1 : 0,
                 android.os.UserHandle.USER_CURRENT);
+    }
+
+    public static boolean isDuressPinEnabled(Context context) {
+        return Settings.Secure.getInt(context.getContentResolver(),
+                Settings.Secure.DURESS_PIN_ENABLED, 0) == 1;
+    }
+
+    public static boolean setDuressPinEnabled(Context context, boolean enabled) {
+        return Settings.Secure.putInt(context.getContentResolver(),
+                Settings.Secure.DURESS_PIN_ENABLED, enabled ? 1 : 0);
+    }
+
+    public static String getDuressPinCode(Context context) {
+        return Settings.Secure.getString(context.getContentResolver(),
+                Settings.Secure.DURESS_PIN_CODE);
+    }
+
+    public static boolean hasDuressPinConfigured(Context context) {
+        String pin = getDuressPinCode(context);
+        return pin != null && pin.length() >= 4;
+    }
+
+    public static boolean setDuressPinCode(Context context, String pin) {
+        if (pin == null || pin.length() < 4 || !pin.matches("\\d+")) {
+            return false;
+        }
+        return Settings.Secure.putString(context.getContentResolver(),
+                Settings.Secure.DURESS_PIN_CODE, pin);
+    }
+
+    public static boolean clearDuressPinCode(Context context) {
+        return Settings.Secure.putString(context.getContentResolver(),
+                Settings.Secure.DURESS_PIN_CODE, "");
+    }
+
+    /** Lineage Trust USB restrict: 0=always allow, 1=when locked, 2=deny. */
+    public static int getUsbRestrictMode(Context context) {
+        try {
+            return lineageos.providers.LineageSettings.Global.getInt(
+                    context.getContentResolver(),
+                    lineageos.providers.LineageSettings.Global.TRUST_RESTRICT_USB, 0);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to get USB restrict mode", e);
+            return 0;
+        }
+    }
+
+    public static boolean setUsbRestrictMode(Context context, int mode) {
+        if (mode < 0 || mode > 2) {
+            return false;
+        }
+        try {
+            return lineageos.providers.LineageSettings.Global.putInt(
+                    context.getContentResolver(),
+                    lineageos.providers.LineageSettings.Global.TRUST_RESTRICT_USB, mode);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to set USB restrict mode", e);
+            return false;
+        }
+    }
+
+    /** True when USB HAL can disable data signaling (Lineage Trust restrictor). */
+    public static boolean isUsbRestrictAvailable(Context context) {
+        try {
+            lineageos.trust.TrustInterface trust =
+                    lineageos.trust.TrustInterface.getInstance(context);
+            return trust != null && trust.hasUsbRestrictor();
+        } catch (Throwable t) {
+            Log.w(TAG, "USB restrictor unavailable", t);
+            return false;
+        }
     }
 }

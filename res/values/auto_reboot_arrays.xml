@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="auto_reboot_interval_entries">
-        <item>@string/auto_reboot_interval_hourly</item>
+        <item>@string/auto_reboot_interval_10_min</item>
+        <item>@string/auto_reboot_interval_1_hour</item>
+        <item>@string/auto_reboot_interval_6_hours</item>
+        <item>@string/auto_reboot_interval_18_hours</item>
         <item>@string/auto_reboot_interval_daily</item>
-        <item>@string/auto_reboot_interval_every_2_days</item>
         <item>@string/auto_reboot_interval_every_3_days</item>
-        <item>@string/auto_reboot_interval_weekly</item>
     </string-array>
 
-    <!-- Values in milliseconds (must match PrivacySecurityHelper / AutoRebootManager). -->
+    <!-- Values in milliseconds -->
     <string-array name="auto_reboot_interval_values">
+        <item>600000</item>
         <item>3600000</item>
+        <item>21600000</item>
+        <item>64800000</item>
         <item>86400000</item>
-        <item>172800000</item>
         <item>259200000</item>
-        <item>604800000</item>
     </string-array>
 </resources>

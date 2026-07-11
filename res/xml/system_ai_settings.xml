@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/system_ai_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="system_ai_illustration"
+        settings:searchable="false"
+        android:order="-1000"
+        app:lottie_rawRes="@raw/convo" />
+
+    <Preference
+        android:key="system_ai_intro"
+        android:title="@string/system_ai_intro_title"
+        android:summary="@string/system_ai_intro_summary"
+        android:selectable="false"
+        android:order="-999"
+        settings:layout="@layout/adaptive_preference_card" />
+
+    <Preference
+        android:key="system_ai_study_helper"
+        android:title="@string/study_helper_title"
+        android:summary="@string/study_helper_summary"
+        android:order="10"
+        android:fragment="com.bmobile.fragments.StudyHelperSettingsFragment"
+        settings:controller="com.bmobile.fragments.StudyHelperPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_top" />
+
+    <Preference
+        android:key="system_ai_photo_check"
+        android:title="@string/photo_check_title"
+        android:summary="@string/photo_check_summary"
+        android:order="15"
+        android:fragment="com.bmobile.fragments.PhotoCheckSettingsFragment"
+        settings:controller="com.bmobile.fragments.PhotoCheckPreferenceController"
+        settings:keywords="@string/keywords_photo_check"
+        settings:layout="@layout/adaptive_preference_card_middle" />
+
+    <Preference
+        android:key="system_ai_inbox_ai"
+        android:title="@string/inbox_ai_title"
+        android:summary="@string/inbox_ai_summary"
+        android:order="20"
+        android:fragment="com.bmobile.fragments.InboxAiSettingsFragment"
+        settings:controller="com.bmobile.fragments.InboxAiPreferenceController"
+        settings:keywords="@string/keywords_inbox_ai"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
+
+</PreferenceScreen>

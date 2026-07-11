@@ -45,6 +45,15 @@
             settings:layout="@layout/system_warning_preference_card"
             settings:controller="com.bmobile.fragments.UsbDebuggingController" />
 
+        <ListPreference
+            android:key="usb_restrict_mode"
+            android:title="@string/bmobile_usb_restrict_title"
+            android:summary="@string/bmobile_usb_restrict_summary"
+            android:entries="@array/bmobile_usb_restrict_entries"
+            android:entryValues="@array/bmobile_usb_restrict_values"
+            android:defaultValue="0"
+            settings:layout="@layout/system_warning_preference_card" />
+
     </PreferenceCategory>
 
 
@@ -65,11 +74,27 @@
         settings:layout="@layout/system_features_preference_card" />
 
     <Preference
+        android:key="advanced_protection_settings"
+        android:title="@string/ap_master_title"
+        android:summary="@string/ap_device_tweaks_link_summary"
+        android:fragment="com.bmobile.fragments.AdvancedProtectionSettings"
+        android:order="90"
+        settings:layout="@layout/system_warning_preference_card" />
+
+    <Preference
         android:key="auto_reboot_settings"
         android:title="@string/auto_reboot_title"
         android:summary="@string/auto_reboot_summary"
         android:fragment="com.bmobile.fragments.AutoRebootSettings"
         android:order="100"
+        settings:layout="@layout/system_warning_preference_card" />
+
+    <Preference
+        android:key="anti_forensic_settings"
+        android:title="@string/anti_forensic_settings_title"
+        android:summary="@string/anti_forensic_settings_summary"
+        android:fragment="com.bmobile.fragments.AntiForensicSettings"
+        android:order="105"
         settings:layout="@layout/system_warning_preference_card" />
 
     <Preference
@@ -79,5 +104,18 @@
         android:fragment="com.bmobile.fragments.AppLockSettings"
         android:order="110"
         settings:layout="@layout/system_features_preference_card" />
+
+    <Preference
+        android:key="usage_glow_settings"
+        android:title="@string/usage_glow_title"
+        android:summary="@string/usage_glow_summary"
+        android:order="115"
+        settings:controller="com.bmobile.fragments.UsageGlowController"
+        settings:layout="@layout/system_features_preference_card">
+        <intent
+            android:action="com.bmobile.usageglow.SETTINGS"
+            android:targetPackage="com.bmobile.usageglow"
+            android:targetClass="com.bmobile.usageglow.MainActivity" />
+    </Preference>
 
 </PreferenceScreen>

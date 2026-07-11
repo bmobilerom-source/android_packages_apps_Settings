@@ -105,9 +105,9 @@
         android:title="@string/unused_apps"
         android:summary="@string/summary_placeholder"
         android:order="15"
+        settings:isPreferenceVisible="false"
         settings:keywords="app_hibernation_key"
-        settings:controller="com.android.settings.applications.HibernatedAppsPreferenceController"
-        settings:layout="@layout/adaptive_preference_card_top" />
+        settings:controller="com.android.settings.applications.HibernatedAppsPreferenceController" />
 
     <Preference
         android:key="app_battery_usage"
@@ -116,7 +116,7 @@
         android:summary="@string/app_battery_usage_summary"
         settings:controller="com.android.settings.applications.AppBatteryUsagePreferenceController"
         android:fragment="com.android.settings.applications.manageapplications.ManageApplications"
-        settings:layout="@layout/adaptive_preference_card_middle">
+        settings:layout="@layout/adaptive_preference_card_top">
         <extra
             android:name="classname"
             android:value="com.android.settings.Settings$AppBatteryUsageActivity"/>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="advanced_protection_settings_screen"
+    android:title="@string/ap_master_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="advanced_protection_illustration"
+        android:order="-2000"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/security" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="bmobile_advanced_protection"
+        android:title="@string/ap_master_title"
+        android:order="10"
+        settings:controller="com.bmobile.fragments.AdvancedProtectionMasterController" />
+
+    <PreferenceCategory
+        android:key="ap_customize_category"
+        android:title="@string/ap_section_customize"
+        android:order="100"
+        settings:controller="com.bmobile.fragments.AdvancedProtectionChildrenCategoryController">
+
+        <SwitchPreference
+            android:key="ap_strict_pin_lockout"
+            android:title="@string/ap_strict_pin_title"
+            android:summary="@string/ap_strict_pin_summary"
+            android:defaultValue="false"
+            android:order="110"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+
+        <SwitchPreference
+            android:key="ap_block_unknown_sources"
+            android:title="@string/ap_block_unknown_sources_title"
+            android:summary="@string/ap_block_unknown_sources_summary"
+            android:defaultValue="false"
+            android:order="120"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+
+        <SwitchPreference
+            android:key="ap_usb_data_locked"
+            android:title="@string/ap_usb_data_locked_title"
+            android:summary="@string/ap_usb_data_locked_summary"
+            android:defaultValue="false"
+            android:order="130"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+
+        <SwitchPreference
+            android:key="ap_auto_reboot"
+            android:title="@string/ap_auto_reboot_title"
+            android:summary="@string/ap_auto_reboot_summary"
+            android:defaultValue="false"
+            android:order="140"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+
+        <SwitchPreference
+            android:key="ap_disable_2g"
+            android:title="@string/ap_disable_2g_title"
+            android:summary="@string/ap_disable_2g_summary"
+            android:defaultValue="false"
+            android:order="150"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+
+        <SwitchPreference
+            android:key="ap_disable_3g"
+            android:title="@string/ap_disable_3g_title"
+            android:summary="@string/ap_disable_3g_summary"
+            android:defaultValue="false"
+            android:order="160"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+
+        <SwitchPreference
+            android:key="ap_block_profile_loopback"
+            android:title="@string/ap_block_loopback_title"
+            android:summary="@string/ap_block_loopback_summary"
+            android:defaultValue="false"
+            android:order="170"
+            settings:controller="com.bmobile.fragments.AdvancedProtectionChildController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ap_related_links_category"
+        android:title="@string/ap_section_related"
+        android:order="800" />
+
+    <Preference
+        android:key="security_advanced_settings"
+        android:title="@string/security_advanced_settings"
+        android:summary="@string/ap_more_security_summary"
+        android:order="810"
+        android:fragment="com.android.settings.security.SecurityAdvancedSettings" />
+
+    <Preference
+        android:key="system_optimization_settings"
+        android:title="@string/system_optimization_title"
+        android:summary="@string/system_optimization_summary"
+        android:order="820"
+        android:fragment="com.bmobile.fragments.SystemOptimizationSettings" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="ap_footer"
+        android:title="@string/ap_page_footer"
+        android:order="1000"
+        settings:searchable="false" />
+
+</PreferenceScreen>

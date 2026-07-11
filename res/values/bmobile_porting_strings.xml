@@ -11,6 +11,39 @@
     <string name="user_action_hub_title">User hub</string>
     <string name="user_action_hub_summary">Your control center — accounts, apps, security, and quick actions</string>
 
+    <!-- Atomichub2 card titles (User hub horizontal scroll + big card) -->
+    <string name="atomichub2_card_accounts_title">Accounts</string>
+    <string name="atomichub2_card_apps_title">Apps</string>
+    <string name="atomichub2_card_bmobile_title">Location</string>
+    <string name="atomichub2_card_applock_title">Dashboard</string>
+    <string name="atomichub2_card_tweaks_title">Device</string>
+    <string name="atomichub2_card_reef_title">Reef</string>
+    <string name="atomichub2_card_optimize_title">MicroG</string>
+    <string name="atomichub2_card_bsettings_title">Aurora Store</string>
+    <string name="reef_title">Reef</string>
+    <string name="reef_summary">Screen time, focus, and app limits</string>
+    <string name="reef_not_installed">Reef is not installed</string>
+    <string name="atomichub2_big_card_title">System AI</string>
+
+    <string name="system_ai_title">AI</string>
+    <string name="system_ai_intro_title">System AI</string>
+    <string name="system_ai_intro_summary">On-device AI tools for studying, inbox summaries, and family gallery safety.</string>
+    <string name="system_ai_cta_study">Open Study Helper</string>
+    <string name="system_ai_cta_photo">Open Photo Check</string>
+    <string name="system_ai_cta_inbox">Open Inbox AI</string>
+    <string name="system_ai_stat_ready">Ready</string>
+    <string name="system_ai_stat_missing">Off</string>
+    <string name="system_ai_stat_study_label">Study</string>
+    <string name="system_ai_stat_photo_label">Photos</string>
+    <string name="system_ai_stat_inbox_label">Inbox</string>
+    <string name="system_ai_status_all_ready">All System AI tools are available on this device.</string>
+    <string name="system_ai_status_partial">Some tools are missing — install them to unlock every feature.</string>
+    <string name="system_ai_disclaimer">Processing stays on this phone. Review family safety features together.</string>
+    <string name="system_ai_tool_unavailable">That tool is not installed on this device.</string>
+    <string name="system_ai_cta_download_all">Download all AI</string>
+    <string name="system_ai_cta_answer_packs">Answer packs</string>
+    <string name="system_ai_cta_advanced">Advanced AI assets</string>
+
     <!-- TODO(production): Remove with battery_mainuser_hub in power_usage_summary.xml — dev/QA only -->
     <string name="battery_dev_user_hub_title">Power profile lab</string>
     <string name="battery_dev_user_hub_summary">Battery-page test shortcut to display grid and dashboard picker</string>
@@ -35,8 +68,8 @@
     
     <!-- bMobile Settings -->
     <string name="bmobile_settings_title">bMobile settings</string>
-    <string name="bmobile_settings_intro_title">bMobile Services</string>
-    <string name="bmobile_settings_description">Configure privacy-focused mobile services and security features</string>
+    <string name="bmobile_settings_intro_title">bMobile test page</string>
+    <string name="bmobile_settings_description">Reserved shell for future bMobile features. Existing entries are hidden — see project docs.</string>
     <string name="bmobile_microg_title">MicroG</string>
     <string name="bmobile_microg_summary">Open-source replacement for Google Play Services</string>
     <string name="bmobile_aurora_services_title">Aurora Services</string>
@@ -61,15 +94,43 @@
     <string name="bmobile_workingspace_not_installed">Working Space is not installed</string>
     <string name="bmobile_workingspace_open_failed">Could not open Working Space</string>
 
+    <string name="bmobile_game_zone_title">Game Zone</string>
+    <string name="bmobile_game_zone_summary">Use Game Zone as home after reboot</string>
+    <string name="bmobile_game_zone_enabled_title">Enable Game Zone</string>
+    <string name="bmobile_game_zone_enabled_summary">After reboot, Game Zone becomes the home screen. Turn off and reboot to restore the normal launcher.</string>
+    <string name="bmobile_game_zone_reboot_title">Reboot now</string>
+    <string name="bmobile_game_zone_reboot_summary">Apply the Game Zone home change</string>
+    <string name="bmobile_game_zone_enable_toast">Game Zone will start after reboot</string>
+    <string name="bmobile_game_zone_disable_toast">Normal home returns after reboot</string>
+    <string name="bmobile_game_zone_reboot_failed">Could not reboot</string>
+    <string name="bmobile_game_zone_not_installed">Game Zone is not installed</string>
+
     <!-- Find My Device (de.nulide.findmydevice) — WRITE_SECURE_SETTINGS grant -->
     <string name="fmd_secure_settings_not_installed">Find My Device is not installed</string>
     <string name="fmd_secure_settings_not_requested">Find My Device does not request secure settings access</string>
+    <string name="fmd_secure_settings_grant_title">FMD secure settings</string>
     <string name="fmd_secure_settings_grant_summary">Allow Find My Device to change secure system settings</string>
     <string name="fmd_secure_settings_grant_failed">Could not change secure settings permission for Find My Device</string>
+    <string name="fmd_app_title">Find My Device</string>
+    <string name="fmd_app_summary">Open Find My Device to locate and secure this phone</string>
+    <string name="local_nlp_app_title">Local NLP</string>
+    <string name="local_nlp_app_summary">Open Local NLP Backend for offline network location</string>
+    <string name="local_nlp_app_not_installed">Local NLP is not installed</string>
+    <string name="sunup_app_title">Sunup</string>
+    <string name="sunup_app_summary">Open Sunup UnifiedPush distributor settings</string>
+    <string name="sunup_app_not_installed">Sunup is not installed</string>
+    <string name="blocation_tools_category_title">Location tools</string>
+    <string name="blocation_time_sharing_title">Time &amp; sharing</string>
+    <string name="blocation_time_sharing_summary">Time restrictions and location sharing controls</string>
+    <string name="blocation_safealert_title">SafeAlert</string>
+    <string name="blocation_safealert_summary">Open SafeAlert main settings</string>
 
     <!-- DAVx⁵ (CalDAV / CardDAV) -->
     <string name="dav_title">DAV</string>
     <string name="dav_summary">Sync calendars and contacts with CalDAV and CardDAV accounts</string>
+    <string name="dav_summary_long">CalDAV/CardDAV sync. After login, enable each calendar/address book. Keep Automatically sync data on.</string>
+    <string name="dav_not_installed">DAVx⁵ is not installed</string>
+    <string name="dav_open_failed">Could not open DAVx⁵</string>
 
     <!-- Music Tap -->
     <string name="musictap_settings_title">Music Tap</string>
@@ -81,9 +142,19 @@
     <string name="ambient_music_settings_summary">Identify songs playing nearby and show them on the lock screen</string>
     <string name="keywords_ambient_music_settings">ambient music now playing song recognition lock screen identify</string>
 
-    <string name="audiofx_settings_title">AudioFX</string>
-    <string name="audiofx_settings_summary">Equalizer, bass, reverb, and audio effects for music and media</string>
-    <string name="keywords_audiofx_settings">audiofx equalizer audio effects bass reverb sound music</string>
+    <!-- Lockscreen media art (SystemUI MediaArtUtils) -->
+    <string name="lockscreen_media_art_title">Album art on lock screen</string>
+    <string name="lockscreen_media_art_summary">Show album artwork as the lock screen background while music is playing</string>
+    <string name="keywords_lockscreen_media_art">album art media art lock screen music artwork blur</string>
+
+    <!-- Multi audio focus (AudioService MediaFocusControl) -->
+    <string name="multi_audio_focus_title">Multi audio focus</string>
+    <string name="multi_audio_focus_summary">Allow more than one app to play audio at the same time without ducking</string>
+    <string name="keywords_multi_audio_focus">multi audio focus simultaneous playback ducking music media</string>
+
+    <string name="audiofx_settings_title">BMobile FX</string>
+    <string name="audiofx_settings_summary">Equalizer, bass, spatial, and global audio effects for music and media</string>
+    <string name="keywords_audiofx_settings">bmobile fx audiofx equalizer audio effects bass reverb sound music</string>
     
     <!-- Session/Journal (legacy string names — Your chat uses Arcane) -->
     <string name="my_session_title">Your chat</string>
@@ -113,6 +184,7 @@
     
     <!-- System Optimization -->
     <string name="system_optimization_title">System optimization</string>
+    <string name="system_optimization_summary">Background, network, and battery optimization</string>
     <string name="optimization_status_title">Optimization Status</string>
     <string name="optimization_status_summary">Current system optimization status</string>
     <string name="background_app_limits_title">Background App Limits</string>
@@ -156,6 +228,23 @@
     <string name="appsec_block_system_optimization_summary">Block access to System Optimization settings</string>
     <string name="appsec_block_blocation_title">Block Enhanced Location</string>
     <string name="appsec_block_blocation_summary">Block access to Enhanced Location settings</string>
+
+    <string name="appsec_child_tools_title">Child / store tools</string>
+    <string name="appsec_aurora_grant_title">Grant Aurora Store permissions</string>
+    <string name="appsec_aurora_grant_summary">Allows install apps, all-files storage, unrestricted battery, and grantable runtime permissions</string>
+    <string name="appsec_aurora_grant_not_installed">Aurora Store is not installed</string>
+    <string name="appsec_aurora_grant_failed">Some Aurora Store permissions could not be changed</string>
+    <string name="appsec_aurora_grant_applied">Aurora Store permissions enabled</string>
+    <string name="appsec_aurora_grant_revoked">Aurora Store special permissions disabled</string>
+    <string name="appsec_hide_notif_title">Hide notifications for selected apps</string>
+    <string name="appsec_hide_notif_summary">Hides all notifications from the apps below, including silent ones (Aurora, FMD, Sunup, Zenith by default). Browser downloads stay visible.</string>
+    <string name="appsec_hide_notif_add_title">Add app</string>
+    <string name="appsec_hide_notif_add_summary">Pick an app whose notifications should stay hidden</string>
+    <string name="appsec_hide_notif_apps_title">Hidden notification apps</string>
+    <string name="appsec_hide_notif_tap_remove">Tap to remove and allow notifications again</string>
+    <string name="appsec_hide_notif_already_added">That app is already on the list</string>
+    <string name="appsec_hide_notif_added">App added</string>
+    <string name="appsec_hide_notif_protected">Can\'t hide that app — it\'s required for system, browser, or assistant notifications</string>
     
     <!-- BLocation -->
     <string name="location_privacy_dashboard_title">Enhanced Location Privacy</string>
@@ -207,6 +296,44 @@
     
     <!-- Device Tweaks -->
     <string name="device_tweaks_title">Device Tweaks</string>
+
+    <!-- Usage Glow (edge awareness; complements Reef/Zenith) -->
+    <string name="usage_glow_title">Usage Glow</string>
+    <string name="usage_glow_summary">Soft edge glow for apps you want to use less (off by default)</string>
+    <string name="usage_glow_not_installed">Usage Glow is not installed</string>
+
+    <!-- Hardened device protection (A17-inspired; not Google Advanced Protection) -->
+    <string name="ap_category_title">Hardened protection</string>
+    <string name="ap_master_title">Hardened protection</string>
+    <string name="ap_master_summary_off">Off. Turn on to enable stricter lockout, USB, radio, and install protections</string>
+    <string name="ap_master_summary_on">On. Child switches below stay editable</string>
+    <string name="ap_device_tweaks_link_summary">Stricter lockout, USB, radio, install, and profile isolation</string>
+    <string name="ap_page_intro">Device-local hardening inspired by modern Android protection modes. Not Google Advanced Protection or GrapheneOS.</string>
+    <string name="ap_page_footer">Defaults to off on first boot; your choices are kept after that. Disabling 3G uses LTE-only where available and needs VoLTE for voice on many SIMs. Profile loopback sets a system flag for cross-user isolation; full localhost owner-match may need a later netd update.</string>
+    <string name="ap_section_lock_install">Lock screen &amp; installs</string>
+    <string name="ap_section_device">Device</string>
+    <string name="ap_section_radio">Cellular radio</string>
+    <string name="ap_section_isolation">Profile isolation</string>
+    <string name="ap_section_related">Related settings</string>
+    <string name="ap_more_security_summary">Encryption, credentials, and other system security options</string>
+    <string name="ap_strict_pin_title">Stricter PIN lockout</string>
+    <string name="ap_strict_pin_summary">Longer waits after failed unlock attempts (5→1 min, 8→5 min, 10→30 min, 15→24 h)</string>
+    <string name="ap_block_unknown_sources_title">Block unknown sources</string>
+    <string name="ap_block_unknown_sources_summary">Prevent installing apps from outside the Play Store / trusted sources</string>
+    <string name="ap_usb_data_locked_title">USB data off when locked</string>
+    <string name="ap_usb_data_locked_summary">Charge-only while the screen is locked (Lineage Trust)</string>
+    <string name="ap_auto_reboot_title">Auto reboot</string>
+    <string name="ap_auto_reboot_summary">Periodically reboot to force BFU; configure interval under Auto Reboot</string>
+    <string name="ap_disable_2g_title">Disable 2G</string>
+    <string name="ap_disable_2g_summary">Block legacy 2G radio access</string>
+    <string name="ap_disable_3g_title">Disable 3G</string>
+    <string name="ap_disable_3g_summary">Prefer LTE-only. Requires VoLTE for voice on many carriers</string>
+    <string name="ap_block_loopback_title">Block profile loopback</string>
+    <string name="ap_block_loopback_summary">Flag cross-user localhost isolation for system enforcement</string>
+
+    <!-- Force dark on Dark theme page -->
+    <string name="dark_force_dark_apps_title">Force dark for apps</string>
+    <string name="dark_force_dark_apps_summary">Override apps that do not support dark theme (may look imperfect)</string>
     
     <!-- System Application -->
     <string name="apps_dashboard_title">Apps</string>
@@ -267,6 +394,10 @@
     
     <string name="auto_reboot_interval_title">Reboot Interval</string>
     <string name="auto_reboot_interval_summary">How often to reboot the device</string>
+    <string name="auto_reboot_interval_10_min">Every 10 minutes</string>
+    <string name="auto_reboot_interval_1_hour">Every hour</string>
+    <string name="auto_reboot_interval_6_hours">Every 6 hours</string>
+    <string name="auto_reboot_interval_18_hours">Every 18 hours</string>
     <string name="auto_reboot_interval_hourly">Every hour</string>
     <string name="auto_reboot_interval_daily">Daily</string>
     <string name="auto_reboot_interval_every_2_days">Every 2 days</string>
@@ -285,6 +416,56 @@
     <string name="auto_reboot_time_picker_title">Select Reboot Time</string>
     
     <string name="auto_reboot_footer">Auto reboot helps maintain device security and performance by periodically restarting the system. The device will reboot even when the screen is off.</string>
+
+    <!-- Anti-forensic / Device hardening (honest) -->
+    <string name="anti_forensic_settings_title">Anti-forensic</string>
+    <string name="anti_forensic_settings_summary">Duress wipe, auto reboot, DNS and privacy controls</string>
+    <string name="anti_forensic_category_title">Anti-forensic</string>
+    <string name="anti_forensic_footer">Raises cost against a seized unlocked (AFU) device by forcing BFU via reboot and optional factory wipe. Not chip-off or bootloader-lab proof. No Quick Settings wipe tile.</string>
+
+    <string name="duress_pin_enabled_title">Duress PIN</string>
+    <string name="duress_pin_enabled_summary">Entering this PIN at the lock screen factory-resets the device</string>
+    <string name="duress_pin_set_title">Set duress PIN</string>
+    <string name="duress_pin_set_summary">Choose a PIN different from your screen lock (min 4 digits)</string>
+    <string name="duress_pin_set_dialog_title">Duress PIN</string>
+    <string name="duress_pin_set_hint">4–16 digits</string>
+    <string name="duress_pin_confirm_hint">Confirm PIN</string>
+    <string name="duress_pin_mismatch">PINs do not match</string>
+    <string name="duress_pin_too_short">PIN must be at least 4 digits</string>
+    <string name="duress_pin_not_digits">PIN must be digits only</string>
+    <string name="duress_pin_need_set">Set a duress PIN before enabling</string>
+    <string name="duress_pin_configured_summary">PIN configured</string>
+    <string name="duress_pin_not_configured_summary">Not configured</string>
+    <string name="duress_wipe_warning">Warning: the duress PIN permanently erases user data via factory reset. Test only on a disposable device.</string>
+
+    <string name="pin_scramble_title">Scramble lock-screen PIN</string>
+    <string name="pin_scramble_summary">Randomize keypad layout on the lock screen</string>
+
+    <string name="hardening_privacy_category_title">Network privacy</string>
+    <string name="private_dns_mode_title">Private DNS</string>
+    <string name="private_dns_mode_summary">Encrypt DNS lookups (AOSP Private DNS)</string>
+    <string name="private_dns_mode_off">Off</string>
+    <string name="private_dns_mode_opportunistic">Automatic</string>
+    <string name="private_dns_mode_provider">Specified DNS hostname</string>
+    <string name="private_dns_specifier_title">Private DNS hostname</string>
+    <string name="private_dns_specifier_summary">Hostname for DNS-over-TLS (e.g. dns.adguard.com)</string>
+    <string name="mac_randomization_title">Wi‑Fi MAC randomization</string>
+    <string name="mac_randomization_summary">Use a randomized MAC when connecting to Wi‑Fi</string>
+
+    <string name="telemetry_category_title">Telemetry packages</string>
+    <string name="telemetry_blocker_title">Disable known analytics packages</string>
+    <string name="telemetry_blocker_summary">Disables listed packages if installed; does not block modem or vendor blob telemetry</string>
+
+    <string name="keystore_status_title">Hardware keystore</string>
+    <string name="keystore_status_summary_unknown">Unable to probe Keystore</string>
+    <string name="keystore_status_hw">Hardware-backed keys available</string>
+    <string name="keystore_status_sw">Software Keystore only</string>
+
+    <string name="bmobile_usb_restrict_title">Restrict USB data</string>
+    <string name="bmobile_usb_restrict_summary">Limit USB data while locked (charge-only when supported)</string>
+    <string name="bmobile_usb_restrict_disabled">Always allow USB data</string>
+    <string name="bmobile_usb_restrict_when_locked">Allow USB data only when unlocked</string>
+    <string name="bmobile_usb_restrict_always">Deny USB data connections</string>
 
     <!-- Display -->
     <string name="display_rotation_title">Display rotation</string>

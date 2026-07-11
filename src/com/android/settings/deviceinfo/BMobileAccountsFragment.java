@@ -57,4 +57,3 @@ public class BMobileAccountsFragment extends BMobileUserInfoFragment {
         return (any != null && any.length > 0) ? any[0] : null;
     }
 }
-

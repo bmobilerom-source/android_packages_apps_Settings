@@ -33,7 +33,8 @@ public class LocationPrivacyFooterController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        // Hidden to declutter BLocation; preference retained in XML for restore.
+        return UNSUPPORTED_ON_DEVICE;
     }
 
     @Override

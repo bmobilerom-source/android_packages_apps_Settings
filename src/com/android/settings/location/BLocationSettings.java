@@ -24,8 +24,16 @@ import android.os.Bundle;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
+import com.bmobile.fragments.FindMyDevicePreferenceController;
+import com.bmobile.fragments.FmdSecureSettingsGrantController;
+import com.bmobile.fragments.LaunchPackagePreferenceController;
 import com.bmobile.fragments.MasterLockGate;
+import com.bmobile.fragments.SafeAlertTestPreferenceController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Fragment for enhanced location privacy and status settings.
@@ -56,13 +64,22 @@ public class BLocationSettings extends DashboardFragment {
         super.onAttach(context);
 
         use(LocationPrivacyIndicatorsController.class);
-        LocationPrecisionController precisionController = use(LocationPrecisionController.class);
-        LocationServiceStatusController statusController = use(LocationServiceStatusController.class);
+        use(LocationPrecisionController.class);
         use(LocationPrivacyFooterController.class);
-        use(MockLocationController.class);
-        use(MockLocationWarningController.class);
+    }
 
-        getSettingsLifecycle().addObserver(statusController);
+    @Override
+    protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        final List<AbstractPreferenceController> controllers = new ArrayList<>();
+        controllers.add(new FindMyDevicePreferenceController(context, "blocation_fmd_app"));
+        controllers.add(new FmdSecureSettingsGrantController(context,
+                "blocation_fmd_secure_settings"));
+        // Local NLP preference retained in XML but hidden from BLocation UI.
+        controllers.add(new LaunchPackagePreferenceController(context, "blocation_sunup",
+                "org.unifiedpush.distributor.sunup", R.string.sunup_app_not_installed));
+        controllers.add(new SafeAlertTestPreferenceController(context,
+                "blocation_safealert_settings"));
+        return controllers;
     }
 
     @Override

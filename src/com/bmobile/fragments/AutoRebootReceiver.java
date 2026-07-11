@@ -30,6 +30,10 @@ public class AutoRebootReceiver extends BroadcastReceiver {
         } else if (ACTION_CONFIG_CHANGED.equals(action)
                 || Intent.ACTION_BOOT_COMPLETED.equals(action)
                 || Intent.ACTION_USER_PRESENT.equals(action)) {
+            if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+                // First boot only: defaults off; later boots keep user choices.
+                AdvancedProtectionHelper.ensureFirstBootDefaults(context);
+            }
             scheduleAutoReboot(context);
         }
     }

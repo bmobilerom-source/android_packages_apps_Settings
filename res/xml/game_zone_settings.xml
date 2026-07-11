@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="game_zone_settings_screen"
+    android:title="@string/bmobile_game_zone_title">
+
+    <PreferenceCategory
+        android:title="@string/bmobile_game_zone_title"
+        android:order="-1000"
+        android:layout="@layout/settings_title_header_small" />
+
+    <!-- Controllers registered manually in GameZoneSettings -->
+    <SwitchPreference
+        android:key="game_zone_main_switch"
+        android:title="@string/bmobile_game_zone_enabled_title"
+        android:summary="@string/bmobile_game_zone_enabled_summary"
+        android:order="10"
+        settings:layout="@layout/system_warning_preference_card" />
+
+    <Preference
+        android:key="game_zone_reboot"
+        android:title="@string/bmobile_game_zone_reboot_title"
+        android:summary="@string/bmobile_game_zone_reboot_summary"
+        android:order="20"
+        settings:layout="@layout/system_features_preference_card" />
+
+</PreferenceScreen>

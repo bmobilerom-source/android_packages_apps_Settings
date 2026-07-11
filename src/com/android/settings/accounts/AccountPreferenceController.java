@@ -76,6 +76,7 @@ import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnPause;
 import com.android.settingslib.core.lifecycle.events.OnResume;
 import com.android.settingslib.search.SearchIndexableRaw;
+import com.bmobile.fragments.DavPreferenceController;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -89,11 +90,13 @@ public class AccountPreferenceController extends AbstractPreferenceController
     private static final String TAG = "AccountPrefController";
 
     private static final int ORDER_ACCOUNT_PROFILES = 101;
-    private static final int ORDER_LAST = 1002;
-    private static final int ORDER_NEXT_TO_LAST = 1001;
+    private static final int ORDER_LAST = 1003;
+    private static final int ORDER_NEXT_TO_LAST = 1002;
+    private static final int ORDER_DAV = 1001;
     private static final int ORDER_NEXT_TO_NEXT_TO_LAST = 1000;
 
     private static final String PREF_KEY_ADD_ACCOUNT = "add_account";
+    private static final String PREF_KEY_DAV = "dav";
     private static final String PREF_KEY_REMOVE_PROFILE = "remove_profile";
     private static final String PREF_KEY_WORK_PROFILE_SETTING = "work_profile_setting";
 
@@ -122,6 +125,10 @@ public class AccountPreferenceController extends AbstractPreferenceController
          * The preference that displays the add account button.
          */
         public RestrictedPreference addAccountPreference;
+        /**
+         * Opens DAVx⁵ — shown directly below Add account when installed.
+         */
+        public Preference davPreference;
         /**
          * The preference that displays the button to remove the managed profile
          */
@@ -420,6 +427,7 @@ public class AccountPreferenceController extends AbstractPreferenceController
                 profileData.addAccountPreference = newAddAccountPreference();
                 mHelper.enforceRestrictionOnPreference(profileData.addAccountPreference,
                         DISALLOW_MODIFY_ACCOUNTS, userInfo.id);
+                profileData.davPreference = newDavPreference();
             }
         }
         mProfiles.put(userInfo.id, profileData);
@@ -459,6 +467,24 @@ public class AccountPreferenceController extends AbstractPreferenceController
         preference.setIcon(R.drawable.ic_add_24dp);
         preference.setOnPreferenceClickListener(this);
         preference.setOrder(ORDER_NEXT_TO_NEXT_TO_LAST);
+        return preference;
+    }
+
+    private Preference newDavPreference() {
+        final DavPreferenceController davController =
+                new DavPreferenceController(mContext, PREF_KEY_DAV);
+        if (davController.getAvailabilityStatus()
+                != com.android.settings.core.BasePreferenceController.AVAILABLE) {
+            return null;
+        }
+        Preference preference = new Preference(mFragment.getPreferenceManager().getContext());
+        preference.setKey(PREF_KEY_DAV);
+        preference.setTitle(R.string.dav_title);
+        preference.setSummary(R.string.dav_summary);
+        preference.setOrder(ORDER_DAV);
+        preference.setLayoutResource(R.layout.system_features_preference_card);
+        preference.setOnPreferenceClickListener(
+                pref -> davController.handlePreferenceTreeClick(pref));
         return preference;
     }
 
@@ -556,6 +582,9 @@ public class AccountPreferenceController extends AbstractPreferenceController
             }
             if (profileData.addAccountPreference != null) {
                 profileData.preferenceGroup.addPreference(profileData.addAccountPreference);
+            }
+            if (profileData.davPreference != null) {
+                profileData.preferenceGroup.addPreference(profileData.davPreference);
             }
             for (String key : preferenceToRemove.keySet()) {
                 profileData.preferenceGroup.removePreference(
