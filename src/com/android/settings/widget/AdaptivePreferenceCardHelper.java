@@ -248,14 +248,22 @@ public final class AdaptivePreferenceCardHelper {
     private static void collectTargetLayouts(
             @NonNull PreferenceGroup group, @NonNull Map<Preference, Integer> targetLayouts) {
         final List<Preference> currentGroup = new ArrayList<>();
+        final List<Preference> warningGroup = new ArrayList<>();
         for (int i = 0; i < group.getPreferenceCount(); i++) {
             final Preference child = group.getPreference(i);
             if (child instanceof PreferenceCategory) {
                 flushGroupToMap(currentGroup, targetLayouts);
+                flushWarningGroupToMap(warningGroup, targetLayouts);
                 collectTargetLayouts((PreferenceCategory) child, targetLayouts);
+            } else if (isSystemWarningCard(child)) {
+                // Contiguous system warning cards stack into one visual group.
+                flushGroupToMap(currentGroup, targetLayouts);
+                warningGroup.add(child);
             } else if (isCardGroupSeparator(child)) {
                 flushGroupToMap(currentGroup, targetLayouts);
+                flushWarningGroupToMap(warningGroup, targetLayouts);
             } else if (isCardCandidate(child)) {
+                flushWarningGroupToMap(warningGroup, targetLayouts);
                 if (!currentGroup.isEmpty()) {
                     final CardLayoutKind incomingKind = getCardLayoutKind(child);
                     final CardLayoutKind lastKind = getCardLayoutKind(
@@ -267,9 +275,11 @@ public final class AdaptivePreferenceCardHelper {
                 currentGroup.add(child);
             } else {
                 flushGroupToMap(currentGroup, targetLayouts);
+                flushWarningGroupToMap(warningGroup, targetLayouts);
             }
         }
         flushGroupToMap(currentGroup, targetLayouts);
+        flushWarningGroupToMap(warningGroup, targetLayouts);
     }
 
     private static void flushGroupToMap(
@@ -279,6 +289,18 @@ public final class AdaptivePreferenceCardHelper {
         for (int i = 0; i < size; i++) {
             final Preference pref = cards.get(i);
             targetLayouts.put(pref, resolveLayout(getCardLayoutKind(pref), i, size));
+        }
+        cards.clear();
+    }
+
+    /** Assigns top / middle / bottom system-warning layouts to contiguous warning cards. */
+    private static void flushWarningGroupToMap(
+            @NonNull List<Preference> cards, @NonNull Map<Preference, Integer> targetLayouts) {
+        cards.removeIf(pref -> pref == null || !pref.isVisible());
+        final int size = cards.size();
+        for (int i = 0; i < size; i++) {
+            final Preference pref = cards.get(i);
+            targetLayouts.put(pref, resolveWarningLayout(isSystemWarningComposeCard(pref), i, size));
         }
         cards.clear();
     }
@@ -334,6 +356,10 @@ public final class AdaptivePreferenceCardHelper {
 
     /** Preferences that own bespoke layouts must never receive dynamic card layouts. */
     private static boolean shouldAllowDynamicLayout(@NonNull Preference preference) {
+        // Contiguous system-warning cards may be reassigned top/middle/bottom variants.
+        if (isSystemWarningCard(preference)) {
+            return true;
+        }
         return !(preference instanceof GroupSectionDividerMixin
                 || preference instanceof MainSwitchPreference
                 || preference instanceof SettingsMainSwitchPreference
@@ -381,7 +407,11 @@ public final class AdaptivePreferenceCardHelper {
             if (child.getExtras().getBoolean(EXTRA_DYNAMIC_ADAPTIVE_CARD, false)
                     && !targetLayouts.containsKey(child)) {
                 child.getExtras().remove(EXTRA_DYNAMIC_ADAPTIVE_CARD);
-                if (shouldAllowDynamicLayout(child)) {
+                if (isSystemWarningCard(child)) {
+                    child.setLayoutResource(isSystemWarningComposeCard(child)
+                            ? R.layout.system_warning_preference_compose_card
+                            : R.layout.system_warning_preference_card);
+                } else if (shouldAllowDynamicLayout(child)) {
                     child.setLayoutResource(DEFAULT_LAYOUT);
                 }
                 changed = true;
@@ -432,11 +462,17 @@ public final class AdaptivePreferenceCardHelper {
         }
         final Map<Preference, Integer> targetLayouts = new HashMap<>();
         final List<Preference> group = new ArrayList<>();
+        final List<Preference> warningGroup = new ArrayList<>();
         for (int i = 0; i < category.getPreferenceCount(); i++) {
             final Preference child = category.getPreference(i);
-            if (isCardGroupSeparator(child)) {
+            if (isSystemWarningCard(child)) {
                 flushGroupToMap(group, targetLayouts);
+                warningGroup.add(child);
+            } else if (isCardGroupSeparator(child)) {
+                flushGroupToMap(group, targetLayouts);
+                flushWarningGroupToMap(warningGroup, targetLayouts);
             } else if (isCardCandidate(child)) {
+                flushWarningGroupToMap(warningGroup, targetLayouts);
                 if (!group.isEmpty()) {
                     final CardLayoutKind incomingKind = getCardLayoutKind(child);
                     final CardLayoutKind lastKind = getCardLayoutKind(
@@ -448,9 +484,11 @@ public final class AdaptivePreferenceCardHelper {
                 group.add(child);
             } else {
                 flushGroupToMap(group, targetLayouts);
+                flushWarningGroupToMap(warningGroup, targetLayouts);
             }
         }
         flushGroupToMap(group, targetLayouts);
+        flushWarningGroupToMap(warningGroup, targetLayouts);
         boolean changed = false;
         for (Map.Entry<Preference, Integer> entry : targetLayouts.entrySet()) {
             changed |= assignDynamicLayout(entry.getKey(), entry.getValue());
@@ -499,6 +537,22 @@ public final class AdaptivePreferenceCardHelper {
                 if (bottom) return R.layout.adaptive_preference_card_bottom;
                 return R.layout.adaptive_preference_card_middle;
         }
+    }
+
+    private static int resolveWarningLayout(boolean compose, int index, int size) {
+        final boolean single = size == 1;
+        final boolean top = index == 0;
+        final boolean bottom = index == size - 1;
+        if (compose) {
+            if (single) return R.layout.system_warning_preference_compose_card;
+            if (top) return R.layout.system_warning_preference_compose_card_top;
+            if (bottom) return R.layout.system_warning_preference_compose_card_bottom;
+            return R.layout.system_warning_preference_compose_card_middle;
+        }
+        if (single) return R.layout.system_warning_preference_card;
+        if (top) return R.layout.system_warning_preference_card_top;
+        if (bottom) return R.layout.system_warning_preference_card_bottom;
+        return R.layout.system_warning_preference_card_middle;
     }
 
     /** True when this preference uses a grouped adaptive card layout. */
@@ -781,9 +835,53 @@ public final class AdaptivePreferenceCardHelper {
         return preference.getClass().getName().contains("SwitchPreference");
     }
 
-    /** XML-declared adaptive cards or system warning / feature / help / advice cards. */
+    /**
+     * XML-declared adaptive cards or non-warning system cards (features / help / advice / AI).
+     * Contiguous {@code system_warning_*} cards are grouped separately — see
+     * {@link #flushWarningGroupToMap}.
+     */
     private static boolean isCardGroupSeparator(@Nullable Preference preference) {
+        if (preference == null) {
+            return false;
+        }
+        if (isSystemWarningCard(preference)) {
+            return false;
+        }
         return hasExplicitAdaptiveCardLayout(preference) || hasSystemCardLayout(preference);
+    }
+
+    private static boolean isSystemWarningCard(@Nullable Preference preference) {
+        if (preference == null) {
+            return false;
+        }
+        final int layout = preference.getLayoutResource();
+        if (layout == 0 || layout == DEFAULT_LAYOUT) {
+            return false;
+        }
+        try {
+            final String layoutName = preference.getContext().getResources()
+                    .getResourceEntryName(layout);
+            return layoutName.startsWith("system_warning_preference");
+        } catch (Resources.NotFoundException e) {
+            return false;
+        }
+    }
+
+    private static boolean isSystemWarningComposeCard(@NonNull Preference preference) {
+        if (preference instanceof ComposePreference) {
+            return true;
+        }
+        final int layout = preference.getLayoutResource();
+        if (layout == 0 || layout == DEFAULT_LAYOUT) {
+            return false;
+        }
+        try {
+            final String layoutName = preference.getContext().getResources()
+                    .getResourceEntryName(layout);
+            return layoutName.startsWith("system_warning_preference_compose");
+        } catch (Resources.NotFoundException e) {
+            return false;
+        }
     }
 
     private static boolean hasSystemCardLayout(@NonNull Preference preference) {
@@ -797,7 +895,10 @@ public final class AdaptivePreferenceCardHelper {
             return layoutName.startsWith("system_warning_preference")
                     || layoutName.startsWith("system_features_preference")
                     || layoutName.startsWith("system_help_preference")
-                    || layoutName.startsWith("system_advice_preference");
+                    || layoutName.startsWith("system_advice_preference")
+                    || layoutName.startsWith("system_ai_card")
+                    || layoutName.startsWith("system_ai_intro")
+                    || layoutName.startsWith("system_ai_hero");
         } catch (Resources.NotFoundException e) {
             return false;
         }

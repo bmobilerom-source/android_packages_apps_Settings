@@ -17,7 +17,14 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/nfc_quick_toggle_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="nfc_page_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/nfc"/>
 
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="toggle_nfc"
@@ -34,12 +41,14 @@
         android:key="nfc_secure_settings"
         android:title="@string/nfc_secure_settings_title"
         settings:controller="com.android.settings.nfc.SecureNfcPreferenceController"
-        android:summary="@string/nfc_secure_toggle_summary"/>
+        android:summary="@string/nfc_secure_toggle_summary"
+        settings:layout="@layout/adaptive_preference_card_top_switch"/>
 
     <Preference
         android:key="default_payment_app"
         android:title="@string/nfc_payment_settings_title"
         android:fragment="com.android.settings.nfc.PaymentSettings"
         settings:keywords="@string/keywords_default_payment_app"
+        settings:layout="@layout/adaptive_preference_card_bottom"
         settings:controller="com.android.settings.applications.specialaccess.DefaultPaymentSettingsPreferenceController"/>
 </PreferenceScreen>

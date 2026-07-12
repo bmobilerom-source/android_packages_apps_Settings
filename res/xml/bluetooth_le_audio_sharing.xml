@@ -17,7 +17,14 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/audio_sharing_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="audio_sharing_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/bluetooth_connection"/>
 
     <com.android.settingslib.widget.TopIntroPreference
         android:key="audio_sharing_top_intro"
@@ -30,17 +37,17 @@
         settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingDeviceVolumeGroupController" />
 
     <Preference
-        android:icon="@drawable/ic_audio_calls_and_alarms"
         android:key="calls_and_alarms"
         android:summary=""
         android:title="@string/audio_sharing_call_audio_title"
+        settings:layout="@layout/adaptive_preference_card_top"
         settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingCallAudioPreferenceController" />
 
     <Preference
-        android:icon="@drawable/ic_audio_play_sample"
         android:key="audio_sharing_play_sound"
         android:summary="@string/audio_sharing_test_sound_description"
         android:title="@string/audio_sharing_test_sound_title"
+        settings:layout="@layout/adaptive_preference_card_bottom"
         settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingPlaySoundPreferenceController" />
 
     <PreferenceCategory
@@ -73,9 +80,9 @@
 
         <Preference
             android:fragment="com.android.settings.connecteddevice.audiosharing.audiostreams.AudioStreamsDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
             android:key="audio_streams_settings"
-            android:title="@string/audio_streams_main_page_title" />
+            android:title="@string/audio_streams_main_page_title"
+            settings:layout="@layout/adaptive_preference_card" />
 
     </PreferenceCategory>
 </PreferenceScreen>

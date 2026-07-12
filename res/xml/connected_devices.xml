@@ -39,12 +39,11 @@
         settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingDevicePreferenceController">
         <Preference
             android:fragment="com.android.settings.connecteddevice.audiosharing.AudioSharingDashboardFragment"
-            android:icon="@drawable/ic_bt_le_audio_sharing"
             android:key="connected_device_audio_sharing_settings"
             android:order="100"
             android:title="@string/audio_sharing_title"
-            settings:searchable="false" 
-        settings:layout="@layout/adaptive_preference_card" />
+            settings:searchable="false"
+            settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -59,10 +58,10 @@
 
     <com.android.settingslib.RestrictedPreference
         android:fragment="com.android.settings.bluetooth.BluetoothPairingDetail"
-        android:icon="@drawable/ic_add_24dp"
         android:key="add_bt_devices"
         android:summary="@string/connected_device_add_device_summary"
         android:title="@string/bluetooth_pairing_pref_title"
+        settings:layout="@layout/adaptive_preference_card"
         settings:controller="com.android.settings.connecteddevice.AddDevicePreferenceController"
         settings:keywords="@string/keywords_add_bt_device"
         settings:useAdminDisabledSummary="true"
@@ -75,12 +74,11 @@
 
         <Preference
             android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
             android:key="previously_connected_devices_see_all"
             android:order="10"
             android:title="@string/previous_connected_see_all"
-            settings:searchable="false" 
-        settings:layout="@layout/adaptive_preference_card" />
+            settings:searchable="false"
+            settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -92,12 +90,11 @@
         <Preference
             android:fragment=
                 "com.android.settings.connecteddevice.fastpair.FastPairDeviceDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
             android:key="fast_pair_devices_see_all"
             android:order="10"
             android:title="@string/connected_device_fast_pair_device_see_all"
-            settings:searchable="false" 
-        settings:layout="@layout/adaptive_preference_card" />
+            settings:searchable="false"
+            settings:layout="@layout/adaptive_preference_card" />
     </PreferenceCategory>
 
     <Preference

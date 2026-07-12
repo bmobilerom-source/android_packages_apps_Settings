@@ -17,8 +17,15 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/print_settings"
     settings:keywords="@string/keywords_printing">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="print_settings_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/printing"/>
 
     <PreferenceCategory
         android:key="print_jobs_category"

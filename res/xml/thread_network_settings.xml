@@ -17,7 +17,14 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/thread_network_settings_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="thread_network_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/networking"/>
 
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="toggle_thread_network"

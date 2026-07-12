@@ -37,8 +37,8 @@
         <Preference
             android:key="recent_location_access_see_all_button"
             android:title="@string/location_recent_location_access_see_all"
-            android:icon="@drawable/ic_chevron_right_24dp"
             android:fragment="com.android.settings.location.RecentLocationAccessSeeAllFragment"
+            settings:layout="@layout/adaptive_preference_card"
             settings:controller="com.android.settings.location.RecentLocationAccessSeeAllButtonPreferenceController"
             settings:searchable="false" />
     </PreferenceCategory>
@@ -75,12 +75,14 @@
         <Preference
             android:key="app_level_permissions"
             android:title="@string/location_app_level_permissions"
+            settings:layout="@layout/adaptive_preference_card_middle"
             settings:controller="com.android.settings.location.AppLocationPermissionPreferenceController" />
 
         <Preference
             android:fragment="com.android.settings.location.LocationServices"
             android:key="location_services"
             android:title="@string/location_services_preference_title"
+            settings:layout="@layout/adaptive_preference_card_bottom"
             settings:controller="com.android.settings.location.LocationServicesPreferenceController" />
 
     </PreferenceCategory>

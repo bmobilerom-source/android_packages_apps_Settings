@@ -76,7 +76,7 @@
     <com.android.settingslib.RestrictedPreference
         android:key="factory_reset"
         android:title="@string/main_clear_title"
-        android:order="90"
+        android:order="60"
         settings:layout="@layout/system_warning_preference_card"
         settings:keywords="@string/keywords_factory_data_reset"
         settings:userRestriction="no_factory_reset"
@@ -87,7 +87,7 @@
     <Preference
         android:key="factory_reset_demo_user"
         android:title="@string/main_clear_title"
-        android:order="91"
+        android:order="61"
         settings:layout="@layout/system_warning_preference_card"
         settings:keywords="@string/keywords_factory_data_reset"
         settings:controller="com.android.settings.system.FactoryResetDemoUserPreferenceController"

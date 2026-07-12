@@ -18,7 +18,14 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/connected_device_previously_associated_fast_pair_device_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="fast_pair_devices_illustration"
+        android:order="-1001"
+        settings:searchable="false"
+        app:lottie_rawRes="@raw/bluetooth"/>
 
     <PreferenceCategory
         android:key="fast_pair_device_list"
