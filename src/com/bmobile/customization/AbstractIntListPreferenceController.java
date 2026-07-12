@@ -49,7 +49,9 @@ public abstract class AbstractIntListPreferenceController extends BasePreference
         }
         try {
             int value = Integer.parseInt(String.valueOf(newValue));
-            writeInt(value);
+            if (!writeInt(value)) {
+                return false;
+            }
             ListPreference list = (ListPreference) preference;
             list.setValue(String.valueOf(value));
             CharSequence summary = list.getEntry();
@@ -70,12 +72,20 @@ public abstract class AbstractIntListPreferenceController extends BasePreference
         return Settings.System.getInt(resolver, getSettingKey(), defaultValue);
     }
 
-    private void writeInt(int value) {
+    private boolean writeInt(int value) {
         ContentResolver resolver = mContext.getContentResolver();
-        if (isSecure()) {
-            Settings.Secure.putInt(resolver, getSettingKey(), value);
-        } else {
-            Settings.System.putInt(resolver, getSettingKey(), value);
+        try {
+            if (isSecure()) {
+                return Settings.Secure.putInt(resolver, getSettingKey(), value);
+            }
+            return Settings.System.putInt(resolver, getSettingKey(), value);
+        } catch (SecurityException | IllegalArgumentException e) {
+            android.util.Log.w("IntListPrefCtrl",
+                    "Settings write blocked for " + getSettingKey() + ": " + e.getMessage());
+            return false;
+        } catch (RuntimeException e) {
+            android.util.Log.w("IntListPrefCtrl", "Settings write failed for " + getSettingKey(), e);
+            return false;
         }
     }
 }

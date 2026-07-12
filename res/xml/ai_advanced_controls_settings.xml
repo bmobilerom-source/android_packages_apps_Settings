@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/ai_controls_title">
+
+    <SwitchPreferenceCompat
+        android:key="ai_advanced_mini_rag"
+        android:title="@string/ai_advanced_mini_rag_title"
+        android:summary="@string/ai_advanced_mini_rag_summary"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.AiAdvancedMiniRagController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="ai_advanced_semantic_toggle"
+        android:title="@string/ai_advanced_semantic_title"
+        android:summary="@string/ai_advanced_semantic_summary"
+        android:order="20"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.AiAdvancedSemanticToggleController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+</PreferenceScreen>

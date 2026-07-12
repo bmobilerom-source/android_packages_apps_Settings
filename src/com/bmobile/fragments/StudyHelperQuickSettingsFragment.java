@@ -6,18 +6,15 @@
 package com.bmobile.fragments;
 
 import android.content.Context;
-import android.provider.Settings;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
-import com.android.settings.dashboard.DashboardFragment;
 import com.android.settingslib.core.AbstractPreferenceController;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Quick Study Helper controls — System grid entry (enable, style, chat, erase). */
-public class StudyHelperQuickSettingsFragment extends DashboardFragment {
+public class StudyHelperQuickSettingsFragment extends SystemAiDashboardFragment {
 
     private static final String TAG = "StudyHelperQuick";
 
@@ -40,25 +37,6 @@ public class StudyHelperQuickSettingsFragment extends DashboardFragment {
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
         controllers.add(new StudyHelperQuickEnableController(context, "study_helper_enable"));
-        controllers.add(new StudyHelperLauncherStyleController(context, "study_helper_launcher_style"));
-        controllers.add(new StudyHelperEraseController(context, "study_helper_erase"));
         return controllers;
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        maybeSyncOverlay();
-    }
-
-    private void maybeSyncOverlay() {
-        if (!StudyHelperPreferenceController.isInstalled(getContext())) {
-            return;
-        }
-        final boolean enabled = Settings.System.getInt(getContext().getContentResolver(),
-                StudyHelperSettings.KEY_ENABLED, 0) == 1;
-        if (enabled && StudyHelperTutorBridge.canTutorDrawOverlays(getContext())) {
-            StudyHelperTutorBridge.syncOverlay(getContext());
-        }
     }
 }

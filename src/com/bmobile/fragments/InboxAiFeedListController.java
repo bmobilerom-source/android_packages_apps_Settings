@@ -107,15 +107,76 @@ public class InboxAiFeedListController extends BasePreferenceController {
             return super.handlePreferenceTreeClick(preference);
         }
         if (mExpandedIds.contains(id)) {
-            mExpandedIds.remove(id);
-        } else {
-            mExpandedIds.add(id);
+            showFeedActions(preference, id);
+            return true;
         }
+        mExpandedIds.add(id);
         FeedRow row = mRows.get(id);
         if (row != null) {
-            applyRow(preference, row, mExpandedIds.contains(id));
+            applyRow(preference, row, true);
         }
         return true;
+    }
+
+    private void showFeedActions(Preference preference, long id) {
+        final CharSequence[] items = new CharSequence[] {
+                mContext.getString(R.string.inbox_ai_feed_action_open),
+                mContext.getString(R.string.inbox_ai_feed_action_remind),
+                mContext.getString(R.string.inbox_ai_feed_action_done),
+                mContext.getString(R.string.inbox_ai_feed_action_save),
+                mContext.getString(R.string.inbox_ai_feed_action_show),
+                mContext.getString(R.string.inbox_ai_feed_action_collapse),
+        };
+        new android.app.AlertDialog.Builder(mContext)
+                .setTitle(R.string.inbox_ai_feed_actions_title)
+                .setItems(items, (dialog, which) -> {
+                    switch (which) {
+                        case 0:
+                            callFeedAction(id, "open");
+                            break;
+                        case 1:
+                            callFeedAction(id, "remind");
+                            break;
+                        case 2:
+                            callFeedAction(id, "done");
+                            if (mScreen != null) {
+                                rebuildFeed(mScreen);
+                            }
+                            break;
+                        case 3:
+                            callFeedAction(id, "save");
+                            if (mScreen != null) {
+                                rebuildFeed(mScreen);
+                            }
+                            break;
+                        case 4:
+                            callFeedAction(id, "show");
+                            break;
+                        case 5:
+                            mExpandedIds.remove(id);
+                            FeedRow row = mRows.get(id);
+                            if (row != null) {
+                                applyRow(preference, row, false);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void callFeedAction(long id, String action) {
+        android.os.Bundle extras = new android.os.Bundle();
+        extras.putLong("id", id);
+        extras.putString("action", action);
+        try {
+            mContext.getContentResolver().call(
+                    Uri.parse("content://com.bmobile.inboxai.feed/messages"),
+                    "message_action", null, extras);
+        } catch (Exception ignored) {
+        }
     }
 
     public void rebuildFeed(PreferenceScreen screen) {
@@ -175,10 +236,17 @@ public class InboxAiFeedListController extends BasePreferenceController {
 
     private static String buildTitle(FeedRow row, boolean expanded) {
         String chevron = expanded ? "▲ " : "▼ ";
-        return chevron + row.titleLine;
+        String line = row.titleLine;
+        if (row.threadCount > 1) {
+            line = row.who + " · " + row.threadCount + " messages · " + row.timeLabel;
+        }
+        return chevron + line;
     }
 
     private String buildSummary(FeedRow row, boolean expanded) {
+        if (!expanded && row.threadCount > 1) {
+            return row.summary;
+        }
         if (!expanded) {
             return row.summary;
         }
@@ -187,6 +255,7 @@ public class InboxAiFeedListController extends BasePreferenceController {
             sb.append("\n\n").append(mContext.getString(R.string.inbox_ai_feed_original))
                     .append(' ').append(row.rawBody);
         }
+        sb.append("\n\n").append(mContext.getString(R.string.inbox_ai_feed_tap_actions_hint));
         return sb.toString();
     }
 
@@ -215,12 +284,19 @@ public class InboxAiFeedListController extends BasePreferenceController {
         final String summary;
         final String rawBody;
         final String titleLine;
+        final String who;
+        final String timeLabel;
+        final int threadCount;
 
-        FeedRow(long id, String summary, String rawBody, String titleLine) {
+        FeedRow(long id, String summary, String rawBody, String titleLine, String who,
+                String timeLabel, int threadCount) {
             this.id = id;
             this.summary = summary != null ? summary : "";
             this.rawBody = rawBody != null ? rawBody : "";
             this.titleLine = titleLine;
+            this.who = who;
+            this.timeLabel = timeLabel;
+            this.threadCount = threadCount;
         }
 
         static FeedRow fromCursor(Cursor c, DateFormat timeFmt) {
@@ -239,11 +315,21 @@ public class InboxAiFeedListController extends BasePreferenceController {
             String who = !TextUtils.isEmpty(sender) ? sender
                     : !TextUtils.isEmpty(title) ? title : "Unknown";
             String time = timeFmt.format(new Date(timestamp));
+            int threadCount = 1;
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("(.+) \\((\\d+)\\): ").matcher(summary != null ? summary : "");
+            if (m.find()) {
+                try {
+                    threadCount = Integer.parseInt(m.group(2));
+                    who = m.group(1);
+                } catch (NumberFormatException ignored) {
+                }
+            }
             String prefix = saved ? "★ " : "";
             String titleLine = TextUtils.isEmpty(source)
                     ? prefix + who + " · " + time
                     : prefix + who + " · " + source + " · " + time;
-            return new FeedRow(id, summary, rawBody, titleLine);
+            return new FeedRow(id, summary, rawBody, titleLine, who, time, threadCount);
         }
     }
 }

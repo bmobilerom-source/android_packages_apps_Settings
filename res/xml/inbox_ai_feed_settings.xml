@@ -10,14 +10,14 @@
         android:summary="@string/inbox_ai_feed_view_summary"
         android:entries="@array/inbox_ai_feed_view_entries"
         android:entryValues="@array/inbox_ai_feed_view_values"
-        android:order="-10"
-        settings:layout="@layout/adaptive_preference_card_top"
+        android:order="0"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiFeedViewController" />
 
     <PreferenceCategory
         android:key="inbox_ai_feed_items"
         android:title="@string/inbox_ai_feed_list_title"
-        android:order="0"
+        android:order="1"
         settings:searchable="false" />
 
 </PreferenceScreen>

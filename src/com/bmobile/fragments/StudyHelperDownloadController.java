@@ -59,17 +59,27 @@ public class StudyHelperDownloadController extends BasePreferenceController {
         }
         int studyMode = Settings.System.getInt(mContext.getContentResolver(),
                 StudyHelperSettings.KEY_STUDY_MODE, StudyHelperSettings.DEFAULT_STUDY_MODE);
+        // Fresh status resyncs disk → installed_modes_mask (never trust stale Settings alone).
         StudyHelperTutorBridge.TutorStatus status = StudyHelperTutorBridge.readStatus(mContext);
         int downloadMode = resolveDownloadMode(studyMode, status.installedModesMask);
         if (downloadMode == StudyHelperSettings.MODE_NONE) {
+            // Auto only: every required Auto tier is already present.
             Toast.makeText(mContext, R.string.study_helper_download_already_ready, Toast.LENGTH_SHORT)
                     .show();
             return true;
         }
-        if (status.modelReady && studyMode != StudyHelperSettings.MODE_AUTO
-                && status.modelMode == studyMode) {
+        // Only the *target* catalog bit counts — another installed tier must not block this mode.
+        if (StudyHelperSettings.isModeBitSet(status.installedModesMask, downloadMode)) {
             Toast.makeText(mContext, R.string.study_helper_download_already_ready, Toast.LENGTH_SHORT)
                     .show();
+            return true;
+        }
+        // Corrupt / orphan bytes — clear by starting a fresh download of the target mode.
+        if (status.modelBytes > 0 && status.installedModesMask == 0) {
+            StudyHelperTutorBridge.startDownload(mContext, downloadMode);
+            Toast.makeText(mContext, R.string.study_helper_download_corrupt, Toast.LENGTH_LONG)
+                    .show();
+            refreshSummary();
             return true;
         }
         StudyHelperTutorBridge.startDownload(mContext, downloadMode);
@@ -93,8 +103,13 @@ public class StudyHelperDownloadController extends BasePreferenceController {
 
         if (status.downloadState == 1) {
             pref.setEnabled(false);
-            pref.setSummary(mContext.getString(
-                    R.string.study_helper_download_progress, status.downloadProgress));
+            if (status.downloadProgress > 0 && status.downloadProgress < 100) {
+                pref.setSummary(mContext.getString(
+                        R.string.study_helper_download_resuming, status.downloadProgress));
+            } else {
+                pref.setSummary(mContext.getString(
+                        R.string.study_helper_download_progress, status.downloadProgress));
+            }
             return;
         }
         pref.setEnabled(true);
@@ -103,18 +118,6 @@ public class StudyHelperDownloadController extends BasePreferenceController {
                 && !status.downloadError.isEmpty()) {
             pref.setSummary(mContext.getString(
                     R.string.study_helper_download_failed_detail, status.downloadError));
-            return;
-        }
-
-        if (status.modelBytes > 0 && status.installedModesMask == 0) {
-            pref.setSummary(mContext.getString(R.string.study_helper_download_corrupt));
-            return;
-        }
-
-        if (status.modelBytes > 0 && !status.modelReady
-                && !StudyHelperSettings.isModeBitSet(status.installedModesMask, studyMode)
-                && studyMode != StudyHelperSettings.MODE_AUTO) {
-            pref.setSummary(mContext.getString(R.string.study_helper_download_corrupt));
             return;
         }
 
@@ -150,7 +153,8 @@ public class StudyHelperDownloadController extends BasePreferenceController {
             return;
         }
 
-        if (status.modelReady && status.modelMode == studyMode) {
+        if (StudyHelperSettings.isModeBitSet(status.installedModesMask, studyMode)
+                && status.modelReady) {
             pref.setSummary(mContext.getString(
                     R.string.study_helper_download_ready,
                     modeLabel,
@@ -158,14 +162,10 @@ public class StudyHelperDownloadController extends BasePreferenceController {
             return;
         }
 
-        if (status.modelBytes > 0 && status.installedModesMask == 0) {
+        // Truncated/partial file for this mode without a valid install bit.
+        if (status.modelBytes > 0
+                && !StudyHelperSettings.isModeBitSet(status.installedModesMask, studyMode)) {
             pref.setSummary(mContext.getString(R.string.study_helper_download_corrupt));
-            return;
-        }
-
-        if (StudyHelperSettings.isModeBitSet(status.installedModesMask, studyMode)) {
-            pref.setSummary(mContext.getString(
-                    R.string.study_helper_download_ready, modeLabel, ""));
             return;
         }
 
@@ -179,14 +179,46 @@ public class StudyHelperDownloadController extends BasePreferenceController {
         pref.setSummary(mContext.getString(R.string.study_helper_download_summary, modeLabel));
     }
 
-    private int resolveDownloadMode(int studyMode, int installedMask) {
+    public static void requestDownloadFromUi(Context context) {
+        if (!StudyHelperPreferenceController.isInstalled(context)) {
+            Toast.makeText(context, R.string.study_helper_not_installed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (StudyHelperTutorBridge.isDownloadInProgress(context)) {
+            Toast.makeText(context, R.string.study_helper_download_in_progress, Toast.LENGTH_SHORT)
+                    .show();
+            return;
+        }
+        int studyMode = Settings.System.getInt(context.getContentResolver(),
+                StudyHelperSettings.KEY_STUDY_MODE, StudyHelperSettings.DEFAULT_STUDY_MODE);
+        StudyHelperTutorBridge.TutorStatus status = StudyHelperTutorBridge.readStatus(context);
+        int downloadMode = resolveDownloadModeStatic(context, studyMode, status.installedModesMask);
+        if (downloadMode == StudyHelperSettings.MODE_NONE) {
+            Toast.makeText(context, R.string.study_helper_download_already_ready, Toast.LENGTH_SHORT)
+                    .show();
+            return;
+        }
+        if (StudyHelperSettings.isModeBitSet(status.installedModesMask, downloadMode)) {
+            Toast.makeText(context, R.string.study_helper_download_already_ready, Toast.LENGTH_SHORT)
+                    .show();
+            return;
+        }
+        StudyHelperTutorBridge.startDownload(context, downloadMode);
+        Toast.makeText(context, R.string.study_helper_download_started, Toast.LENGTH_SHORT).show();
+    }
+
+    private static int resolveDownloadModeStatic(Context context, int studyMode, int installedMask) {
         if (studyMode != StudyHelperSettings.MODE_AUTO) {
-            if (!StudyHelperDeviceProfile.isStudyModeSupported(mContext, studyMode)) {
+            if (!StudyHelperDeviceProfile.isStudyModeSupported(context, studyMode)) {
                 return StudyHelperSettings.MODE_SMART;
             }
             return studyMode;
         }
-        return StudyHelperDeviceProfile.resolveAutoDownloadMode(mContext, installedMask);
+        return StudyHelperDeviceProfile.resolveAutoDownloadMode(context, installedMask);
+    }
+
+    private int resolveDownloadMode(int studyMode, int installedMask) {
+        return resolveDownloadModeStatic(mContext, studyMode, installedMask);
     }
 
     private static int countOtherInstalledModes(int mask, int currentMode) {

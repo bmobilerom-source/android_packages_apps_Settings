@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SystemAi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/system_ai_primary</item>
+        <item name="colorPrimaryDark">@color/system_ai_toolbar_bg</item>
+        <item name="colorPrimaryVariant">@color/system_ai_primary_dark</item>
+        <item name="colorOnPrimary">@color/system_ai_on_primary</item>
+        <item name="colorAccent">@color/system_ai_accent</item>
+        <item name="colorSecondary">@color/system_ai_accent</item>
+        <item name="colorOnSecondary">@color/system_ai_on_primary</item>
+        <item name="colorSurface">@color/system_ai_card_surface</item>
+        <item name="colorOnSurface">@color/system_ai_text_on_surface</item>
+        <item name="android:colorBackground">@color/system_ai_page_bg</item>
+        <item name="android:statusBarColor">@color/system_ai_toolbar_bg</item>
+        <item name="android:navigationBarColor">@color/system_ai_toolbar_bg</item>
+        <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@drawable/system_ai_page_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:textColorPrimary">@color/system_ai_text_on_surface</item>
+        <item name="android:textColorSecondary">@color/system_ai_text_secondary</item>
+        <item name="android:textColorHint">@color/system_ai_text_disabled</item>
+        <item name="materialButtonStyle">@style/Widget.SystemAi.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.SystemAi.Card</item>
+        <item name="materialSwitchStyle">@style/Widget.SystemAi.Switch</item>
+        <item name="switchStyle">@style/Widget.SystemAi.SwitchCompat</item>
+    </style>
+
+    <style name="Widget.SystemAi.Toolbar" parent="Widget.MaterialComponents.Toolbar">
+        <item name="android:background">@color/system_ai_toolbar_bg</item>
+        <item name="titleTextColor">@color/system_ai_toolbar_fg</item>
+        <item name="navigationIconTint">@color/system_ai_toolbar_fg</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- Hub / theme default: AppCompat SwitchCompat — never Material3 overlays on SubSettings. -->
+    <style name="Widget.SystemAi.SwitchCompat" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:showText">false</item>
+        <item name="showText">false</item>
+        <item name="trackTint">@color/system_ai_switch_track</item>
+        <item name="thumbTint">@color/system_ai_switch_thumb</item>
+    </style>
+
+    <!-- Keep MaterialSwitch style only for rare explicit use; same tints, no theme overlay. -->
+    <style name="Widget.SystemAi.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:showText">false</item>
+        <item name="showText">false</item>
+        <item name="trackTint">@color/system_ai_switch_track</item>
+        <item name="thumbTint">@color/system_ai_switch_thumb</item>
+    </style>
+
+    <style name="Widget.SystemAi.Button" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/system_ai_on_primary</item>
+        <item name="backgroundTint">@color/system_ai_primary</item>
+    </style>
+
+    <style name="Widget.SystemAi.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="strokeColor">@color/system_ai_primary</item>
+        <item name="android:textColor">@color/system_ai_primary</item>
+    </style>
+
+    <style name="Widget.SystemAi.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/system_ai_primary</item>
+    </style>
+
+    <style name="Widget.SystemAi.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/system_ai_card_surface</item>
+    </style>
+
+    <style name="TextAppearance.SystemAi.Title" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/system_ai_text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.SystemAi.Subtitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">@color/system_ai_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.SystemAi.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">@color/system_ai_text_on_surface</item>
+    </style>
+
+    <style name="TextAppearance.SystemAi.StatValue" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textColor">@color/system_ai_text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.SystemAi.StatLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/system_ai_text_secondary</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+</resources>

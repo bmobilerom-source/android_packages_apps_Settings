@@ -6,7 +6,6 @@
 package com.bmobile.fragments;
 
 import android.content.Context;
-import android.provider.Settings;
 
 import androidx.preference.Preference;
 
@@ -53,10 +52,8 @@ public class StudyHelperOverlayPermissionController extends TogglePreferenceCont
         if (StudyHelperTutorBridge.canTutorDrawOverlays(mContext)) {
             preference.setSummary(mContext.getString(
                     R.string.study_helper_overlay_permission_granted));
-            if (Settings.System.getInt(mContext.getContentResolver(),
-                    StudyHelperSettings.KEY_ENABLED, 0) == 1) {
-                StudyHelperTutorBridge.syncOverlay(mContext);
-            }
+            // Do not startForegroundService from preference rebinds — that races and
+            // can FC Settings if the tutor process is slow/crashing during FGS start.
         } else {
             preference.setSummary(mContext.getString(
                     R.string.study_helper_overlay_permission_enable_hint));

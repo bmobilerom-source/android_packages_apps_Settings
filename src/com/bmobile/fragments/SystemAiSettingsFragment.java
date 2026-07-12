@@ -9,14 +9,13 @@ import android.content.Context;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
-import com.android.settings.dashboard.DashboardFragment;
 import com.android.settingslib.core.AbstractPreferenceController;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** System AI hub — Study Helper and Inbox AI entry points. */
-public class SystemAiSettingsFragment extends DashboardFragment {
+public class SystemAiSettingsFragment extends SystemAiDashboardFragment {
 
     private static final String TAG = "SystemAiSettings";
 

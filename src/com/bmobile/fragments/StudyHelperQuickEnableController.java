@@ -36,13 +36,18 @@ public class StudyHelperQuickEnableController extends TogglePreferenceController
 
     @Override
     public boolean setChecked(boolean isChecked) {
-        final boolean success = Settings.System.putInt(mContext.getContentResolver(),
-                StudyHelperSettings.KEY_ENABLED, isChecked ? 1 : 0);
-        if (success) {
-            notifyTutorApp();
-            refreshDependentPreferences();
+        try {
+            final boolean success = Settings.System.putInt(mContext.getContentResolver(),
+                    StudyHelperSettings.KEY_ENABLED, isChecked ? 1 : 0);
+            if (success) {
+                notifyTutorApp();
+                refreshDependentPreferences();
+            }
+            return success;
+        } catch (RuntimeException e) {
+            android.util.Log.w("StudyHelperQuickEn", "setChecked failed", e);
+            return false;
         }
-        return success;
     }
 
     @Override

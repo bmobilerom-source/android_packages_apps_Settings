@@ -61,7 +61,17 @@ public class InboxAiRetentionController extends AbstractIntListPreferenceControl
         }
         int days = Settings.System.getInt(mContext.getContentResolver(),
                 InboxAiSettings.KEY_RETENTION_DAYS, InboxAiSettings.DEFAULT_RETENTION_DAYS);
-        preference.setSummary(mContext.getString(
-                R.string.inbox_ai_retention_summary, days));
+        long lastErase = Settings.System.getLong(mContext.getContentResolver(),
+                InboxAiSettings.KEY_LAST_ERASE_MS, 0L);
+        if (lastErase > 0L) {
+            CharSequence when = android.text.format.DateUtils.getRelativeTimeSpanString(
+                    lastErase, System.currentTimeMillis(),
+                    android.text.format.DateUtils.MINUTE_IN_MILLIS);
+            preference.setSummary(mContext.getString(
+                    R.string.inbox_ai_retention_summary_with_erase, days, when));
+        } else {
+            preference.setSummary(mContext.getString(
+                    R.string.inbox_ai_retention_summary, days));
+        }
     }
 }

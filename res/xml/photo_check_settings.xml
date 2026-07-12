@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/photo_check_title">
+
+    <Preference
+        android:key="photo_check_open_app"
+        android:title="@string/photo_check_open_app_title_customer"
+        android:summary="@string/photo_check_open_app_summary_customer"
+        android:order="0"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.PhotoCheckOpenAppController" />
+
+</PreferenceScreen>

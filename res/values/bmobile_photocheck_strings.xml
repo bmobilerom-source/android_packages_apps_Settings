@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_check_title">Photo Check</string>
+    <string name="photo_check_summary">Offline gallery safety scan for families</string>
+    <string name="photo_check_summary_customer">Check gallery photos safely</string>
+    <string name="photo_check_intro_title">Photo Check</string>
+    <string name="photo_check_intro_summary">Scan gallery photos on this phone only. Stores text reports — never copies of pictures. Set up together with your child.</string>
+    <string name="photo_check_open_app_title">Open Photo Check</string>
+    <string name="photo_check_open_app_title_customer">Open Photo Check</string>
+    <string name="photo_check_open_app_summary">Home, scan, report, and app settings</string>
+    <string name="photo_check_open_app_summary_customer">Scan and review together</string>
+    <string name="photo_check_open_report_title">View safety report</string>
+    <string name="photo_check_open_report_summary">Text-only flagged items — review together</string>
+    <string name="photo_check_open_report_failed">Could not open the safety report</string>
+    <string name="keywords_photo_check">photo check gallery safety nude scan family</string>
+</resources>

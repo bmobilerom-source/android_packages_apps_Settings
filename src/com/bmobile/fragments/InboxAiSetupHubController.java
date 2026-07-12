@@ -64,16 +64,7 @@ public class InboxAiSetupHubController extends BasePreferenceController {
         if (pref == null) {
             return;
         }
-        int granted = 0;
-        if (InboxAiSystemToggleController.isNotificationListenerEnabled(mContext)) {
-            granted++;
-        }
-        if (InboxAiSmsPermissionController.hasSmsPermission(mContext)) {
-            granted++;
-        }
-        if (InboxAiBridge.canDrawOverlays(mContext)) {
-            granted++;
-        }
+        int granted = InboxAiPermissionHelper.countGranted(mContext);
         if (granted == 3) {
             pref.setSummary(mContext.getString(R.string.inbox_ai_setup_summary_ready));
         } else {

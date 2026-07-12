@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/ai_answer_packs_title">
+
+    <EditTextPreference
+        android:key="ai_answer_packs_base_url"
+        android:title="@string/ai_answer_packs_base_url_title"
+        android:summary="@string/ai_answer_packs_base_url_summary_empty"
+        android:dialogTitle="@string/ai_answer_packs_base_url_title"
+        android:inputType="textUri"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.AiAnswerPacksBaseUrlController" />
+
+    <Preference
+        android:key="ai_answer_packs_download_recommended"
+        android:title="@string/ai_answer_packs_download_recommended_title"
+        android:summary="@string/ai_answer_packs_download_recommended_summary"
+        android:order="20"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.AiAnswerPacksDownloadController" />
+
+    <PreferenceCategory
+        android:key="ai_answer_packs_list"
+        android:title="@string/ai_answer_packs_list_title"
+        android:order="30" />
+
+</PreferenceScreen>

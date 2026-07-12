@@ -7,6 +7,7 @@ package com.bmobile.fragments;
 
 import android.content.Context;
 import android.provider.Settings;
+import android.widget.Toast;
 
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -95,10 +96,13 @@ public class StudyHelperStudyModeController extends AbstractIntListPreferenceCon
         } catch (NumberFormatException ignored) {
         }
         final boolean changed = super.onPreferenceChange(preference, newValue);
-        if (changed) {
-            StudyHelperTutorBridge.notifySettingsChanged(mContext);
+        if (!changed) {
+            Toast.makeText(mContext, R.string.study_helper_study_mode_save_failed,
+                    Toast.LENGTH_SHORT).show();
+            return false;
         }
-        return changed;
+        StudyHelperTutorBridge.notifySettingsChanged(mContext);
+        return true;
     }
 
     private static String modeLabel(int mode) {
@@ -109,7 +113,7 @@ public class StudyHelperStudyModeController extends AbstractIntListPreferenceCon
         StudyHelperDeviceProfile.applyStudyModeEntries(mContext, list);
     }
 
-    /** Scholar/Historian on 4 GB → Auto; mid-tier models stay available. */
+    /** Hidden heavy modes on 4 GB → Tiny/Smart default. */
     private void migrateUnsupportedMode(ListPreference list) {
         int mode = Settings.System.getInt(mContext.getContentResolver(),
                 StudyHelperSettings.KEY_STUDY_MODE, StudyHelperSettings.DEFAULT_STUDY_MODE);

@@ -1,16 +1,13 @@
 /*
  * Copyright (C) 2026 BMobile
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
  */
 package com.bmobile.fragments;
 
 import android.content.Context;
-import android.content.Intent;
-import android.provider.Settings;
 
 import androidx.preference.Preference;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 public class InboxAiNotificationAccessController extends BasePreferenceController {
@@ -28,12 +25,14 @@ public class InboxAiNotificationAccessController extends BasePreferenceControlle
     @Override
     public void updateState(Preference preference) {
         super.updateState(preference);
-        if (InboxAiSystemToggleController.isNotificationListenerEnabled(mContext)) {
-            preference.setSummary(mContext.getString(
-                    com.android.settings.R.string.accessibility_feature_state_on));
+        if (preference == null) {
+            return;
+        }
+        preference.setEnabled(true);
+        if (InboxAiPermissionHelper.isNotificationListenerEnabled(mContext)) {
+            preference.setSummary(mContext.getString(R.string.inbox_ai_permission_granted));
         } else {
-            preference.setSummary(mContext.getString(
-                    com.android.settings.R.string.accessibility_feature_state_off));
+            preference.setSummary(mContext.getString(R.string.inbox_ai_notification_access_summary));
         }
     }
 
@@ -42,9 +41,7 @@ public class InboxAiNotificationAccessController extends BasePreferenceControlle
         if (!getPreferenceKey().equals(preference.getKey())) {
             return super.handlePreferenceTreeClick(preference);
         }
-        Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        mContext.startActivity(intent);
+        InboxAiPermissionHelper.openNotificationAccess(mContext);
         return true;
     }
 }

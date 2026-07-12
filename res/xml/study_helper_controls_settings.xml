@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/ai_controls_title">
+
+    <ListPreference
+        android:key="study_helper_study_mode"
+        android:title="@string/study_helper_study_mode_title"
+        android:summary="@string/study_helper_study_mode_summary"
+        android:entries="@array/study_helper_study_mode_entries"
+        android:entryValues="@array/study_helper_study_mode_values"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.StudyHelperStudyModeController" />
+
+    <ListPreference
+        android:key="study_helper_answer_profile"
+        android:title="@string/study_helper_answer_profile_title"
+        android:summary="@string/study_helper_answer_profile_summary"
+        android:entries="@array/study_helper_answer_profile_entries"
+        android:entryValues="@array/study_helper_answer_profile_values"
+        android:order="20"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.StudyHelperAnswerProfileController" />
+
+    <SwitchPreferenceCompat
+        android:key="study_helper_streaming"
+        android:title="@string/study_helper_streaming_title"
+        android:summary="@string/study_helper_streaming_summary"
+        android:order="25"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.StudyHelperStreamingController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <Preference
+        android:key="study_helper_import"
+        android:title="@string/study_helper_import_title"
+        android:summary="@string/study_helper_import_summary"
+        android:order="30"
+        settings:layout="@layout/system_ai_card_preference_help"
+        settings:controller="com.bmobile.fragments.StudyHelperImportController" />
+
+    <SwitchPreferenceCompat
+        android:key="study_helper_hard_offline"
+        android:title="@string/study_helper_hard_offline_title"
+        android:summary="@string/study_helper_hard_offline_summary"
+        android:order="40"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.StudyHelperHardOfflineController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+</PreferenceScreen>

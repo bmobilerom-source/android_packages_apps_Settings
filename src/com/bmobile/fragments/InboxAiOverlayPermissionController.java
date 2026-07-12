@@ -1,20 +1,17 @@
 /*
  * Copyright (C) 2026 BMobile
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
  */
 package com.bmobile.fragments;
 
 import android.content.Context;
-import android.provider.Settings;
 
 import androidx.preference.Preference;
 
 import com.android.settings.R;
-import com.android.settings.core.TogglePreferenceController;
+import com.android.settings.core.BasePreferenceController;
 
-/** Opens Inbox AI overlay permission screen (display over other apps). */
-public class InboxAiOverlayPermissionController extends TogglePreferenceController {
+/** Opens Inbox AI overlay permission (display over other apps). */
+public class InboxAiOverlayPermissionController extends BasePreferenceController {
 
     public InboxAiOverlayPermissionController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -27,40 +24,25 @@ public class InboxAiOverlayPermissionController extends TogglePreferenceControll
     }
 
     @Override
-    public boolean isChecked() {
-        return InboxAiBridge.canDrawOverlays(mContext);
-    }
-
-    @Override
-    public boolean setChecked(boolean isChecked) {
-        if (isChecked && !InboxAiBridge.canDrawOverlays(mContext)) {
-            InboxAiBridge.openOverlayPermissionSettings(mContext);
-            return false;
-        }
-        if (!isChecked && InboxAiBridge.canDrawOverlays(mContext)) {
-            InboxAiBridge.openOverlayPermissionSettings(mContext);
-            return true;
-        }
-        return isChecked();
-    }
-
-    @Override
     public void updateState(Preference preference) {
         super.updateState(preference);
         if (preference == null) {
             return;
         }
+        preference.setEnabled(true);
         if (InboxAiBridge.canDrawOverlays(mContext)) {
-            preference.setSummary(mContext.getString(
-                    R.string.inbox_ai_overlay_permission_granted));
+            preference.setSummary(mContext.getString(R.string.inbox_ai_overlay_permission_granted));
         } else {
-            preference.setSummary(mContext.getString(
-                    R.string.inbox_ai_overlay_permission_enable_hint));
+            preference.setSummary(mContext.getString(R.string.inbox_ai_overlay_permission_enable_hint));
         }
     }
 
     @Override
-    public int getSliceHighlightMenuRes() {
-        return 0;
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!getPreferenceKey().equals(preference.getKey())) {
+            return super.handlePreferenceTreeClick(preference);
+        }
+        InboxAiPermissionHelper.openOverlayPermission(mContext);
+        return true;
     }
 }

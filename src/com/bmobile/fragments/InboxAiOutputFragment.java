@@ -7,13 +7,13 @@ import android.content.Context;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
-import com.android.settings.dashboard.DashboardFragment;
+
 import com.android.settingslib.core.AbstractPreferenceController;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class InboxAiOutputFragment extends DashboardFragment {
+public class InboxAiOutputFragment extends SystemAiDashboardFragment {
     @Override
     public int getMetricsCategory() { return MetricsEvent.CUSTOM_SETTINGS; }
     @Override
@@ -25,11 +25,11 @@ public class InboxAiOutputFragment extends DashboardFragment {
         List<AbstractPreferenceController> c = new ArrayList<>();
         c.add(new InboxAiOutOverlayController(context, "inbox_ai_out_overlay"));
         c.add(new InboxAiOverlayUrgentOnlyController(context, "inbox_ai_overlay_urgent_only"));
-        c.add(new InboxAiDigestEnableController(context, "inbox_ai_digest_enabled"));
-        c.add(new InboxAiDigestMorningController(context, "inbox_ai_digest_morning"));
-        c.add(new InboxAiDigestEveningController(context, "inbox_ai_digest_evening"));
-        c.add(new InboxAiOutAodController(context, "inbox_ai_out_aod"));
         c.add(new InboxAiOutNotifController(context, "inbox_ai_out_notif"));
+        c.add(new InboxAiQuietHoursEnableController(context, "inbox_ai_quiet_hours_enabled"));
+        c.add(new InboxAiQuietHoursStartController(context, "inbox_ai_quiet_start"));
+        c.add(new InboxAiQuietHoursEndController(context, "inbox_ai_quiet_end"));
+        c.add(new InboxAiDigestEnableController(context, "inbox_ai_digest_enabled"));
         return c;
     }
 }

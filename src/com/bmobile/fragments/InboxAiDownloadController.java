@@ -60,16 +60,44 @@ public class InboxAiDownloadController extends BasePreferenceController {
         int modelMode = Settings.System.getInt(mContext.getContentResolver(),
                 InboxAiSettings.KEY_MODEL_MODE, InboxAiSettings.DEFAULT_MODEL_MODE);
         modelMode = InboxAiDeviceProfile.sanitizeModelMode(mContext, modelMode);
+        String modeLabel = InboxAiModeLabels.label(modelMode);
+        // Fresh status resyncs disk → mask (another tier / tutor share must not block this mode).
         InboxAiBridge.InboxStatus status = InboxAiBridge.readStatus(mContext);
-        if (status.modelReady && status.modelMode == modelMode) {
+        if (InboxAiSettings.isModeBitSet(status.installedModesMask, modelMode)
+                && status.modelReady
+                && status.modelMode == modelMode) {
             Toast.makeText(mContext, R.string.inbox_ai_download_already_ready, Toast.LENGTH_SHORT)
                     .show();
             return true;
         }
-        if (InboxAiSettings.isModeBitSet(status.installedModesMask, modelMode)) {
-            Toast.makeText(mContext, R.string.inbox_ai_download_already_ready, Toast.LENGTH_SHORT)
-                    .show();
-            return true;
+        if (StudyHelperTutorBridge.isTutorInstalled(mContext)) {
+            StudyHelperTutorBridge.TutorStatus tutor = StudyHelperTutorBridge.readStatus(mContext);
+            if (StudyHelperSettings.isModeBitSet(tutor.installedModesMask, modelMode)) {
+                InboxAiBridge.syncSharedModelFromTutor(mContext, modelMode);
+                Toast.makeText(mContext, R.string.inbox_ai_download_shared_sync, Toast.LENGTH_LONG)
+                        .show();
+                refreshSummary();
+                return true;
+            }
+            if (InboxAiBridge.isLowRamDevice(mContext) && modelMode == InboxAiSettings.MODE_TINY) {
+                StudyHelperTutorBridge.startDownload(mContext, StudyHelperSettings.MODE_TINY);
+                Toast.makeText(mContext, R.string.inbox_ai_download_shared_study_helper,
+                        Toast.LENGTH_LONG).show();
+                refreshSummary();
+                return true;
+            }
+        }
+        // Never block downloads — warn only. User may close apps before first load.
+        android.app.ActivityManager am = mContext.getSystemService(android.app.ActivityManager.class);
+        if (am != null) {
+            android.app.ActivityManager.MemoryInfo mem = new android.app.ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mem);
+            if (InboxAiModelSizes.exceedsAvailableRam(mem.availMem, modelMode)) {
+                Toast.makeText(mContext,
+                        mContext.getString(R.string.inbox_ai_download_low_memory,
+                                modeLabel, InboxAiModeLabels.label(InboxAiSettings.MODE_TINY)),
+                        Toast.LENGTH_LONG).show();
+            }
         }
         InboxAiBridge.startDownload(mContext, modelMode);
         Toast.makeText(mContext, R.string.inbox_ai_download_started, Toast.LENGTH_SHORT).show();
@@ -92,8 +120,13 @@ public class InboxAiDownloadController extends BasePreferenceController {
 
         if (status.downloadState == 1) {
             pref.setEnabled(false);
-            pref.setSummary(mContext.getString(
-                    R.string.inbox_ai_download_progress, status.downloadProgress));
+            if (status.downloadProgress > 0 && status.downloadProgress < 100) {
+                pref.setSummary(mContext.getString(
+                        R.string.inbox_ai_download_resuming, status.downloadProgress));
+            } else {
+                pref.setSummary(mContext.getString(
+                        R.string.inbox_ai_download_progress, status.downloadProgress));
+            }
             return;
         }
         pref.setEnabled(true);
@@ -110,7 +143,8 @@ public class InboxAiDownloadController extends BasePreferenceController {
             return;
         }
 
-        if (status.modelReady && status.modelMode == modelMode) {
+        if (InboxAiSettings.isModeBitSet(status.installedModesMask, modelMode)
+                && status.modelReady) {
             pref.setSummary(mContext.getString(
                     R.string.inbox_ai_download_ready,
                     modeLabel,
@@ -118,13 +152,30 @@ public class InboxAiDownloadController extends BasePreferenceController {
             return;
         }
 
-        if (InboxAiSettings.isModeBitSet(status.installedModesMask, modelMode)) {
-            pref.setSummary(mContext.getString(
-                    R.string.inbox_ai_download_ready, modeLabel, ""));
+        if (status.modelBytes > 0
+                && !InboxAiSettings.isModeBitSet(status.installedModesMask, modelMode)) {
+            pref.setSummary(mContext.getString(R.string.inbox_ai_download_corrupt));
             return;
         }
 
-        pref.setSummary(mContext.getString(R.string.inbox_ai_download_summary, modeLabel));
+        String base = mContext.getString(R.string.inbox_ai_download_summary, modeLabel);
+        android.app.ActivityManager am = mContext.getSystemService(android.app.ActivityManager.class);
+        if (am != null) {
+            android.app.ActivityManager.MemoryInfo mem = new android.app.ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mem);
+            if (InboxAiModelSizes.exceedsAvailableRam(mem.availMem, modelMode)) {
+                base = mContext.getString(R.string.inbox_ai_download_low_memory_hint,
+                        modeLabel, InboxAiModeLabels.label(InboxAiSettings.MODE_TINY));
+            }
+        }
+        pref.setSummary(buildDownloadSummary(base));
+    }
+
+    private String buildDownloadSummary(String base) {
+        if (StudyHelperTutorBridge.isTutorInstalled(mContext)) {
+            return base + "\n" + mContext.getString(R.string.inbox_ai_download_shared_hint);
+        }
+        return base;
     }
 
     private static String formatSize(long bytes) {

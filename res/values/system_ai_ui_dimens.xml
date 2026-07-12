@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="system_ai_lottie_height">140dp</dimen>
+    <dimen name="atomichub_lottie_height">140dp</dimen>
+    <dimen name="system_ai_card_padding">16dp</dimen>
+    <dimen name="system_ai_card_margin">16dp</dimen>
+    <dimen name="system_ai_card_radius">16dp</dimen>
+    <dimen name="system_ai_card_gap">10dp</dimen>
+    <dimen name="system_ai_content_bottom">24dp</dimen>
+</resources>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Study Helper hub: enable + one More CTA -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/study_helper_content_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/system_ai_page_bg"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/study_helper_toolbar"
+        style="@style/Widget.SystemAi.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/system_ai_toolbar_bg"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/system_ai_toolbar_fg"
+        app:title="@string/study_helper_title"
+        app:titleTextColor="@color/system_ai_toolbar_fg" />
+
+    <ScrollView
+        android:id="@+id/study_helper_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="@dimen/system_ai_content_bottom">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/system_ai_lottie_height"
+                android:layout_marginBottom="4dp"
+                android:contentDescription="@null"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/convo" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.SystemAi.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:layout_marginBottom="@dimen/system_ai_card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/system_ai_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/study_helper_intro_summary"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Subtitle"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/study_helper_enable_title"
+                                android:textAppearance="@style/TextAppearance.SystemAi.Body"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/study_helper_status_line"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.SystemAi.Subtitle"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/study_helper_enable_switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:thumbTint="@color/system_ai_switch_thumb"
+                            android:trackTint="@color/system_ai_switch_track" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/study_helper_btn_more"
+                style="@style/Widget.SystemAi.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:text="@string/study_helper_cta_more" />
+
+            <!-- Optional setup actions — shown only when needed -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/study_helper_btn_download"
+                style="@style/Widget.SystemAi.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                android:text="@string/study_helper_download_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/study_helper_btn_overlay"
+                style="@style/Widget.SystemAi.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:visibility="gone"
+                android:text="@string/study_helper_overlay_permission_title" />
+
+            <TextView
+                android:id="@+id/study_helper_stat_overlay"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/study_helper_stat_model"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

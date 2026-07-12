@@ -2,38 +2,16 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/study_helper_title">
-
-    <com.android.settingslib.widget.IllustrationPreference
-        android:key="study_helper_illustration"
-        android:order="-1001"
-        settings:searchable="false"
-        app:lottie_rawRes="@raw/convo" />
 
     <SwitchPreferenceCompat
         android:key="study_helper_enable"
         android:title="@string/study_helper_enable_title"
         android:summary="@string/study_helper_enable_summary"
         android:order="0"
-        settings:layout="@layout/adaptive_preference_card_top_switch"
-        settings:controller="com.bmobile.fragments.StudyHelperEnableController" />
-
-    <SwitchPreferenceCompat
-        android:key="study_helper_overlay_permission"
-        android:title="@string/study_helper_overlay_permission_title"
-        android:summary="@string/study_helper_overlay_permission_enable_hint"
-        android:order="5"
-        settings:layout="@layout/adaptive_preference_card_bottom_switch"
-        settings:controller="com.bmobile.fragments.StudyHelperOverlayPermissionController" />
-
-    <ListPreference
-        android:key="study_helper_launcher_style"
-        android:title="@string/study_helper_launcher_style_title"
-        android:entries="@array/study_helper_launcher_style_entries"
-        android:entryValues="@array/study_helper_launcher_style_values"
-        android:order="10"
-        settings:controller="com.bmobile.fragments.StudyHelperLauncherStyleController" />
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.StudyHelperQuickEnableController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
 
     <ListPreference
         android:key="study_helper_study_mode"
@@ -41,64 +19,56 @@
         android:summary="@string/study_helper_study_mode_summary"
         android:entries="@array/study_helper_study_mode_entries"
         android:entryValues="@array/study_helper_study_mode_values"
-        android:order="16"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.StudyHelperStudyModeController" />
 
-    <SwitchPreferenceCompat
-        android:key="study_helper_auto_mode_enable"
-        android:title="@string/study_helper_auto_mode_enable_title"
-        android:summary="@string/study_helper_auto_mode_enable_summary"
-        android:order="15"
-        settings:controller="com.bmobile.fragments.StudyHelperAutoModeEnableController" />
-
-    <ListPreference
-        android:key="study_helper_auto_llm"
-        android:title="@string/study_helper_auto_llm_title"
-        android:summary="@string/study_helper_auto_llm_summary_default"
-        android:order="16"
-        settings:controller="com.bmobile.fragments.StudyHelperAutoLlmController" />
-
-    <ListPreference
-        android:key="study_helper_auto_profile"
-        android:title="@string/study_helper_auto_profile_title"
-        android:entries="@array/study_helper_auto_profile_entries"
-        android:entryValues="@array/study_helper_auto_profile_values"
-        android:order="17"
-        settings:controller="com.bmobile.fragments.StudyHelperAutoProfileController" />
-
     <Preference
-        android:key="study_helper_download"
-        android:title="@string/study_helper_download_title"
-        android:summary="@string/study_helper_download_summary_default"
-        android:order="18"
-        settings:layout="@layout/system_help_preference_card"
-        settings:controller="com.bmobile.fragments.StudyHelperDownloadController" />
-
-    <Preference
-        android:key="study_helper_status"
-        android:title="@string/study_helper_status_title"
-        android:summary="@string/study_helper_status_disabled"
-        android:selectable="false"
-        android:order="19"
-        settings:layout="@layout/adaptive_preference_card_top"
-        settings:controller="com.bmobile.fragments.StudyHelperStatusController"
-        settings:searchable="false" />
-
-    <Preference
-        android:key="study_helper_activity"
-        android:title="@string/study_helper_activity_title"
-        android:selectable="false"
+        android:key="study_helper_chat_history"
+        android:title="@string/study_helper_chat_history_title_customer"
+        android:summary="@string/study_helper_chat_history_empty"
         android:order="20"
-        settings:layout="@layout/adaptive_preference_card_bottom"
-        settings:controller="com.bmobile.fragments.StudyHelperActivitySummaryController"
-        settings:searchable="false" />
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.StudyHelperChatHistoryController" />
+
+    <Preference
+        android:key="study_helper_download_all"
+        android:title="@string/ai_download_all_title"
+        android:summary="@string/ai_download_all_summary_customer"
+        android:order="30"
+        android:fragment="com.bmobile.fragments.AiDownloadAllFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="study_helper_advanced_assets"
+        android:title="@string/ai_advanced_assets_title"
+        android:summary="@string/ai_advanced_assets_summary_customer"
+        android:order="40"
+        android:fragment="com.bmobile.fragments.AiAdvancedAssetsFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="study_helper_answer_packs"
+        android:title="@string/ai_answer_packs_title"
+        android:summary="@string/ai_answer_packs_summary"
+        android:order="50"
+        android:fragment="com.bmobile.fragments.AiAnswerPacksFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="study_helper_controls"
+        android:title="@string/ai_controls_title"
+        android:summary="@string/study_helper_controls_summary"
+        android:order="80"
+        android:fragment="com.bmobile.fragments.StudyHelperControlsFragment"
+        settings:layout="@layout/system_ai_card_preference" />
 
     <Preference
         android:key="study_helper_erase"
         android:title="@string/study_helper_erase_title"
-        android:summary="@string/study_helper_erase_summary"
+        android:summary="@string/study_helper_erase_summary_customer"
         android:order="90"
-        settings:layout="@layout/system_warning_preference_card"
+        settings:layout="@layout/system_ai_card_preference_warning"
         settings:controller="com.bmobile.fragments.StudyHelperEraseController" />
 
 </PreferenceScreen>

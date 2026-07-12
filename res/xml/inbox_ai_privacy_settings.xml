@@ -11,36 +11,58 @@
         android:entries="@array/inbox_ai_retention_entries"
         android:entryValues="@array/inbox_ai_retention_values"
         android:order="0"
-        settings:layout="@layout/adaptive_preference_card_top"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiRetentionController" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_journal_snippets"
+        android:title="@string/inbox_ai_snippets_title"
+        android:summary="@string/inbox_ai_snippets_summary"
+        android:order="1"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.InboxAiSnippetsController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_journal_parent_lock"
+        android:title="@string/inbox_ai_journal_parent_lock_title"
+        android:summary="@string/inbox_ai_journal_parent_lock_summary"
+        android:order="2"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.InboxAiJournalParentLockController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
 
     <SwitchPreferenceCompat
         android:key="inbox_ai_feed_saved_only"
         android:title="@string/inbox_ai_feed_saved_only_title"
         android:summary="@string/inbox_ai_feed_saved_only_summary"
-        android:order="1"
-        settings:controller="com.bmobile.fragments.InboxAiSavedFeedController" />
+        android:order="3"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.InboxAiSavedFeedController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
 
     <Preference
         android:key="inbox_ai_export_saved"
         android:title="@string/inbox_ai_export_saved_title"
         android:summary="@string/inbox_ai_export_saved_summary"
-        android:order="2"
+        android:order="4"
+        settings:layout="@layout/system_ai_card_preference_help"
         settings:controller="com.bmobile.fragments.InboxAiExportSavedController" />
 
-    <SwitchPreferenceCompat
-        android:key="inbox_ai_erase_delete_models"
-        android:title="@string/inbox_ai_erase_models_title"
-        android:summary="@string/inbox_ai_erase_models_summary"
-        android:order="3"
-        settings:controller="com.bmobile.fragments.InboxAiEraseModelsController" />
+    <Preference
+        android:key="inbox_ai_model_hub"
+        android:title="@string/inbox_ai_model_hub_title"
+        android:summary="@string/inbox_ai_model_hub_summary_optional"
+        android:order="5"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.InboxAiModelHubController" />
 
     <Preference
         android:key="inbox_ai_erase"
         android:title="@string/inbox_ai_erase_title"
         android:summary="@string/inbox_ai_erase_summary"
-        android:order="4"
-        settings:layout="@layout/system_warning_preference_card"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference_warning"
         settings:controller="com.bmobile.fragments.InboxAiEraseController" />
 
 </PreferenceScreen>

@@ -7,7 +7,7 @@ import android.content.Context;
 
 public class InboxAiOverlayUrgentOnlyController extends InboxAiSystemToggleController {
     public InboxAiOverlayUrgentOnlyController(Context context, String preferenceKey) {
-        super(context, preferenceKey, InboxAiSettings.KEY_OVERLAY_URGENT_ONLY, 0);
+        super(context, preferenceKey, InboxAiSettings.KEY_OVERLAY_URGENT_ONLY, 1);
     }
 
     @Override

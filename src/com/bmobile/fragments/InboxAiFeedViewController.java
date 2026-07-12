@@ -45,7 +45,7 @@ public class InboxAiFeedViewController extends BasePreferenceController
         String value = Settings.System.getString(mContext.getContentResolver(),
                 InboxAiSettings.KEY_FEED_VIEW);
         if (TextUtils.isEmpty(value)) {
-            value = "all";
+            value = InboxAiSettings.DEFAULT_FEED_VIEW;
         }
         list.setValue(value);
     }

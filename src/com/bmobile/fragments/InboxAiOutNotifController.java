@@ -10,6 +10,16 @@ import android.content.Context;
 public class InboxAiOutNotifController extends InboxAiSystemToggleController {
 
     public InboxAiOutNotifController(Context context, String preferenceKey) {
-        super(context, preferenceKey, InboxAiSettings.KEY_OUT_NOTIF, 1);
+        // Default off — keep notification shade clear unless parent opts in.
+        super(context, preferenceKey, InboxAiSettings.KEY_OUT_NOTIF, 0);
+    }
+
+    @Override
+    public boolean setChecked(boolean isChecked) {
+        boolean ok = super.setChecked(isChecked);
+        if (ok) {
+            InboxAiBridge.notifySettingsChanged(mContext);
+        }
+        return ok;
     }
 }

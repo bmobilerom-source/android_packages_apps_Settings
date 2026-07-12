@@ -14,14 +14,13 @@ import android.os.Looper;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
-import com.android.settings.dashboard.DashboardFragment;
 import com.android.settingslib.core.AbstractPreferenceController;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Full-screen list of recent Inbox AI summaries. */
-public class InboxAiFeedFragment extends DashboardFragment {
+public class InboxAiFeedFragment extends SystemAiDashboardFragment {
 
     private static final String TAG = "InboxAiFeed";
 

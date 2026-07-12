@@ -3214,6 +3214,11 @@
             android:excludeFromRecents="true"
             android:theme="@style/Theme.SubSettings" />
 
+        <activity android:name="com.bmobile.fragments.InboxAiAllowedAppsActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.SubSettings" />
+
         <activity
             android:name=".Settings$StorageDashboardActivity"
             android:label="@string/storage_settings"

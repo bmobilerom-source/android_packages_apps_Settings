@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark Mode tokens — keep cards distinct from page without heavy layered elevation -->
+<resources>
+    <color name="system_ai_page_bg">#121318</color>
+    <color name="system_ai_toolbar_bg">#121318</color>
+    <color name="system_ai_toolbar_fg">#E8EAED</color>
+    <color name="system_ai_card_surface">#1E2028</color>
+    <color name="system_ai_card_stroke">#3A3A3C</color>
+    <color name="system_ai_primary">#90CAF9</color>
+    <color name="system_ai_primary_dark">#1565C0</color>
+    <color name="system_ai_accent">#64B5F6</color>
+    <color name="system_ai_on_primary">#0D1B4C</color>
+    <color name="system_ai_text_primary">#E8EAED</color>
+    <color name="system_ai_text_secondary">#B0B6BF</color>
+    <color name="system_ai_text_on_surface">#E3E5E8</color>
+    <color name="system_ai_text_disabled">#8A919C</color>
+    <color name="system_ai_warning">#EF9A9A</color>
+    <color name="system_ai_hero_start">#1565C0</color>
+    <color name="system_ai_hero_end">#0D47A1</color>
+    <color name="system_ai_stat_chip_bg">#2A2E38</color>
+    <color name="system_ai_switch_track_off">#5C6370</color>
+    <color name="system_ai_switch_track_on">#90CAF9</color>
+    <color name="system_ai_switch_thumb_off">#E8EAED</color>
+    <color name="system_ai_switch_thumb_on">#0D1B4C</color>
+</resources>

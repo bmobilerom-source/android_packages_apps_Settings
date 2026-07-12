@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Photo Check MaterialCard-style preference row -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/system_ai_card_margin"
+    android:layout_marginEnd="@dimen/system_ai_card_margin"
+    android:layout_marginTop="@dimen/system_ai_card_gap"
+    android:layout_marginBottom="@dimen/system_ai_card_gap"
+    android:elevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/system_ai_card_bg"
+        android:orientation="vertical"
+        android:padding="@dimen/system_ai_card_padding">
+
+        <LinearLayout
+            android:id="@*android:id/icon_frame"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@*android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/system_ai_pref_title"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@*android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxLines="4"
+            android:textColor="@color/system_ai_pref_summary"
+            android:textSize="14sp"
+            tools:text="Summary" />
+
+        <LinearLayout
+            android:id="@*android:id/widget_frame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal" />
+    </LinearLayout>
+</FrameLayout>

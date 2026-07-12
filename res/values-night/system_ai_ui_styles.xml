@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark: light icons off — bars match page (#121318) -->
+    <style name="Theme.SystemAi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/system_ai_primary</item>
+        <item name="colorPrimaryDark">@color/system_ai_toolbar_bg</item>
+        <item name="colorPrimaryVariant">@color/system_ai_primary_dark</item>
+        <item name="colorOnPrimary">@color/system_ai_on_primary</item>
+        <item name="colorAccent">@color/system_ai_accent</item>
+        <item name="colorSecondary">@color/system_ai_accent</item>
+        <item name="colorOnSecondary">@color/system_ai_on_primary</item>
+        <item name="colorSurface">@color/system_ai_card_surface</item>
+        <item name="colorOnSurface">@color/system_ai_text_on_surface</item>
+        <item name="android:colorBackground">@color/system_ai_page_bg</item>
+        <item name="android:statusBarColor">@color/system_ai_toolbar_bg</item>
+        <item name="android:navigationBarColor">@color/system_ai_toolbar_bg</item>
+        <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@drawable/system_ai_page_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:textColorPrimary">@color/system_ai_text_on_surface</item>
+        <item name="android:textColorSecondary">@color/system_ai_text_secondary</item>
+        <item name="android:textColorHint">@color/system_ai_text_disabled</item>
+        <item name="materialButtonStyle">@style/Widget.SystemAi.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.SystemAi.Card</item>
+        <item name="materialSwitchStyle">@style/Widget.SystemAi.Switch</item>
+        <item name="switchStyle">@style/Widget.SystemAi.SwitchCompat</item>
+    </style>
+
+    <!-- Flat cards in dark mode — elevation stacks read as muddy layers -->
+    <style name="Widget.SystemAi.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/system_ai_stat_chip_bg</item>
+        <item name="cardBackgroundColor">@color/system_ai_card_surface</item>
+    </style>
+
+    <!-- High-contrast filled CTA on dark page -->
+    <style name="Widget.SystemAi.Button" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/system_ai_on_primary</item>
+        <item name="backgroundTint">@color/system_ai_primary</item>
+        <item name="rippleColor">@color/system_ai_accent</item>
+    </style>
+
+    <style name="Widget.SystemAi.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="strokeColor">@color/system_ai_primary</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="android:textColor">@color/system_ai_primary</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+</resources>

@@ -136,6 +136,19 @@ public final class InboxAiBridge {
         context.sendBroadcast(intent);
     }
 
+    /** Import shared GGUF from Study Helper (same catalog mode — one download on device). */
+    public static void syncSharedModelFromTutor(Context context, int mode) {
+        Intent intent = new Intent("com.bmobile.ai.action.SYNC_SHARED_MODEL");
+        intent.setPackage(InboxAiSettings.PACKAGE_NAME);
+        intent.putExtra("target_mode", mode);
+        context.sendBroadcast(intent);
+    }
+
+    /** @deprecated use {@link #syncSharedModelFromTutor(Context, int)} */
+    public static void syncSharedTinyFromTutor(Context context) {
+        syncSharedModelFromTutor(context, InboxAiSettings.MODE_TINY);
+    }
+
     public static InboxStatus readStatus(Context context) {
         InboxStatus status = new InboxStatus();
         if (!isInstalled(context)) {
@@ -162,6 +175,12 @@ public final class InboxAiBridge {
                     status.countToday = c.getInt(10);
                     status.feedCount = c.getInt(11);
                 }
+                if (c.getColumnCount() > 12) {
+                    status.modelLoaded = c.getInt(12) == 1;
+                    status.modelLoadable = c.getInt(13) == 1;
+                } else {
+                    status.modelLoadable = status.modelReady;
+                }
             }
         } catch (Exception e) {
             Log.w(TAG, "Failed to read inbox status", e);
@@ -182,5 +201,9 @@ public final class InboxAiBridge {
         public int installedModesMask;
         public int countToday;
         public int feedCount;
+        /** Currently mmap'd in process (may unload after idle). */
+        public boolean modelLoaded;
+        /** Selected / resolved tier is installed and device-suitable. */
+        public boolean modelLoadable;
     }
 }

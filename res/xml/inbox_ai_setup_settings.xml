@@ -9,7 +9,7 @@
         android:title="@string/inbox_ai_notification_access_title"
         android:summary="@string/inbox_ai_notification_access_summary"
         android:order="0"
-        settings:layout="@layout/adaptive_preference_card_top"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiNotificationAccessController" />
 
     <Preference
@@ -17,15 +17,15 @@
         android:title="@string/inbox_ai_sms_permission_title"
         android:summary="@string/inbox_ai_sms_permission_summary"
         android:order="1"
-        settings:layout="@layout/adaptive_preference_card_middle"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiSmsPermissionController" />
 
-    <SwitchPreferenceCompat
+    <Preference
         android:key="inbox_ai_overlay_permission"
         android:title="@string/inbox_ai_overlay_permission_title"
-        android:summary="@string/inbox_ai_overlay_permission_enable_hint"
+        android:summary="@string/inbox_ai_overlay_permission_optional"
         android:order="2"
-        settings:layout="@layout/adaptive_preference_card_bottom_switch"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiOverlayPermissionController" />
 
 </PreferenceScreen>

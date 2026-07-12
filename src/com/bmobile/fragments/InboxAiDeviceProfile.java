@@ -20,8 +20,23 @@ public final class InboxAiDeviceProfile {
         return InboxAiBridge.isLowRamDevice(context);
     }
 
+    /** Heavy tiers hidden on 4 GB for now — same set as Study Helper. */
+    public static boolean isHeavyModeHiddenOnLowRam(int mode) {
+        return mode == InboxAiSettings.MODE_LOGIC
+                || mode == InboxAiSettings.MODE_BETTER
+                || mode == InboxAiSettings.MODE_FACTS
+                || mode == InboxAiSettings.MODE_SCHOLAR
+                || mode == InboxAiSettings.MODE_HISTORIAN;
+    }
+
     public static boolean isModelModeSupported(Context context, int mode) {
-        if (mode == InboxAiSettings.MODE_TINY
+        if (mode == InboxAiSettings.MODE_NONE) {
+            return true;
+        }
+        if (isLowRamDevice(context) && isHeavyModeHiddenOnLowRam(mode)) {
+            return false;
+        }
+        return mode == InboxAiSettings.MODE_TINY
                 || mode == InboxAiSettings.MODE_FLASH
                 || mode == InboxAiSettings.MODE_QUICK
                 || mode == InboxAiSettings.MODE_SMART
@@ -29,13 +44,15 @@ public final class InboxAiDeviceProfile {
                 || mode == InboxAiSettings.MODE_LOGIC
                 || mode == InboxAiSettings.MODE_FACTS
                 || mode == InboxAiSettings.MODE_ULTIMATE
-                || mode == InboxAiSettings.MODE_SUPER) {
-            return true;
-        }
-        return !isLowRamDevice(context);
+                || mode == InboxAiSettings.MODE_SUPER
+                || mode == InboxAiSettings.MODE_SCHOLAR
+                || mode == InboxAiSettings.MODE_HISTORIAN;
     }
 
     public static int sanitizeModelMode(Context context, int mode) {
+        if (mode == InboxAiSettings.MODE_NONE) {
+            return InboxAiSettings.MODE_NONE;
+        }
         return isModelModeSupported(context, mode)
                 ? mode : InboxAiSettings.DEFAULT_MODEL_MODE;
     }
@@ -44,9 +61,9 @@ public final class InboxAiDeviceProfile {
         if (isLowRamDevice(context)) {
             list.setEntries(R.array.inbox_ai_model_mode_entries_low_ram);
             list.setEntryValues(R.array.inbox_ai_model_mode_values_low_ram);
-        } else {
-            list.setEntries(R.array.inbox_ai_model_mode_entries);
-            list.setEntryValues(R.array.inbox_ai_model_mode_values);
+            return;
         }
+        list.setEntries(R.array.inbox_ai_model_mode_entries);
+        list.setEntryValues(R.array.inbox_ai_model_mode_values);
     }
 }

@@ -12,13 +12,13 @@ import android.os.Looper;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
-import com.android.settings.dashboard.DashboardFragment;
+
 import com.android.settingslib.core.AbstractPreferenceController;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class InboxAiModelFragment extends DashboardFragment {
+public class InboxAiModelFragment extends SystemAiDashboardFragment {
     private InboxAiDownloadController mDownloadController;
     private InboxAiModelModeController mModelModeController;
     private BroadcastReceiver mRefreshReceiver;
@@ -73,6 +73,9 @@ public class InboxAiModelFragment extends DashboardFragment {
 
     private void refreshLiveState() {
         mHandler.post(() -> {
+            if (!isAdded() || getContext() == null) {
+                return;
+            }
             if (mDownloadController != null) {
                 mDownloadController.refreshSummary();
             }

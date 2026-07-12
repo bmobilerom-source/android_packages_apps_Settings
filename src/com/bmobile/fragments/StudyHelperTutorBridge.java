@@ -107,6 +107,13 @@ public final class StudyHelperTutorBridge {
         if (!isTutorInstalled(context)) {
             return;
         }
+        if (Settings.System.getInt(context.getContentResolver(),
+                StudyHelperSettings.KEY_HARD_OFFLINE, 0) == 1) {
+            android.widget.Toast.makeText(context,
+                    com.android.settings.R.string.study_helper_hard_offline_blocked,
+                    android.widget.Toast.LENGTH_LONG).show();
+            return;
+        }
         try {
             Intent intent = new Intent(StudyHelperSettings.ACTION_DOWNLOAD_MODEL);
             intent.setComponent(new ComponentName(
@@ -154,11 +161,20 @@ public final class StudyHelperTutorBridge {
             } else {
                 context.startService(intent);
             }
-        } catch (Exception e) {
-            Log.w(TAG, "Could not start overlay service directly", e);
+        } catch (IllegalStateException e) {
+            // Background FGS restriction — fall back to broadcast so tutor can defer.
+            Log.w(TAG, "Could not start overlay FGS, using broadcast", e);
             Intent fallback = new Intent(StudyHelperSettings.ACTION_START_OVERLAY);
             fallback.setPackage(StudyHelperSettings.PACKAGE_NAME);
             context.sendBroadcast(fallback);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Could not start overlay service directly", e);
+            Intent fallback = new Intent(StudyHelperSettings.ACTION_START_OVERLAY);
+            fallback.setPackage(StudyHelperSettings.PACKAGE_NAME);
+            try {
+                context.sendBroadcast(fallback);
+            } catch (RuntimeException ignored) {
+            }
         }
     }
 
@@ -179,7 +195,7 @@ public final class StudyHelperTutorBridge {
 
     public static TutorStatus readStatus(Context context) {
         TutorStatus status = new TutorStatus();
-        if (!isTutorInstalled(context)) {
+        if (context == null || !isTutorInstalled(context)) {
             return status;
         }
         try (Cursor c = context.getContentResolver().query(
@@ -204,6 +220,15 @@ public final class StudyHelperTutorBridge {
                     status.questionsWeek = c.getInt(11);
                     status.flashcardCount = c.getInt(12);
                 }
+                if (c.getColumnCount() > 13) {
+                    status.modelLoaded = c.getInt(13) == 1;
+                }
+                if (c.getColumnCount() > 14) {
+                    status.hardOffline = c.getInt(14) == 1;
+                }
+                if (c.getColumnCount() > 15) {
+                    status.historyTurns = c.getInt(15);
+                }
             }
         } catch (Exception e) {
             Log.w(TAG, "Failed to read tutor status", e);
@@ -225,6 +250,9 @@ public final class StudyHelperTutorBridge {
         public int questionsToday;
         public int questionsWeek;
         public int flashcardCount;
+        public boolean modelLoaded;
+        public boolean hardOffline;
+        public int historyTurns;
     }
 
     /** Query tutor status — also refreshes installed-model bitmask from disk. */

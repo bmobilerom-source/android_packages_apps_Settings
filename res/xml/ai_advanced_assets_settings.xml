@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/ai_advanced_assets_title">
+
+    <SwitchPreferenceCompat
+        android:key="ai_advanced_whisper_toggle"
+        android:title="@string/ai_advanced_whisper_title_customer"
+        android:summary="@string/ai_advanced_whisper_summary_customer"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.AiAdvancedWhisperToggleController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="ai_advanced_ocr_toggle"
+        android:title="@string/ai_advanced_ocr_title_customer"
+        android:summary="@string/ai_advanced_ocr_summary_customer"
+        android:order="20"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.AiAdvancedOcrToggleController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <Preference
+        android:key="ai_advanced_download_optional"
+        android:title="@string/ai_advanced_download_optional_title_customer"
+        android:summary="@string/ai_advanced_download_optional_summary_customer"
+        android:order="30"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.AiAdvancedDownloadOptionalController" />
+
+    <Preference
+        android:key="ai_advanced_controls"
+        android:title="@string/ai_controls_title"
+        android:summary="@string/ai_advanced_controls_summary"
+        android:order="40"
+        android:fragment="com.bmobile.fragments.AiAdvancedControlsFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+</PreferenceScreen>

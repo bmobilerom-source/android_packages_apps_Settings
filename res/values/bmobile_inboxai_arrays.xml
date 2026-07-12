@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="inbox_ai_model_mode_entries">
-        <item>Tiny — ultra-fast SmolLM 135M (~110 MB, default)</item>
+        <item>Diary only — show original text (default)</item>
+        <item>Tiny — optional journal reviews (~110 MB)</item>
         <item>Flash — ultra-fast Gemma 270M (~253 MB)</item>
         <item>Quick — SmolLM 360M (~258 MB)</item>
         <item>Smart — balanced summaries (~491 MB)</item>
@@ -10,10 +11,11 @@
         <item>Plus — SmolLM 1.7B (~1.0 GB)</item>
         <item>Ultimate — Gemma 2B (~1.7 GB)</item>
         <item>Super — Gemma 2B AI-first (~1.7 GB)</item>
-        <item>Scholar — Qwen 3B, 6 GB+ phones (~2 GB)</item>
+        <item>Scholar — Qwen 3B (~2 GB)</item>
         <item>Historian — history specialist, 6 GB+ (~2 GB)</item>
     </string-array>
     <string-array name="inbox_ai_model_mode_values">
+        <item>-1</item>
         <item>9</item>
         <item>10</item>
         <item>0</item>
@@ -26,25 +28,22 @@
         <item>4</item>
         <item>6</item>
     </string-array>
+    <!-- 4 GB — Swift/Better/Plus/Scholar/Historian hidden for now -->
     <string-array name="inbox_ai_model_mode_entries_low_ram">
-        <item>Tiny — ultra-fast (~110 MB, default)</item>
+        <item>Diary only — show original text (default)</item>
+        <item>Tiny — optional journal reviews (~110 MB)</item>
         <item>Flash — ultra-fast (~253 MB)</item>
         <item>Quick — fast (~258 MB)</item>
         <item>Smart — balanced (~491 MB)</item>
-        <item>Swift — Llama 1B (~770 MB)</item>
-        <item>Better — Qwen 1.5B (~986 MB)</item>
-        <item>Plus — SmolLM 1.7B (~1.0 GB)</item>
         <item>Ultimate — Gemma 2B (~1.7 GB)</item>
-        <item>Super — Gemma 2B (~1.7 GB)</item>
+        <item>Super — Gemma 2B AI-first (~1.7 GB)</item>
     </string-array>
     <string-array name="inbox_ai_model_mode_values_low_ram">
+        <item>-1</item>
         <item>9</item>
         <item>10</item>
         <item>0</item>
         <item>1</item>
-        <item>3</item>
-        <item>2</item>
-        <item>7</item>
         <item>5</item>
         <item>11</item>
     </string-array>

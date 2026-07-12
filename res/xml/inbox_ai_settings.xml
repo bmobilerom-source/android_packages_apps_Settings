@@ -2,54 +2,80 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/inbox_ai_title">
 
-    <com.android.settingslib.widget.IllustrationPreference
-        android:key="inbox_ai_illustration"
-        android:order="-1001"
-        settings:searchable="false"
-        app:lottie_rawRes="@raw/call_sms" />
-
-    <SwitchPreferenceCompat
+    <com.android.settingslib.PrimarySwitchPreference
         android:key="inbox_ai_enable"
-        android:title="@string/inbox_ai_enable_title"
-        android:summary="@string/inbox_ai_enable_summary"
+        android:title="@string/inbox_ai_enable_title_merged"
+        android:summary="@string/inbox_ai_enable_summary_customer"
         android:order="0"
-        settings:layout="@layout/adaptive_preference_card_top_switch"
-        settings:controller="com.bmobile.fragments.InboxAiEnableController" />
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.InboxAiEnableController"
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <Preference
+        android:key="inbox_ai_journal"
+        android:title="@string/inbox_ai_journal_title_customer"
+        android:summary="@string/inbox_ai_journal_summary_customer"
+        android:order="20"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.InboxAiJournalController" />
+
+    <Preference
+        android:key="inbox_ai_feed"
+        android:title="@string/inbox_ai_feed_title_customer"
+        android:summary="@string/inbox_ai_feed_empty"
+        android:order="30"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.InboxAiRecentSummariesController"
+        settings:searchable="false" />
 
     <Preference
         android:key="inbox_ai_setup"
-        android:title="@string/inbox_ai_setup_title"
-        android:summary="@string/inbox_ai_setup_summary_default"
-        android:order="5"
-        settings:layout="@layout/adaptive_preference_card_middle"
-        settings:controller="com.bmobile.fragments.InboxAiSetupHubController" />
+        android:title="@string/inbox_ai_setup_title_customer"
+        android:summary="@string/inbox_ai_setup_summary_customer"
+        android:order="35"
+        android:fragment="com.bmobile.fragments.InboxAiSetupFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="inbox_ai_summarize_hub"
+        android:title="@string/inbox_ai_summarize_hub_title_customer"
+        android:summary="@string/inbox_ai_summarize_hub_summary_customer"
+        android:order="40"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.InboxAiSummarizeHubController" />
 
     <Preference
         android:key="inbox_ai_output"
         android:title="@string/inbox_ai_output_title"
         android:summary="@string/inbox_ai_output_summary"
-        android:order="10"
-        settings:layout="@layout/adaptive_preference_card_middle"
-        settings:controller="com.bmobile.fragments.InboxAiOutputHubController" />
+        android:order="45"
+        android:fragment="com.bmobile.fragments.InboxAiOutputFragment"
+        settings:layout="@layout/system_ai_card_preference" />
 
     <Preference
-        android:key="inbox_ai_feed"
-        android:title="@string/inbox_ai_feed_title"
-        android:summary="@string/inbox_ai_feed_empty"
-        android:order="15"
-        settings:layout="@layout/adaptive_preference_card_middle"
-        settings:controller="com.bmobile.fragments.InboxAiRecentSummariesController"
-        settings:searchable="false" />
+        android:key="inbox_ai_privacy"
+        android:title="@string/inbox_ai_privacy_hub_title"
+        android:summary="@string/inbox_ai_privacy_hub_summary"
+        android:order="48"
+        android:fragment="com.bmobile.fragments.InboxAiPrivacyFragment"
+        settings:layout="@layout/system_ai_card_preference" />
 
     <Preference
-        android:key="inbox_ai_advanced"
-        android:title="@string/inbox_ai_advanced_title"
-        android:summary="@string/inbox_ai_advanced_summary"
-        android:order="20"
-        settings:layout="@layout/adaptive_preference_card_bottom"
-        settings:controller="com.bmobile.fragments.InboxAiAdvancedHubController" />
+        android:key="inbox_ai_controls"
+        android:title="@string/ai_controls_title"
+        android:summary="@string/inbox_ai_controls_summary"
+        android:order="50"
+        android:fragment="com.bmobile.fragments.InboxAiControlsFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="inbox_ai_erase"
+        android:title="@string/inbox_ai_erase_title"
+        android:summary="@string/inbox_ai_erase_summary_customer"
+        android:order="90"
+        settings:layout="@layout/system_ai_card_preference_warning"
+        settings:controller="com.bmobile.fragments.InboxAiEraseController" />
 
 </PreferenceScreen>

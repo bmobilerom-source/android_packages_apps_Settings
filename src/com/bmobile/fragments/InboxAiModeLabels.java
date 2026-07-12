@@ -12,6 +12,8 @@ public final class InboxAiModeLabels {
 
     public static String label(int mode) {
         switch (mode) {
+            case InboxAiSettings.MODE_NONE:
+                return "Diary";
             case InboxAiSettings.MODE_QUICK:
                 return "Quick";
             case InboxAiSettings.MODE_BETTER:

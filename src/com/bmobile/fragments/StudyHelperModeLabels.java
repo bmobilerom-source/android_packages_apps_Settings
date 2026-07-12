@@ -34,6 +34,8 @@ public final class StudyHelperModeLabels {
                 return "Flash";
             case StudyHelperSettings.MODE_AUTO:
                 return "Auto";
+            case StudyHelperSettings.MODE_CUSTOM:
+                return "Custom";
             case StudyHelperSettings.MODE_SMART:
             default:
                 return "Smart";

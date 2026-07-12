@@ -5,27 +5,19 @@
     android:title="@string/inbox_ai_advanced_title">
 
     <Preference
-        android:key="inbox_ai_model_hub"
-        android:title="@string/inbox_ai_model_hub_title"
-        android:summary="@string/inbox_ai_model_hub_summary"
-        android:order="0"
-        settings:layout="@layout/adaptive_preference_card_top"
-        settings:controller="com.bmobile.fragments.InboxAiModelHubController" />
-
-    <Preference
         android:key="inbox_ai_summarize_hub"
         android:title="@string/inbox_ai_summarize_hub_title"
         android:summary="@string/inbox_ai_summarize_hub_summary"
-        android:order="1"
-        settings:layout="@layout/adaptive_preference_card_middle"
+        android:order="0"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiSummarizeHubController" />
 
     <Preference
         android:key="inbox_ai_privacy_hub"
         android:title="@string/inbox_ai_privacy_hub_title"
         android:summary="@string/inbox_ai_privacy_hub_summary"
-        android:order="2"
-        settings:layout="@layout/adaptive_preference_card_bottom"
+        android:order="1"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiPrivacyHubController" />
 
 </PreferenceScreen>

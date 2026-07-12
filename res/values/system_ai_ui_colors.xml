@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Photo Check–inspired tokens for System AI Settings surfaces -->
+<resources>
+    <color name="system_ai_page_bg">#F3F6FB</color>
+    <!-- Toolbar / status / nav blend with page (no hard blue strip) -->
+    <color name="system_ai_toolbar_bg">#F3F6FB</color>
+    <color name="system_ai_toolbar_fg">#0D1B4C</color>
+    <color name="system_ai_card_surface">#FFFFFF</color>
+    <color name="system_ai_card_stroke">#CFD8DC</color>
+    <color name="system_ai_primary">#1565C0</color>
+    <color name="system_ai_primary_dark">#0D47A1</color>
+    <color name="system_ai_accent">#1E88E5</color>
+    <color name="system_ai_on_primary">#FFFFFF</color>
+    <color name="system_ai_text_primary">#0D1B4C</color>
+    <color name="system_ai_text_secondary">#455A64</color>
+    <color name="system_ai_text_on_surface">#212121</color>
+    <!-- Must stay ≥4.5:1 on card (#FFF) and page (#F3F6FB) for small text -->
+    <color name="system_ai_text_disabled">#546E7A</color>
+    <color name="system_ai_warning">#C62828</color>
+    <color name="system_ai_hero_start">#1E88E5</color>
+    <color name="system_ai_hero_end">#0D47A1</color>
+    <color name="system_ai_stat_chip_bg">#E8F0FE</color>
+    <!-- High-contrast blue toggles (avoid Monet secondary purple) -->
+    <color name="system_ai_switch_track_off">#90A4AE</color>
+    <color name="system_ai_switch_track_on">#1565C0</color>
+    <color name="system_ai_switch_thumb_off">#FAFAFA</color>
+    <color name="system_ai_switch_thumb_on">#FFFFFF</color>
+</resources>

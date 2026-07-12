@@ -11,7 +11,7 @@
         android:entries="@array/inbox_ai_model_mode_entries"
         android:entryValues="@array/inbox_ai_model_mode_values"
         android:order="0"
-        settings:layout="@layout/adaptive_preference_card_top"
+        settings:layout="@layout/system_ai_card_preference"
         settings:controller="com.bmobile.fragments.InboxAiModelModeController" />
 
     <Preference
@@ -19,7 +19,7 @@
         android:title="@string/inbox_ai_download_title"
         android:summary="@string/inbox_ai_model_mode_summary"
         android:order="1"
-        settings:layout="@layout/adaptive_preference_card_bottom"
+        settings:layout="@layout/system_ai_card_preference_help"
         settings:controller="com.bmobile.fragments.InboxAiDownloadController" />
 
 </PreferenceScreen>

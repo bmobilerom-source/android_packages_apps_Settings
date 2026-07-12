@@ -26,6 +26,21 @@ public final class StudyHelperSettings {
     public static final String KEY_SOCRATIC_MODE = "bmobile_tutor_socratic_mode";
     public static final String KEY_QUIZ_MODE = "bmobile_tutor_quiz_mode";
     public static final String KEY_STREAMING = "bmobile_tutor_streaming";
+    /** Parent-editable system-prompt suffix (capped in Tutor). */
+    public static final String KEY_PARENT_PROMPT = "bmobile_tutor_parent_prompt";
+    /** Shared with Inbox AI — blocks new model downloads when 1. */
+    public static final String KEY_HARD_OFFLINE = "bmobile_ai_hard_offline";
+
+    /** BM25 mini-RAG (default on). */
+    public static final String KEY_MINI_RAG = "bmobile_tutor_mini_rag";
+    /** MiniLM semantic RAG (default off — needs download + ONNX). */
+    public static final String KEY_SEMANTIC_RAG = "bmobile_tutor_semantic_rag";
+    /** Homework OCR (default off — model pin pending). */
+    public static final String KEY_HOMEWORK_OCR = "bmobile_tutor_homework_ocr";
+    /** Whisper STT (default off — needs download + JNI). */
+    public static final String KEY_WHISPER_STT = "bmobile_tutor_whisper_stt";
+
+    public static final int PARENT_PROMPT_MAX_CHARS = 120;
 
     public static final int STYLE_FAB = 0;
     public static final int STYLE_PILL = 1;
@@ -48,22 +63,29 @@ public final class StudyHelperSettings {
     public static final int MODE_FLASH = 10;
     /** Gemma-2-2B — same GGUF as Ultimate; AI answers before offline lookup. */
     public static final int MODE_SUPER = 11;
+    /** Parent-imported GGUF. */
+    public static final int MODE_CUSTOM = 12;
     /** Virtual mode — offline + Smart, optional second pass. */
     public static final int MODE_AUTO = 8;
     public static final int MODE_MAX = MODE_AUTO;
-    public static final int MODE_HIGHEST_CATALOG = MODE_SUPER;
+    public static final int MODE_HIGHEST_CATALOG = MODE_CUSTOM;
 
     public static final int AUTO_PROFILE_SPEED = 0;
     public static final int AUTO_PROFILE_ACCURACY = 1;
 
-    /** Default Auto AI model — Smart (balanced on 4 GB). */
-    public static final int DEFAULT_AUTO_LLM_MODE = MODE_SMART;
+    public static final String KEY_ANSWER_PROFILE = "bmobile_tutor_answer_profile";
+    public static final int ANSWER_PROFILE_BALANCED = 0;
+    public static final int ANSWER_PROFILE_FAST = 1;
+    public static final int ANSWER_PROFILE_QUALITY = 2;
 
-    /** When Auto is off, default direct model tier. */
-    public static final int DEFAULT_MANUAL_STUDY_MODE = MODE_SMART;
+    /** When Auto is off, default direct model tier — Tiny-first for 4 GB phones. */
+    public static final int DEFAULT_MANUAL_STUDY_MODE = MODE_TINY;
 
-    /** Default study mode for new installs — direct model pick (Auto hidden for now). */
-    public static final int DEFAULT_STUDY_MODE = MODE_SMART;
+    /** Default study mode for new installs. */
+    public static final int DEFAULT_STUDY_MODE = MODE_TINY;
+
+    /** Default Auto AI model — Tiny on shared low-RAM path. */
+    public static final int DEFAULT_AUTO_LLM_MODE = MODE_TINY;
 
     /** Bitmask in {@link #KEY_MODEL_INSTALLED_MODE}: bit N set = mode N downloaded. */
     public static int modeToBit(int mode) {
@@ -91,6 +113,7 @@ public final class StudyHelperSettings {
         appendLabel(sb, mask, MODE_ULTIMATE, StudyHelperModeLabels.label(MODE_ULTIMATE));
         appendLabel(sb, mask, MODE_SUPER, StudyHelperModeLabels.label(MODE_SUPER));
         appendLabel(sb, mask, MODE_HISTORIAN, StudyHelperModeLabels.label(MODE_HISTORIAN));
+        appendLabel(sb, mask, MODE_CUSTOM, StudyHelperModeLabels.label(MODE_CUSTOM));
         return sb.toString();
     }
 

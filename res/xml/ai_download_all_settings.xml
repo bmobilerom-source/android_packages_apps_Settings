@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/ai_download_all_title">
+
+    <Preference
+        android:key="ai_download_all_button"
+        android:title="@string/ai_download_all_button_title"
+        android:summary="@string/ai_download_all_button_summary_customer"
+        android:order="10"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.AiDownloadAllController" />
+
+    <Preference
+        android:key="ai_download_all_status"
+        android:title="@string/ai_download_all_status_title"
+        android:summary="@string/ai_download_all_status_idle"
+        android:selectable="false"
+        android:order="20"
+        settings:layout="@layout/system_ai_card_preference"
+        settings:controller="com.bmobile.fragments.AiDownloadAllStatusController" />
+
+    <Preference
+        android:key="ai_download_all_to_advanced"
+        android:title="@string/ai_advanced_assets_title"
+        android:summary="@string/ai_advanced_assets_summary_customer"
+        android:order="30"
+        android:fragment="com.bmobile.fragments.AiAdvancedAssetsFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="ai_download_all_to_packs"
+        android:title="@string/ai_answer_packs_title"
+        android:summary="@string/ai_answer_packs_controls_summary"
+        android:order="40"
+        android:fragment="com.bmobile.fragments.AiAnswerPacksFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+</PreferenceScreen>

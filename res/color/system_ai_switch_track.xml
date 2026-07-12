@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Checked: solid brand blue — never Monet/purple macros -->
+    <item android:color="@color/system_ai_switch_track_on" android:state_checked="true" android:state_enabled="true" />
+    <item android:alpha="0.38" android:color="@color/system_ai_switch_track_on" android:state_checked="true" android:state_enabled="false" />
+    <item android:color="@color/system_ai_switch_track_off" android:state_enabled="true" />
+    <item android:alpha="0.38" android:color="@color/system_ai_switch_track_off" />
+</selector>

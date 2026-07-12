@@ -10,6 +10,6 @@ import android.content.Context;
 public class InboxAiAllowlistEnableController extends InboxAiSystemToggleController {
 
     public InboxAiAllowlistEnableController(Context context, String preferenceKey) {
-        super(context, preferenceKey, InboxAiSettings.KEY_ALLOWLIST_ENABLED, 0);
+        super(context, preferenceKey, InboxAiSettings.KEY_ALLOWLIST_ENABLED, 1);
     }
 }

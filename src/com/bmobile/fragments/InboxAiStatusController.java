@@ -7,6 +7,7 @@ package com.bmobile.fragments;
 
 import android.content.Context;
 import android.provider.Settings;
+import android.text.TextUtils;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
@@ -60,10 +61,14 @@ public class InboxAiStatusController extends BasePreferenceController {
                     R.string.inbox_ai_status_downloading, status.downloadProgress));
             return;
         }
-        if (status.modelReady) {
-            String label = InboxAiModeLabels.label(status.modelMode);
-            pref.setSummary(mContext.getString(
-                    R.string.inbox_ai_status_model_ready, status.countToday, label));
+        if (status.modelReady || status.modelLoadable) {
+            String label = !TextUtils.isEmpty(status.modelLabel)
+                    ? status.modelLabel
+                    : InboxAiModeLabels.label(status.modelMode);
+            int resId = status.modelLoaded
+                    ? R.string.inbox_ai_status_model_ready_loaded
+                    : R.string.inbox_ai_status_model_ready;
+            pref.setSummary(mContext.getString(resId, status.countToday, label));
             return;
         }
         pref.setSummary(mContext.getString(

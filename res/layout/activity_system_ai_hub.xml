@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- System AI: three tools only -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/system_ai_content_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/system_ai_page_bg"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/system_ai_toolbar"
+        style="@style/Widget.SystemAi.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/system_ai_toolbar_bg"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/system_ai_toolbar_fg"
+        app:title="@string/system_ai_title"
+        app:titleTextColor="@color/system_ai_toolbar_fg" />
+
+    <ScrollView
+        android:id="@+id/system_ai_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="@dimen/system_ai_content_bottom">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/system_ai_hero_lottie"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/system_ai_lottie_height"
+                android:layout_marginBottom="4dp"
+                android:contentDescription="@null"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/convo" />
+
+            <TextView
+                android:id="@+id/system_ai_status_line"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:layout_marginBottom="12dp"
+                android:textAppearance="@style/TextAppearance.SystemAi.Subtitle"
+                android:textColor="@color/system_ai_text_secondary"
+                android:textSize="13sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/system_ai_card_study"
+                style="@style/Widget.SystemAi.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:layout_marginBottom="@dimen/system_ai_card_gap"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/system_ai_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/study_helper_title"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Title"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/system_ai_stat_study"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/study_helper_summary_customer"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Subtitle"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/system_ai_card_photo"
+                style="@style/Widget.SystemAi.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:layout_marginBottom="@dimen/system_ai_card_gap"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/system_ai_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/photo_check_title"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Title"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/system_ai_stat_photo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/photo_check_summary_customer"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Subtitle"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/system_ai_card_inbox"
+                style="@style/Widget.SystemAi.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/system_ai_card_margin"
+                android:layout_marginEnd="@dimen/system_ai_card_margin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/system_ai_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/inbox_ai_title"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Title"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/system_ai_stat_inbox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/inbox_ai_summary_customer"
+                        android:textAppearance="@style/TextAppearance.SystemAi.Subtitle"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

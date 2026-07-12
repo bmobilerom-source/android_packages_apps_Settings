@@ -16,7 +16,9 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
-/** Comma- or newline-separated package names when allowlist is enabled. */
+import java.util.Locale;
+
+/** One package name per line when allowlist is enabled. */
 public class InboxAiPackageAllowlistController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener {
 
@@ -53,16 +55,15 @@ public class InboxAiPackageAllowlistController extends BasePreferenceController
         EditTextPreference edit = (EditTextPreference) preference;
         String value = Settings.System.getString(mContext.getContentResolver(),
                 InboxAiSettings.KEY_PACKAGE_ALLOWLIST);
-        if (TextUtils.isEmpty(value)) {
-            edit.setText(DEFAULT_LIST.replace(',', '\n'));
+        boolean usingDefault = TextUtils.isEmpty(value);
+        String display = usingDefault ? DEFAULT_LIST : value;
+        edit.setText(display.replace(',', '\n'));
+        if (usingDefault) {
             edit.setSummary(mContext.getString(R.string.inbox_ai_allowlist_default_summary));
         } else {
-            edit.setText(value.replace(',', '\n'));
-            edit.setSummary(mContext.getString(R.string.inbox_ai_allowlist_custom_summary));
+            edit.setSummary(mContext.getString(R.string.inbox_ai_allowlist_custom_summary,
+                    countPackages(display)));
         }
-        boolean enabled = Settings.System.getInt(mContext.getContentResolver(),
-                InboxAiSettings.KEY_ALLOWLIST_ENABLED, 0) == 1;
-        preference.setEnabled(enabled);
     }
 
     @Override
@@ -70,13 +71,48 @@ public class InboxAiPackageAllowlistController extends BasePreferenceController
         if (!(preference instanceof EditTextPreference)) {
             return false;
         }
-        String text = String.valueOf(newValue).trim();
-        text = text.replace('\n', ',').replace(" ", "");
+        String text = normalizePackageList(String.valueOf(newValue));
         Settings.System.putString(mContext.getContentResolver(),
                 InboxAiSettings.KEY_PACKAGE_ALLOWLIST, text);
         EditTextPreference edit = (EditTextPreference) preference;
         edit.setText(text.replace(',', '\n'));
-        edit.setSummary(mContext.getString(R.string.inbox_ai_allowlist_custom_summary));
+        edit.setSummary(mContext.getString(R.string.inbox_ai_allowlist_custom_summary,
+                countPackages(text)));
         return true;
+    }
+
+    static String defaultListCsv() {
+        return DEFAULT_LIST + ",com.discord,com.snapchat.android";
+    }
+
+    static int countPackages(String raw) {
+        if (TextUtils.isEmpty(raw)) {
+            return 0;
+        }
+        int count = 0;
+        for (String part : raw.split("[,\\s]+")) {
+            if (!part.trim().isEmpty()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    static String normalizePackageList(String raw) {
+        if (TextUtils.isEmpty(raw)) {
+            return "";
+        }
+        StringBuilder out = new StringBuilder();
+        for (String part : raw.split("[,\\n\\s]+")) {
+            String pkg = part.trim().toLowerCase(Locale.US);
+            if (pkg.isEmpty()) {
+                continue;
+            }
+            if (out.length() > 0) {
+                out.append(',');
+            }
+            out.append(pkg);
+        }
+        return out.toString();
     }
 }

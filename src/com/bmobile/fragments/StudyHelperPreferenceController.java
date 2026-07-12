@@ -23,10 +23,15 @@ public class StudyHelperPreferenceController extends BasePreferenceController {
     }
 
     public static boolean isInstalled(Context context) {
+        if (context == null) {
+            return false;
+        }
         try {
             context.getPackageManager().getPackageInfo(StudyHelperSettings.PACKAGE_NAME, 0);
             return true;
         } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        } catch (RuntimeException e) {
             return false;
         }
     }

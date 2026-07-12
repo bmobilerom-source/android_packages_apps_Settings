@@ -73,7 +73,13 @@ public class StudyHelperStatusController extends BasePreferenceController {
             if (status.modelMode == StudyHelperSettings.MODE_AUTO) {
                 label = StudyHelperModeLabels.label(StudyHelperSettings.MODE_AUTO);
             }
-            pref.setSummary(mContext.getString(R.string.study_helper_status_ready, label));
+            if (status.modelLoaded) {
+                pref.setSummary(mContext.getString(
+                        R.string.study_helper_status_ready_loaded, label,
+                        status.questionsToday));
+            } else {
+                pref.setSummary(mContext.getString(R.string.study_helper_status_ready, label));
+            }
         } else if (status.modelBytes > 0 && status.installedModesMask == 0) {
             pref.setSummary(mContext.getString(R.string.study_helper_download_corrupt));
         } else if (status.installedModesMask != 0) {

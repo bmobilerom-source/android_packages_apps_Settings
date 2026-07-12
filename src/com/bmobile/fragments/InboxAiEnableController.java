@@ -9,9 +9,14 @@ import android.provider.Settings;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
+import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.core.TogglePreferenceController;
 
+/**
+ * Merged On/Off + Allow access: switch powers Inbox AI; tapping the row opens permissions.
+ */
 public class InboxAiEnableController extends TogglePreferenceController {
 
     private PreferenceScreen mScreen;
@@ -34,8 +39,29 @@ public class InboxAiEnableController extends TogglePreferenceController {
 
     @Override
     public boolean setChecked(boolean isChecked) {
+        if (isChecked && InboxAiPermissionHelper.countGranted(mContext) < 3) {
+            openAccessSetup();
+            return false;
+        }
         return Settings.System.putInt(mContext.getContentResolver(),
                 InboxAiSettings.KEY_ENABLED, isChecked ? 1 : 0);
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!getPreferenceKey().equals(preference.getKey())) {
+            return super.handlePreferenceTreeClick(preference);
+        }
+        openAccessSetup();
+        return true;
+    }
+
+    private void openAccessSetup() {
+        new SubSettingLauncher(mContext)
+                .setDestination(InboxAiSetupFragment.class.getName())
+                .setTitleRes(R.string.inbox_ai_setup_title_customer)
+                .setSourceMetricsCategory(MetricsEvent.CUSTOM_SETTINGS)
+                .launch();
     }
 
     @Override
@@ -52,13 +78,24 @@ public class InboxAiEnableController extends TogglePreferenceController {
         if (preference == null) {
             return;
         }
+        int granted = InboxAiPermissionHelper.countGranted(mContext);
         if (!isChecked()) {
-            preference.setSummary(mContext.getString(R.string.inbox_ai_enable_summary));
+            if (granted < 3) {
+                preference.setSummary(mContext.getString(
+                        R.string.inbox_ai_enable_summary_merged_need_access, granted));
+            } else {
+                preference.setSummary(R.string.inbox_ai_enable_summary_ready_to_turn_on);
+            }
+            return;
+        }
+        if (granted < 3) {
+            preference.setSummary(mContext.getString(
+                    R.string.inbox_ai_enable_summary_merged_need_access, granted));
             return;
         }
         InboxAiBridge.InboxStatus status = InboxAiBridge.readStatus(mContext);
         String label = status.modelReady
-                ? InboxAiModeLabels.label(status.modelMode) : "heuristic";
+                ? InboxAiModeLabels.label(status.modelMode) : "on-device";
         preference.setSummary(mContext.getString(R.string.inbox_ai_enable_summary_on,
                 status.countToday, label));
     }
@@ -68,12 +105,9 @@ public class InboxAiEnableController extends TogglePreferenceController {
             return;
         }
         final boolean enabled = isChecked();
-        for (String key : new String[] {
-                "inbox_ai_setup", "inbox_ai_output", "inbox_ai_feed", "inbox_ai_advanced"}) {
-            Preference pref = mScreen.findPreference(key);
-            if (pref != null) {
-                pref.setEnabled(enabled);
-            }
+        Preference feed = mScreen.findPreference("inbox_ai_feed");
+        if (feed != null) {
+            feed.setEnabled(enabled);
         }
     }
 

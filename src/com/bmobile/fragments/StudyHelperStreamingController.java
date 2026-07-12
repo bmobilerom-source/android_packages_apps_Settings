@@ -25,7 +25,7 @@ public class StudyHelperStreamingController extends TogglePreferenceController {
     @Override
     public boolean isChecked() {
         return Settings.System.getInt(mContext.getContentResolver(),
-                StudyHelperSettings.KEY_STREAMING, 0) == 1;
+                StudyHelperSettings.KEY_STREAMING, 1) == 1;
     }
 
     @Override

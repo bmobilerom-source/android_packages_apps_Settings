@@ -38,9 +38,20 @@ public final class InboxAiSettings {
     public static final String KEY_DIGEST_MORNING = "bmobile_inboxai_digest_morning_hour";
     public static final String KEY_DIGEST_EVENING = "bmobile_inboxai_digest_evening_hour";
     public static final String KEY_FEED_VIEW = "bmobile_inboxai_feed_view";
+    public static final String KEY_JOURNAL_ENABLED = "bmobile_inboxai_journal_enabled";
+    public static final String KEY_JOURNAL_SNIPPETS = "bmobile_inboxai_journal_snippets";
+    public static final String KEY_JOURNAL_PARENT_LOCK = "bmobile_inboxai_journal_parent_lock";
+    public static final String KEY_QUIET_HOURS_ENABLED = "bmobile_inboxai_quiet_hours_enabled";
+    public static final String KEY_QUIET_START = "bmobile_inboxai_quiet_start_hour";
+    public static final String KEY_QUIET_END = "bmobile_inboxai_quiet_end_hour";
+    public static final String KEY_DIAGNOSTICS = "bmobile_inboxai_diagnostics";
+    public static final String KEY_LAST_ERASE_MS = "bmobile_inboxai_last_erase_ms";
 
     public static final int DEFAULT_DIGEST_MORNING = 8;
     public static final int DEFAULT_DIGEST_EVENING = 18;
+    public static final int DEFAULT_QUIET_START = 22;
+    public static final int DEFAULT_QUIET_END = 7;
+    public static final String DEFAULT_FEED_VIEW = "grouped";
 
     public static final int DEFAULT_RETENTION_DAYS = 30;
 
@@ -57,7 +68,7 @@ public final class InboxAiSettings {
     public static final int MODE_FLASH = 10;
     public static final int MODE_SUPER = 11;
     public static final int MODE_HIGHEST_CATALOG = MODE_SUPER;
-    public static final int DEFAULT_MODEL_MODE = MODE_TINY;
+    public static final int DEFAULT_MODEL_MODE = MODE_NONE;
 
     private InboxAiSettings() {}
 

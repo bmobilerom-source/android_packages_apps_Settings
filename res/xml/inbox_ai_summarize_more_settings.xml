@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/inbox_ai_summarize_more_title">
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_gate_screen_off"
+        android:title="@string/inbox_ai_gate_screen_off_title"
+        android:summary="@string/inbox_ai_gate_screen_off_summary"
+        android:order="0"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.InboxAiGateScreenOffController" 
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="inbox_ai_gate_dnd"
+        android:title="@string/inbox_ai_gate_dnd_title"
+        android:summary="@string/inbox_ai_gate_dnd_summary"
+        android:order="1"
+        settings:layout="@layout/system_ai_card_preference_switch"
+        settings:controller="com.bmobile.fragments.InboxAiGateDndController" 
+        android:widgetLayout="@layout/system_ai_preference_widget_switch" />
+
+</PreferenceScreen>

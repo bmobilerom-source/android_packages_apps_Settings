@@ -10,32 +10,29 @@ import android.provider.Settings;
 
 import com.android.settings.core.TogglePreferenceController;
 
-public class StudyHelperReadAloudController extends TogglePreferenceController {
+/** Enables Inbox AI debug providers and trace logging (Settings toggle, not adb-only). */
+public class InboxAiDiagnosticsController extends TogglePreferenceController {
 
-    public StudyHelperReadAloudController(Context context, String preferenceKey) {
+    public InboxAiDiagnosticsController(Context context, String preferenceKey) {
         super(context, preferenceKey);
     }
 
     @Override
     public int getAvailabilityStatus() {
-        return StudyHelperPreferenceController.isInstalled(mContext)
+        return InboxAiPreferenceController.isInstalled(mContext)
                 ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 
     @Override
     public boolean isChecked() {
         return Settings.System.getInt(mContext.getContentResolver(),
-                StudyHelperSettings.KEY_READ_ALOUD, 0) == 1;
+                InboxAiSettings.KEY_DIAGNOSTICS, 0) == 1;
     }
 
     @Override
     public boolean setChecked(boolean isChecked) {
-        final boolean success = Settings.System.putInt(mContext.getContentResolver(),
-                StudyHelperSettings.KEY_READ_ALOUD, isChecked ? 1 : 0);
-        if (success) {
-            StudyHelperTutorBridge.notifySettingsChanged(mContext);
-        }
-        return success;
+        return Settings.System.putInt(mContext.getContentResolver(),
+                InboxAiSettings.KEY_DIAGNOSTICS, isChecked ? 1 : 0);
     }
 
     @Override
