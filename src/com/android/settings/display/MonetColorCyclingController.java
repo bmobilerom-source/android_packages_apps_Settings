@@ -28,9 +28,6 @@ public class MonetColorCyclingController extends BasePreferenceController
 
     public MonetColorCyclingController(Context context, String preferenceKey) {
         super(context, preferenceKey);
-        if (Settings.Secure.getInt(mContext.getContentResolver(), "monet_color_cycling", 0) == 1) {
-            MonetColorCycleScheduler.start(mContext);
-        }
     }
 
     @Override
@@ -43,23 +40,25 @@ public class MonetColorCyclingController extends BasePreferenceController
         super.updateState(preference);
         if (preference instanceof SwitchPreference) {
             SwitchPreference switchPreference = (SwitchPreference) preference;
-            boolean isEnabled = Settings.Secure.getInt(mContext.getContentResolver(),
-                    "monet_color_cycling", 0) == 1;
-            switchPreference.setChecked(isEnabled);
+            switchPreference.setChecked(MonetColorCycleScheduler.isCyclingEnabled(mContext));
         }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        boolean isEnabled = (Boolean) newValue;
+        final boolean isEnabled = (Boolean) newValue;
+
+        if (!Settings.Secure.putInt(mContext.getContentResolver(),
+                MonetColorCycleScheduler.KEY_COLOR_CYCLING, isEnabled ? 1 : 0)) {
+            return false;
+        }
 
         if (isEnabled) {
-            MonetColorCycleScheduler.start(mContext);
+            MonetColorCycleScheduler.enable(mContext);
         } else {
             MonetColorCycleScheduler.stop(mContext);
         }
 
-        return Settings.Secure.putInt(mContext.getContentResolver(),
-                "monet_color_cycling", isEnabled ? 1 : 0);
+        return true;
     }
 }

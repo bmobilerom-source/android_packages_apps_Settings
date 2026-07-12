@@ -25,8 +25,6 @@ import android.provider.Settings;
 public class MonetColorCycleReceiver extends BroadcastReceiver {
     public static final String ACTION_COLOR_CYCLE = "com.android.settings.action.COLOR_CYCLE";
 
-    private static final int CYCLE_INTERVAL_MS = 60_000;
-
     private static final int[] CYCLE_COLORS = {
         0xFF8921C2, 0xFFFE39A4, 0xFF00CED1, 0xFFFF5800, 0xFFFF0000,
         0xFF2F46FA, 0xFF55FC77, 0xFFFB7443, 0xFF00D61C, 0xFF0346F4,
@@ -36,11 +34,22 @@ public class MonetColorCycleReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (!ACTION_COLOR_CYCLE.equals(intent.getAction())) {
+        if (intent == null) {
             return;
         }
 
-        if (Settings.Secure.getInt(context.getContentResolver(), "monet_color_cycling", 0) != 1) {
+        final String action = intent.getAction();
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+            MonetColorCycleScheduler.rescheduleIfEnabled(context);
+            return;
+        }
+
+        if (!ACTION_COLOR_CYCLE.equals(action)) {
+            return;
+        }
+
+        if (!MonetColorCycleScheduler.isCyclingEnabled(context)) {
+            MonetColorCycleScheduler.stop(context);
             return;
         }
 
@@ -49,11 +58,16 @@ public class MonetColorCycleReceiver extends BroadcastReceiver {
     }
 
     static void applyNextCycle(Context context) {
+        if (!MonetColorCycleScheduler.isCyclingEnabled(context)) {
+            return;
+        }
+
         int index = Settings.Secure.getInt(context.getContentResolver(),
-                "monet_color_cycle_index", 0);
+                MonetColorCycleScheduler.KEY_CYCLE_INDEX, 0);
         int color = CYCLE_COLORS[index % CYCLE_COLORS.length];
         index = (index + 1) % CYCLE_COLORS.length;
-        Settings.Secure.putInt(context.getContentResolver(), "monet_color_cycle_index", index);
+        Settings.Secure.putInt(context.getContentResolver(),
+                MonetColorCycleScheduler.KEY_CYCLE_INDEX, index);
 
         String style = MonetThemeApplier.getCurrentStyle(context);
         MonetThemeApplier.applyPreset(context, color, style, index);

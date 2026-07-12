@@ -24,32 +24,48 @@ import android.provider.Settings;
 
 /** Schedules repeating Monet color cycle alarms. */
 public final class MonetColorCycleScheduler {
+
+    static final String KEY_COLOR_CYCLING = "monet_color_cycling";
+    static final String KEY_CYCLE_INDEX = "monet_color_cycle_index";
+
     private static final int CYCLE_INTERVAL_MS = 60_000;
+    /** Distinct from other Monet alarms (e.g. time-based uses request code 0). */
+    private static final int ALARM_REQUEST_CODE = 0x4D4F4E45;
 
     private MonetColorCycleScheduler() {
     }
 
-    public static void start(Context context) {
-        Settings.Secure.putInt(context.getContentResolver(), "monet_color_cycle_index", 0);
+    static boolean isCyclingEnabled(Context context) {
+        return Settings.Secure.getInt(context.getContentResolver(), KEY_COLOR_CYCLING, 0) == 1;
+    }
+
+    /** User enabled cycling: apply the first swatch and arm the repeating alarm. */
+    public static void enable(Context context) {
+        if (!isCyclingEnabled(context)) {
+            return;
+        }
+        Settings.Secure.putInt(context.getContentResolver(), KEY_CYCLE_INDEX, 0);
         MonetColorCycleReceiver.applyNextCycle(context);
         scheduleNext(context);
     }
 
+    /** User disabled cycling: cancel alarms and do not change the current theme. */
     public static void stop(Context context) {
-        AlarmManager alarmManager = context.getSystemService(AlarmManager.class);
-        if (alarmManager == null) {
+        cancelAlarm(context);
+    }
+
+    /** After boot, reschedule only when cycling remains enabled (no immediate color jump). */
+    public static void rescheduleIfEnabled(Context context) {
+        if (!isCyclingEnabled(context)) {
+            cancelAlarm(context);
             return;
         }
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(
-                context, 0,
-                new Intent(MonetColorCycleReceiver.ACTION_COLOR_CYCLE)
-                        .setPackage(context.getPackageName()),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        alarmManager.cancel(pendingIntent);
+        scheduleNext(context);
     }
 
     static void scheduleNext(Context context) {
-        if (Settings.Secure.getInt(context.getContentResolver(), "monet_color_cycling", 0) != 1) {
+        if (!isCyclingEnabled(context)) {
+            cancelAlarm(context);
             return;
         }
 
@@ -58,14 +74,26 @@ public final class MonetColorCycleScheduler {
             return;
         }
 
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(
-                context, 0,
-                new Intent(MonetColorCycleReceiver.ACTION_COLOR_CYCLE)
-                        .setPackage(context.getPackageName()),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         alarmManager.setExactAndAllowWhileIdle(
                 AlarmManager.RTC_WAKEUP,
                 System.currentTimeMillis() + CYCLE_INTERVAL_MS,
-                pendingIntent);
+                getPendingIntent(context));
+    }
+
+    private static void cancelAlarm(Context context) {
+        AlarmManager alarmManager = context.getSystemService(AlarmManager.class);
+        if (alarmManager == null) {
+            return;
+        }
+        alarmManager.cancel(getPendingIntent(context));
+    }
+
+    private static PendingIntent getPendingIntent(Context context) {
+        return PendingIntent.getBroadcast(
+                context,
+                ALARM_REQUEST_CODE,
+                new Intent(MonetColorCycleReceiver.ACTION_COLOR_CYCLE)
+                        .setPackage(context.getPackageName()),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }
