@@ -1529,6 +1529,22 @@
                        android:value="@string/menu_key_wallpaper"/>
         </activity>
 
+        <!-- Dedicated On-The-Go activity (do NOT put this intent on SubSettings — see
+             errors/onthego-intent-routing-fix.md). Used by ActivityLauncherUtils. -->
+        <activity android:name="Settings$OnTheGoModeActivity"
+                  android:label="@string/onthegomode_title"
+                  android:exported="true"
+                  android:theme="@style/Theme.Settings.NoActionBar">
+            <intent-filter android:priority="1">
+                <action android:name="android.settings.SYSTEM_SETTINGS_ONTHEGO" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.bmobile.fragments.OnTheGoSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_display"/>
+        </activity>
+
         <activity android:name=".wallpaper.WallpaperSuggestionActivity"
                   android:label="@string/wallpaper_settings_title"
                   android:icon="@drawable/ic_wallpaper"

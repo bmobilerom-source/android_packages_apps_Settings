@@ -511,6 +511,7 @@ public class SettingsGateway {
             QsHeader.class.getName(),
             DeviceControlsSettingsFragment.class.getName(),
             AmbientCustomizations.class.getName(),
+            com.bmobile.fragments.OnTheGoSettings.class.getName(),
             com.bmobile.fragments.SystemBasicDefaultsSettings.class.getName(),
             com.bmobile.fragments.KidsSafeBasicDefaultsSettings.class.getName(),
             com.bmobile.fragments.KidsSafeExpressiveSettings.class.getName(),

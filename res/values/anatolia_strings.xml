@@ -127,6 +127,8 @@
     <string name="display_customizations_summary">Color temperature, animation scales</string>
     <string name="display_color_settings_title">Color</string>
     <string name="display_color_settings_summary">Color calibration and modes</string>
+    <!-- DEV NOTE: Image Toolbox strings kept for future reuse. Bmobile display grid now
+         opens On-The-Go (OnTheGoSettings) instead; Yr/Display grids still use image_toolbox. -->
     <string name="image_toolbox_title">Image Toolbox</string>
     <string name="image_toolbox_summary">Advanced image processing tools</string>
     <string name="display_grid_status_bar_title">Status Bar</string>

@@ -166,10 +166,14 @@ public class BmobileDisplayPageGrid extends SettingsPreferenceFragment implement
 
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
-                    R.string.image_toolbox_title,
-                    R.string.image_toolbox_summary,
-                    "image_toolbox",
+                    R.string.onthegomode_title,
+                    R.string.onthegomode_summary,
+                    "com.bmobile.fragments.OnTheGoSettings",
                     null));
+
+            // DEV NOTE: Image Toolbox card removed from Bmobile display grid in favor of
+            // On-The-Go. Keep image_toolbox_title / image_toolbox_summary strings — they
+            // remain on Yr/Display grids and will be reused for a future Image Toolbox entry.
 
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
