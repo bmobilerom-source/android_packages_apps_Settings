@@ -161,8 +161,13 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
 
     @Override
     public boolean isChecked() {
-        return mMobileNetworkInfoEntity == null ? false
-                : mMobileNetworkInfoEntity.isMobileDataEnabled;
+        if (mMobileNetworkInfoEntity != null) {
+            return mMobileNetworkInfoEntity.isMobileDataEnabled;
+        }
+        if (mIsInSetupWizard && SubscriptionManager.isValidSubscriptionId(mSubId)) {
+            return getTelephonyManager().isDataEnabled();
+        }
+        return false;
     }
 
     @Override
@@ -174,7 +179,18 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
 
     private void update() {
 
-        if (mSubscriptionInfoEntity == null || mPreference == null) {
+        if (mPreference == null) {
+            return;
+        }
+
+        if (mSubscriptionInfoEntity == null) {
+            if (mIsInSetupWizard && SubscriptionManager.isValidSubscriptionId(mSubId)) {
+                mPreference.setVisible(isAvailable());
+                mPreference.setEnabled(true);
+                mPreference.setSelectable(true);
+                mPreference.setSummary(R.string.mobile_data_settings_summary);
+                mPreference.setChecked(isChecked());
+            }
             return;
         }
 
@@ -201,11 +217,16 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
     public void init(FragmentManager fragmentManager, int subId,
             SubscriptionInfoEntity subInfoEntity, MobileNetworkInfoEntity networkInfoEntity) {
         mFragmentManager = fragmentManager;
-        mSubId = subId;
-        mTelephonyManager = null;
-        mTelephonyManager = getTelephonyManager();
+        updateSubscriptionId(subId);
         mSubscriptionInfoEntity = subInfoEntity;
         mMobileNetworkInfoEntity = networkInfoEntity;
+    }
+
+    public void updateSubscriptionId(int subId) {
+        if (mSubId != subId) {
+            mSubId = subId;
+            mTelephonyManager = null;
+        }
     }
 
     private TelephonyManager getTelephonyManager() {
@@ -227,6 +248,9 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
 
     @VisibleForTesting
     boolean isDialogNeeded() {
+        if (mIsInSetupWizard) {
+            return false;
+        }
         final boolean enableData = !isChecked();
         mTelephonyManager = getTelephonyManager();
         final boolean isMultiSim = (mTelephonyManager.getActiveModemCount() > 1);

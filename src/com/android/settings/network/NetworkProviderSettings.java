@@ -108,6 +108,9 @@ import com.google.android.setupcompat.template.FooterButtonStyleUtils;
 import com.google.android.setupcompat.util.WizardManagerHelper;
 import com.google.android.setupdesign.GlifPreferenceLayout;
 
+import com.android.settingslib.core.AbstractPreferenceController;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -284,7 +287,22 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     public NetworkProviderSettings() {
         super(DISALLOW_CONFIG_WIFI);
-        mSubId = resolveMobileDataSubscriptionId(null);
+    }
+
+    @Override
+    protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        final List<AbstractPreferenceController> controllers = new ArrayList<>();
+        if (!showAnySubscriptionInfo(context)) {
+            return controllers;
+        }
+        mIsInSetupWizard = getActivity() != null
+                && WizardManagerHelper.isAnySetupWizard(getActivity().getIntent());
+        mSubId = resolveMobileDataSubscriptionId(context);
+        mMobileDataPreferenceController = new MobileDataPreferenceController(
+                context, PREF_KEY_MOBILE_DATA_TOGGLE, getSettingsLifecycle(),
+                mSubId, mIsInSetupWizard);
+        controllers.add(mMobileDataPreferenceController);
+        return controllers;
     }
 
     /**
@@ -368,6 +386,9 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         mIsInSetupWizard = WizardManagerHelper.isAnySetupWizard(intent);
         if (mIsInSetupWizard && !SubscriptionManager.isValidSubscriptionId(mSubId)) {
             mSubId = resolveMobileDataSubscriptionId(context);
+        }
+        if (mMobileDataPreferenceController != null) {
+            mMobileDataPreferenceController.updateSubscriptionId(mSubId);
         }
 
         // TODO(b/37429702): Add animations and preference comparator back after initial screen is
@@ -494,11 +515,8 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
             return;
         }
         if (mMobileDataPreferenceController == null) {
-            mMobileDataPreferenceController = new MobileDataPreferenceController(
-                    getContext(), PREF_KEY_MOBILE_DATA_TOGGLE, getSettingsLifecycle(),
-                    mSubId, mIsInSetupWizard);
+            mMobileDataPreferenceController = use(MobileDataPreferenceController.class);
         }
-        mMobileDataPreferenceController.displayPreference(getPreferenceScreen());
     }
 
     private void addNetworkMobileProviderController() {
@@ -575,6 +593,10 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         if (mIsInSetupWizard) {
             mConfigureWifiSettingsPreference.setVisible(false);
             mDataUsagePreference.setVisible(false);
+        }
+
+        if (mMobileDataPreferenceController != null) {
+            mMobileDataPreferenceController.init(getParentFragmentManager(), mSubId, null, null);
         }
 
         if (savedInstanceState != null) {
