@@ -10,7 +10,7 @@
         settings:searchable="false"
         android:order="-1999"
         settings:lottie_rawRes="@raw/Permission"/>
-        
+
     <!-- TODO: On devices with fast charging and stay awake charging enabled, this option will be enabled -->
     <!--
     <PreferenceCategory
@@ -33,9 +33,18 @@
     </PreferenceCategory>
     -->
 
+    <Preference
+        android:key="security_advanced_settings"
+        android:title="@string/security_advanced_settings"
+        android:summary="@string/summary_placeholder"
+        android:order="10"
+        settings:layout="@layout/adaptive_preference_card_top"
+        android:fragment="com.android.settings.security.SecurityAdvancedSettings" />
+
     <PreferenceCategory
         android:title="Developer &amp; USB Security"
-        android:key="developer_usb_category">
+        android:key="developer_usb_category"
+        android:order="20">
 
         <SwitchPreference
             android:key="usb_debugging"
@@ -55,23 +64,6 @@
             settings:layout="@layout/system_warning_preference_card" />
 
     </PreferenceCategory>
-
-
-    <Preference
-        android:key="security_advanced_settings"
-        android:title="@string/security_advanced_settings"
-        android:summary="@string/summary_placeholder"
-        android:order="40"
-        settings:layout="@layout/adaptive_preference_card_top"
-        android:fragment="com.android.settings.security.SecurityAdvancedSettings" />
-
-    <Preference
-        android:key="nav_settings_backup_restore"
-        android:title="@string/settings_backup_restore_title"
-        android:summary="@string/settings_backup_restore_intro_summary"
-        android:order="50"
-        android:fragment="com.bmobile.fragments.SettingsBackupRestore"
-        settings:layout="@layout/system_features_preference_card" />
 
     <Preference
         android:key="advanced_protection_settings"
@@ -117,5 +109,13 @@
             android:targetPackage="com.bmobile.usageglow"
             android:targetClass="com.bmobile.usageglow.MainActivity" />
     </Preference>
+
+    <Preference
+        android:key="nav_settings_backup_restore"
+        android:title="@string/settings_backup_restore_title"
+        android:summary="@string/settings_backup_restore_intro_summary"
+        android:order="200"
+        android:fragment="com.bmobile.fragments.SettingsBackupRestore"
+        settings:layout="@layout/system_features_preference_card" />
 
 </PreferenceScreen>

@@ -19,6 +19,7 @@ package com.bmobile.fragments;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -43,6 +44,15 @@ public class ZenithController extends BasePreferenceController {
     @Override
     public int getAvailabilityStatus() {
         return isInstalled(mContext) ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(androidx.preference.Preference preference) {
+        if (TextUtils.equals(preference.getKey(), getPreferenceKey())) {
+            launch(mContext);
+            return true;
+        }
+        return super.handlePreferenceTreeClick(preference);
     }
 
     public static boolean isInstalled(@NonNull Context context) {

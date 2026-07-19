@@ -51,12 +51,15 @@
         settings:highlightableMenuKey="@string/menu_key_apps"/>
 	-->
 		
+	<!-- Notifications hidden per user request (YR Study) -->
+	<!--
 	<com.android.settings.widget.HomepagePreference
         android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
         android:key="top_level_notifications"
         android:order="-100"
         android:title="@string/configure_notification_settings"
         settings:highlightableMenuKey="@string/menu_key_notifications"/>
+	-->
 		
 	<com.android.settings.widget.HomepagePreference
         android:fragment="com.android.settings.notification.SoundSettings"
@@ -120,8 +123,7 @@
         settings:highlightableMenuKey="@string/menu_key_location"
         settings:controller="com.android.settings.location.TopLevelLocationPreferenceController"/>
 
-    <!-- Emergency (hidden) -->
-    <!--
+    <!-- YR Emergency -->
     <com.android.settings.widget.HomepagePreference
         android:key="top_level_emergency"
         android:title="@string/emergency_settings_preference_title"
@@ -129,7 +131,6 @@
         android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
         settings:isPreferenceVisible="@bool/config_show_emergency_settings"
         settings:highlightableMenuKey="@string/menu_key_emergency"/>
-    -->
 
     <!-- YR Custom Dashboard (no icon ΓÇö picker lives elsewhere) -->
     <com.android.settings.widget.HomepagePreference

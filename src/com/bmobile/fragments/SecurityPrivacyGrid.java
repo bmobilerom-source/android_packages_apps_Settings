@@ -248,7 +248,8 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
                     null,
                     null,
                     true,
-                    android.provider.Settings.Global.WINDOW_IGNORE_SECURE));
+                    // WM/SystemUI honor Settings.Secure.DISABLE_SECURE_WINDOWS
+                    android.provider.Settings.Secure.DISABLE_SECURE_WINDOWS));
             
             androidx.recyclerview.widget.GridLayoutManager layoutManager =
                     new androidx.recyclerview.widget.GridLayoutManager(context, 2);

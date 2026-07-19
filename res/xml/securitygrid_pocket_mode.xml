@@ -3,19 +3,14 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/securitygrid_pocket_page_title">
 
     <com.android.settingslib.widget.IllustrationPreference
         android:key="securitygrid_pocket_illustration"
         settings:searchable="false"
         android:order="-1001"
-        app:lottie_rawRes="@raw/security" />
-
-    <PreferenceCategory
-        android:title="@string/securitygrid_pocket_page_title"
-        android:order="-1000"
-        android:layout="@layout/settings_title_header_small" />
+        app:lottie_rawRes="@raw/gesture_settings" />
 
     <com.android.settingslib.widget.TopIntroPreference
         android:key="securitygrid_pocket_intro"

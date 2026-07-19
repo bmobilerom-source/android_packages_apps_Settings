@@ -9,7 +9,11 @@
     <!-- bMobile User Info -->
     <string name="bmobile_userinfo_title">User info</string>
     <string name="user_action_hub_title">User hub</string>
-    <string name="user_action_hub_summary">Your control center — accounts, apps, security, and quick actions</string>
+    <string name="user_action_hub_summary">Accounts, apps, and quick actions</string>
+    <string name="userinfo_quick_access_title">Quick Access</string>
+    <string name="userinfo_qa_store_title">Store</string>
+    <string name="userinfo_qa_store_summary">Open Aurora Store</string>
+    <string name="userinfo_qa_guides_title">Guides</string>
 
     <!-- Atomichub2 card titles (User hub horizontal scroll + big card) -->
     <string name="atomichub2_card_accounts_title">Accounts</string>
@@ -46,14 +50,14 @@
 
     <!-- TODO(production): Remove with battery_mainuser_hub in power_usage_summary.xml — dev/QA only -->
     <string name="battery_dev_user_hub_title">Power profile lab</string>
-    <string name="battery_dev_user_hub_summary">Battery-page test shortcut to display grid and dashboard picker</string>
-    <string name="bmobile_userinfo_summary">This is where you can keep things personal. This is for you and only you - no one else but you. This is your own special zone.</string>
+    <string name="battery_dev_user_hub_summary">Opens the parent User hub</string>
+    <string name="bmobile_userinfo_summary">Your profile home — swipe the Quick Access cards for accounts, safety, chat, and journal.</string>
     <string name="bmobile_userinfo_confirm_credential_title">Confirm your device credential</string>
     <string name="bmobile_userinfo_confirm_credential_description">Authentication required to access User Information settings</string>
     
     <!-- bMobile Accounts -->
-    <string name="bmobile_accounts_title">bMobile accounts</string>
-    <string name="bmobile_accounts_summary">View and manage your accounts (Google, Outlook, others)</string>
+    <string name="bmobile_accounts_title">Accounts</string>
+    <string name="bmobile_accounts_summary">Add and manage accounts</string>
 
     <!-- Zenith (digital wellbeing) -->
     <string name="zenith_title">Zenith</string>
@@ -82,7 +86,7 @@
     <!-- SafeAlert -->
     <string name="bmobile_safealert_category">SafeAlert</string>
     <string name="bmobile_safealert_sos_mode_title">SOS mode</string>
-    <string name="bmobile_safealert_sos_mode_summary">Choose Off, SMS, or Full — sets shake, SMS, and siren toggles</string>
+    <string name="bmobile_safealert_sos_mode_summary">Shake, SMS, and siren</string>
     <string name="bmobile_safealert_settings_title">SafeAlert developer settings</string>
     <string name="bmobile_safealert_settings_summary">All toggles, sensitivity, and test tools</string>
     <string name="bmobile_safealert_not_installed">Emergency information is not installed — SafeAlert is unavailable</string>
@@ -163,7 +167,12 @@
     <string name="session_messenger_intro_title">Your chat</string>
     <string name="session_messenger_intro_summary">Open Arcane messenger</string>
     <string name="daily_journal_title">Daily Journal</string>
-    <string name="daily_journal_summary">Open Daily You journal</string>
+    <string name="daily_journal_summary">Open Daily You</string>
+
+    <!-- BMobile / YR User Info → Kids Safety (not the layout dashboard title) -->
+    <string name="bmobile_kidsafety_guides_title">Kids Safety Guides</string>
+    <string name="bmobile_kidsafety_guides_summary">Offline emergency guides</string>
+    <string name="bmobile_kidsafety_guides_unavailable">Kids Safety Guides is not available</string>
     
     <!-- Private Space -->
     <string name="private_space_title">Private space</string>
@@ -471,6 +480,6 @@
     <string name="display_rotation_title">Display rotation</string>
 
     <!-- UserInfo Bubble Setting -->
-    <string name="userinfo_bubble_setting_description">Configure bubble notification settings</string>
+    <string name="userinfo_bubble_setting_description">Your Action Hub — accounts, apps, privacy tools, and System AI in one place.</string>
 </resources>
 

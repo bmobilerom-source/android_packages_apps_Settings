@@ -49,7 +49,25 @@ public class BMobileUserInfoFragment extends SettingsPreferenceFragment {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(getPrefXmlResId());
         updateUserHubVisibility();
+        hideQuickAccessExtras();
         context = getActivity();
+    }
+
+    /** Private Space stays off. */
+    private void hideQuickAccessExtras() {
+        Preference privateSpace = findPreference("private_space_access");
+        if (privateSpace != null) {
+            privateSpace.setVisible(false);
+        }
+    }
+
+    private boolean isEmergencyInfoInstalled() {
+        try {
+            requireContext().getPackageManager().getPackageInfo("com.android.emergency", 0);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override
@@ -193,27 +211,80 @@ public class BMobileUserInfoFragment extends SettingsPreferenceFragment {
         String key = preference.getKey();
         android.util.Log.d("BMobileUserInfoFragment", "onPreferenceTreeClick called for key: " + key);
 
-        // Handle private space preferences
+        // Private Space is hidden from Quick Access — keep handler for deep links only.
         if ("private_space_access".equals(key) || "private_space_security".equals(key)) {
-            android.util.Log.d("BMobileUserInfoFragment", "Launching Private Space Setup Activity");
-
             try {
-                // Launch Private Space Setup Activity directly using Intent
-                android.content.Intent intent = new android.content.Intent();
-                intent.setClassName("com.android.settings", "com.android.settings.privatespace.PrivateSpaceSetupActivity");
-                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                Intent intent = new Intent();
+                intent.setClassName("com.android.settings",
+                        "com.android.settings.privatespace.PrivateSpaceSetupActivity");
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 getActivity().startActivity(intent);
-
-                android.util.Log.d("BMobileUserInfoFragment", "Private Space Setup Activity launched successfully");
                 return true;
             } catch (Exception e) {
-                android.util.Log.e("BMobileUserInfoFragment", "Failed to launch Private Space Setup Activity", e);
-                android.widget.Toast.makeText(getContext(), "Unable to open Private Space", android.widget.Toast.LENGTH_SHORT).show();
+                android.util.Log.e("BMobileUserInfoFragment",
+                        "Failed to launch Private Space Setup Activity", e);
+                android.widget.Toast.makeText(getContext(), "Unable to open Private Space",
+                        android.widget.Toast.LENGTH_SHORT).show();
                 return false;
             }
         }
 
+        if (com.bmobile.fragments.SafeAlertTestPreferenceController.KEY_SOS_MODE.equals(key)) {
+            return openSosMode();
+        }
+
+        if ("bmobile_kidsafety".equals(key) || "yr_kidsafety".equals(key)) {
+            return openKidsafetyGuides();
+        }
+
         return super.onPreferenceTreeClick(preference);
+    }
+
+    private boolean openSosMode() {
+        final Context ctx = getContext();
+        if (ctx == null) {
+            return true;
+        }
+        if (!isEmergencyInfoInstalled()) {
+            android.widget.Toast.makeText(ctx, R.string.bmobile_safealert_not_installed,
+                    android.widget.Toast.LENGTH_LONG).show();
+            return true;
+        }
+        try {
+            Intent intent = new Intent("com.bmobile.safealert.OPEN_SETTINGS");
+            intent.setClassName("com.android.emergency",
+                    "com.bmobile.safealert.ui.SafeAlertSettingsActivity");
+            intent.putExtra("com.bmobile.safealert.extra.INITIAL_SCREEN", "sos_mode");
+            startActivity(intent);
+        } catch (Exception e) {
+            android.util.Log.e("BMobileUserInfoFragment", "Failed to open SOS mode", e);
+            android.widget.Toast.makeText(ctx, R.string.bmobile_safealert_open_failed,
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+        return true;
+    }
+
+    private boolean openKidsafetyGuides() {
+        final Context ctx = getContext();
+        if (ctx == null) {
+            return true;
+        }
+        if (!isEmergencyInfoInstalled()) {
+            android.widget.Toast.makeText(ctx, R.string.bmobile_kidsafety_guides_unavailable,
+                    android.widget.Toast.LENGTH_LONG).show();
+            return true;
+        }
+        try {
+            Intent intent = new Intent("com.bmobile.safealert.OPEN_KIDSAFETY");
+            intent.setClassName("com.android.emergency",
+                    "com.bmobile.safealert.ui.SafeAlertKidsafetyActivity");
+            startActivity(intent);
+        } catch (Exception e) {
+            android.util.Log.e("BMobileUserInfoFragment", "Failed to open Kids Safety Guides", e);
+            android.widget.Toast.makeText(ctx, R.string.bmobile_kidsafety_guides_unavailable,
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+        return true;
     }
 }
 

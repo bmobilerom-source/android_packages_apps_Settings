@@ -84,23 +84,24 @@ public class KsSystemGrid extends SettingsPreferenceFragment implements
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.system_navigation_title,
-                R.string.system_grid_navigation_summary,
+                0,
                 "com.android.settings.gestures.SystemNavigationGestureSettings"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.languages_settings,
-                R.string.system_grid_languages_summary,
+                0,
                 "com.android.settings.language.LanguageSettings"));
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.date_and_time,
-                R.string.system_grid_date_time_summary,
+                0,
                 "com.android.settings.datetime.DateTimeSettings"));
+        // Safety opens SafeAlert SOS mode
         items.add(new SystemGridAdapter.CardItem(
                 R.drawable.ic_emergency_gesture_24dp,
-                R.string.emergency_settings_preference_title,
+                R.string.ks_system_grid_safety_title,
                 0,
-                "safealert:settings"));
+                SystemGridAdapter.SAFEALERT_SOS_DESTINATION));
         items.add(new SystemGridAdapter.CardItem(
                 0,
                 R.string.system_grid_tap_title,

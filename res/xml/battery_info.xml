@@ -28,7 +28,7 @@
         android:title="@string/battery_dev_user_hub_title"
         android:summary="@string/battery_dev_user_hub_summary"
         settings:layout="@layout/adaptive_preference_card_top"
-        android:fragment="com.bmobile.fragments.DisplayPageGrid" />
+        android:fragment="com.android.settings.deviceinfo.UserInfoFragement" />
 
     <Preference
         android:key="battery_info_technology"

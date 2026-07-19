@@ -9,11 +9,16 @@
 
     <!-- YR user info intro — %1$s = branding_yr_user_name -->
     <string name="branding_yr_user_name">friend</string>
-    <string name="yr_userinfo_intro">Hi %1$s, this is your space. Keep it personal and yours alone.</string>
+    <string name="yr_userinfo_intro">Hi %1$s — this is your space. Use the Quick Access cards for chat, safety guides, and your journal.</string>
 
     <!-- YR Expressive grid: user info card (opens YrUserInfoFragment — same as YR Social profile) -->
     <string name="yr_user_info_card_title">YR User Info</string>
     <string name="yr_user_info_card_summary">Your profile and links on YR Social</string>
+
+    <!-- Shared YR/KS personalization — %1$s = display name -->
+    <string name="personalized_settings_title">%1$s\'s Settings</string>
+    <!-- %1$s = time greeting, %2$s = display name -->
+    <string name="dashboard_greeting_with_name">%1$s, %2$s</string>
 
     <!-- YR user info quick links -->
     <string name="yr_your_chat_title">Your chat</string>

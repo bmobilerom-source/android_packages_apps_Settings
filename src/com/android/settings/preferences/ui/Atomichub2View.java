@@ -18,7 +18,7 @@ import android.widget.Toast;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
-import com.bmobile.fragments.SystemAiSettingsFragment;
+import com.bmobile.fragments.SystemAiHubActivity;
 
 /**
  * Self-contained widget container for Atomichub2 that wires click actions for all cards.
@@ -76,9 +76,18 @@ public class Atomichub2View extends LinearLayout {
                 R.string.device_tweaks_title));
         setInteractiveClick(card6, () -> launchMicroGSettings(activity));
         setInteractiveClick(card7, () -> launchAuroraStore(activity));
-        setInteractiveClick(bigCard, () -> launchFragment(activity,
-                SystemAiSettingsFragment.class.getName(),
-                R.string.system_ai_title));
+        setInteractiveClick(bigCard, () -> launchSystemAiHub(activity));
+    }
+
+    private void launchSystemAiHub(Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        try {
+            activity.startActivity(SystemAiHubActivity.createIntent(activity));
+        } catch (Exception e) {
+            android.util.Log.e("Atomichub2View", "Failed to launch System AI hub", e);
+        }
     }
 
     private void setInteractiveClick(View v, Runnable action) {

@@ -71,8 +71,8 @@
     <!-- Wellbeing -->
     <string name="wellbeing_title">Wellbeing</string>
 
-    <!-- User info -->
-    <string name="userinfo_bubble_setting_description">Welcome to your Control Center - the ultimate hub for device management and personalization! Access powerful tools for app management, accounts, privacy, security, and customization.</string>
+    <!-- User info — Parent Action Hub intro -->
+    <string name="userinfo_bubble_setting_description">Your Action Hub — accounts, apps, privacy tools, and System AI in one place.</string>
     <string name="default_user">Default User</string>
 
     <!-- Privacy -->

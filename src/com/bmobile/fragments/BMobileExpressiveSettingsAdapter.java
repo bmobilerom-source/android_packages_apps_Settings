@@ -63,13 +63,22 @@ public class BMobileExpressiveSettingsAdapter extends RecyclerView.Adapter<BMobi
         final int summaryResId;
         public final String destFragment;
         final Integer iconResId;
-        
-        public CardItem(int cardType, int titleResId, int summaryResId, String destFragment, Integer iconResId) {
+        /** When non-null, shown instead of {@link #titleResId}. */
+        final CharSequence titleOverride;
+
+        public CardItem(int cardType, int titleResId, int summaryResId, String destFragment,
+                Integer iconResId) {
+            this(cardType, titleResId, summaryResId, destFragment, iconResId, null);
+        }
+
+        public CardItem(int cardType, int titleResId, int summaryResId, String destFragment,
+                Integer iconResId, CharSequence titleOverride) {
             this.cardType = cardType;
             this.titleResId = titleResId;
             this.summaryResId = summaryResId;
             this.destFragment = destFragment;
             this.iconResId = iconResId;
+            this.titleOverride = titleOverride;
         }
     }
 
@@ -155,7 +164,11 @@ public class BMobileExpressiveSettingsAdapter extends RecyclerView.Adapter<BMobi
             
             // Set title and summary with high contrast colors for visibility
             if (holder.titleView != null) {
-                holder.titleView.setText(item.titleResId);
+                if (item.titleOverride != null) {
+                    holder.titleView.setText(item.titleOverride);
+                } else {
+                    holder.titleView.setText(item.titleResId);
+                }
                 // Use black text on light gradients, white on dark
                 holder.titleView.setTextColor(currentIsDarkMode ? 
                     activity.getResources().getColor(android.R.color.white, null) :

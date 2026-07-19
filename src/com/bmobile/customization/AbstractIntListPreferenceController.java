@@ -76,16 +76,15 @@ public abstract class AbstractIntListPreferenceController extends BasePreference
         ContentResolver resolver = mContext.getContentResolver();
         try {
             if (isSecure()) {
-                return Settings.Secure.putInt(resolver, getSettingKey(), value);
+                Settings.Secure.putInt(resolver, getSettingKey(), value);
+            } else {
+                Settings.System.putInt(resolver, getSettingKey(), value);
             }
-            return Settings.System.putInt(resolver, getSettingKey(), value);
         } catch (SecurityException | IllegalArgumentException e) {
             android.util.Log.w("IntListPrefCtrl",
                     "Settings write blocked for " + getSettingKey() + ": " + e.getMessage());
-            return false;
         } catch (RuntimeException e) {
             android.util.Log.w("IntListPrefCtrl", "Settings write failed for " + getSettingKey(), e);
-            return false;
         }
     }
 }

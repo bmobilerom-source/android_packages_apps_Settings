@@ -22,7 +22,6 @@ import android.app.AlertDialog;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
@@ -35,8 +34,10 @@ import android.widget.TextView;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.deviceinfo.UserDisplayNameHelper;
 import com.android.settings.widget.EntityHeaderController;
 import com.android.settingslib.widget.LayoutPreference;
+import com.android.settingslib.widget.TopIntroPreference;
 
 import java.io.FileNotFoundException;
 
@@ -44,8 +45,7 @@ import java.io.FileNotFoundException;
 public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
 
     private static final String KEY_USER_CARD = "kidssafe_user_header";
-    private static final String PREFS_NAME = "kidssafe_user_profile";
-    private static final String KEY_DISPLAY_NAME = "display_name";
+    private static final String KEY_INTRO = "kidssafe_userinfo_desc";
 
     private ImageView mAvatarView;
 
@@ -59,6 +59,7 @@ public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
     public void onResume() {
         super.onResume();
         bindUserCard();
+        bindIntro();
     }
 
     @Override
@@ -86,16 +87,27 @@ public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
         }
     }
 
-    private SharedPreferences profilePrefs() {
-        return requireContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-    }
-
     private String getDisplayName() {
-        return profilePrefs().getString(KEY_DISPLAY_NAME, "");
+        return UserDisplayNameHelper.getDisplayName(requireContext());
     }
 
     private void saveDisplayName(String name) {
-        profilePrefs().edit().putString(KEY_DISPLAY_NAME, name.trim()).commit();
+        UserDisplayNameHelper.setDisplayName(requireContext(), name);
+    }
+
+    private void bindIntro() {
+        final Context context = getContext();
+        if (context == null || getPreferenceScreen() == null) {
+            return;
+        }
+        final TopIntroPreference intro =
+                (TopIntroPreference) getPreferenceScreen().findPreference(KEY_INTRO);
+        if (intro == null) {
+            return;
+        }
+        final String name = UserDisplayNameHelper.getEffectiveName(
+                context, R.string.branding_yr_user_name);
+        intro.setTitle(context.getString(R.string.kidssafe_userinfo_summary, name));
     }
 
     private void bindUserCard() {
@@ -174,6 +186,7 @@ public class KidsSafeUserInfoFragment extends SettingsPreferenceFragment {
                     titleView.setText(TextUtils.isEmpty(name)
                             ? getString(R.string.kidssafe_owner_name_hint)
                             : name);
+                    bindIntro();
                     bindUserCard();
                 })
                 .setNegativeButton(android.R.string.cancel, null)

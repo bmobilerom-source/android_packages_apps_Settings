@@ -6,7 +6,6 @@ package com.android.settings.deviceinfo;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.EditText;
@@ -20,8 +19,6 @@ import com.android.settingslib.widget.TopIntroPreference;
 public class YrUserInfoFragment extends BMobileUserInfoFragment {
 
     private static final String KEY_INTRO = "yr_userinfo_intro";
-    private static final String PREFS_NAME = "yr_user_profile";
-    private static final String KEY_DISPLAY_NAME = "display_name";
 
     @Override
     protected int getPrefXmlResId() {
@@ -40,24 +37,17 @@ public class YrUserInfoFragment extends BMobileUserInfoFragment {
         bindYrProfile();
     }
 
-    private SharedPreferences profilePrefs() {
-        return requireContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-    }
-
     private String getDisplayName() {
-        return profilePrefs().getString(KEY_DISPLAY_NAME, "");
+        return UserDisplayNameHelper.getDisplayName(requireContext());
     }
 
     private void saveDisplayName(String name) {
-        profilePrefs().edit().putString(KEY_DISPLAY_NAME, name.trim()).commit();
+        UserDisplayNameHelper.setDisplayName(requireContext(), name);
     }
 
     private String getEffectiveName() {
-        final String saved = getDisplayName();
-        if (!TextUtils.isEmpty(saved)) {
-            return saved;
-        }
-        return getString(R.string.branding_yr_user_name);
+        return UserDisplayNameHelper.getEffectiveName(
+                requireContext(), R.string.branding_yr_user_name);
     }
 
     private void bindYrProfile() {

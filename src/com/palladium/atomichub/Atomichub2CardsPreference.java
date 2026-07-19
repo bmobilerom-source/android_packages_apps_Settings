@@ -18,7 +18,7 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
-import com.bmobile.fragments.SystemAiSettingsFragment;
+import com.bmobile.fragments.SystemAiHubActivity;
 
 public class Atomichub2CardsPreference extends Preference {
 
@@ -61,9 +61,17 @@ public class Atomichub2CardsPreference extends Preference {
             bigCard.setClickable(true);
             bigCard.setFocusable(true);
             bigCard.setHapticFeedbackEnabled(true);
-            bigCard.setOnClickListener(view -> launch(
-                    SystemAiSettingsFragment.class.getName(),
-                    R.string.system_ai_title));
+            bigCard.setOnClickListener(view -> {
+                Activity activity = findActivity(getContext());
+                if (activity == null) {
+                    return;
+                }
+                try {
+                    activity.startActivity(SystemAiHubActivity.createIntent(activity));
+                } catch (Exception e) {
+                    android.util.Log.e("Atomichub2Cards", "Failed to launch System AI hub", e);
+                }
+            });
         }
     }
 

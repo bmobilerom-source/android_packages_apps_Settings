@@ -142,13 +142,13 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
                     "com.bmobile.fragments.BmobileDisplayPageGrid",
                     R.drawable.ic_settings_display_filled));
             
-            // Battery
+            // Battery → BMobile User Info
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.power_usage_summary_title,
-                    R.string.summary_placeholder,
-                    "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary",
-                    R.drawable.ic_settings_battery_filled));
+                    R.string.bmobile_userinfo_title,
+                    R.string.bmobile_userinfo_summary,
+                    "com.android.settings.deviceinfo.BMobileUserInfoFragment",
+                    R.drawable.ic_account_circle_24dp));
             
             // System
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
@@ -183,13 +183,13 @@ public class BMobileExpressiveSettings extends SettingsPreferenceFragment {
                     "com.android.settings.location.LocationSettings",
                     R.drawable.ic_settings_location_filled));
             
-            // Accessibility
+            // Accessibility → Emergency
             items.add(new BMobileExpressiveSettingsAdapter.CardItem(
                     BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.accessibility_settings,
-                    R.string.accessibility_settings_summary,
-                    "com.android.settings.accessibility.AccessibilitySettings",
-                    R.drawable.ic_settings_accessibility_filled));
+                    R.string.emergency_settings_preference_title,
+                    R.string.emergency_dashboard_summary,
+                    "com.android.settings.emergency.EmergencyDashboardFragment",
+                    R.drawable.ic_settings_emergency_filled));
 
             RestrictedDashboardContentHelper.filterExpressiveGridItems(context, items);
             rv.setAdapter(new BMobileExpressiveSettingsAdapter(activity, items, getMetricsCategory()));

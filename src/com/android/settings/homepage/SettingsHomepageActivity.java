@@ -349,13 +349,25 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             // Debug logging
             Log.d(TAG, "setContextualMessages: userTitle=" + (userTitle != null ? "found" : "null") + 
                   ", homepageTitle=" + (homepageTitle != null ? "found" : "null"));
+
+            final int style = DashboardStyleHelper.getDashboardStyle(this);
+            final boolean personalize = DashboardStyleHelper.isYrStyle(style)
+                    || DashboardStyleHelper.isKidsSafeStyle(style);
             
             // Set user title if found
             if (userTitle != null) {
                 userTitle.setVisibility(View.VISIBLE);
                 userTitle.setTextColor(Utils.getColorAttrDefaultColor(this, android.R.attr.textColorPrimary));
-                userTitle.setText(getString(R.string.settings_label));
-                Log.d(TAG, "setContextualMessages: Set user title to: " + getString(R.string.settings_label));
+                if (personalize) {
+                    final int fallback = DashboardStyleHelper.isKidsSafeStyle(style)
+                            ? R.string.kidssafe_settings_title
+                            : R.string.settings_label;
+                    userTitle.setText(com.android.settings.deviceinfo.UserDisplayNameHelper
+                            .getPersonalizedSettingsTitle(this, fallback));
+                } else {
+                    userTitle.setText(getString(R.string.settings_label));
+                }
+                Log.d(TAG, "setContextualMessages: Set user title to: " + userTitle.getText());
             } else {
                 Log.w(TAG, "setContextualMessages: userTitle is null!");
             }
@@ -366,6 +378,10 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                 homepageTitle.setTextColor(Utils.getColorAttrDefaultColor(this, android.R.attr.textColorSecondary));
                 
                 String contextualMessage = getContextualMessage();
+                if (personalize) {
+                    contextualMessage = com.android.settings.deviceinfo.UserDisplayNameHelper
+                            .formatGreetingWithName(this, contextualMessage);
+                }
                 homepageTitle.setText(contextualMessage);
                 Log.d(TAG, "setContextualMessages: Set homepage title to: " + contextualMessage);
             } else {
@@ -441,6 +457,13 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             mCallback = new SplitInfoCallback(this);
             mSplitControllerAdapter.addSplitListener(this, Runnable::run, mCallback);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh personalized greeting / title after editing display name.
+        setContextualMessages();
     }
 
     @Override

@@ -33,8 +33,37 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
         super.onCreate(icicle);
         try {
             addPreferencesFromResource(R.xml.kidssafe_expressive_settings);
+            applyPersonalizedTitle();
         } catch (Exception e) {
             android.util.Log.e("KidsSafeExpressiveSettings", "Error in onCreate", e);
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        applyPersonalizedTitle();
+    }
+
+    private void applyPersonalizedTitle() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final String title = com.android.settings.deviceinfo.UserDisplayNameHelper
+                .getPersonalizedSettingsTitle(context, R.string.kidssafe_settings_title);
+        final androidx.preference.PreferenceScreen screen = getPreferenceScreen();
+        if (screen != null) {
+            screen.setTitle(title);
+            final androidx.preference.Preference header =
+                    screen.findPreference("kidssafe_expressive_title_category");
+            if (header != null) {
+                header.setTitle(title);
+            }
+        }
+        final android.app.Activity activity = getActivity();
+        if (activity != null) {
+            activity.setTitle(title);
         }
     }
 

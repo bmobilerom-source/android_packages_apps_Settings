@@ -313,6 +313,15 @@
             </intent-filter>
         </service>
 
+        <service android:name=".applications.specialaccess.AppSecNotificationSilencerService"
+                 android:label="@string/appsec_hide_notif_title"
+                 android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+                 android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <activity android:name=".display.HeaderFilePickerActivity"
                   android:exported="false"
                   android:theme="@style/Theme.SubSettings"
@@ -3218,6 +3227,24 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:theme="@style/Theme.SubSettings" />
+
+        <activity android:name="com.bmobile.fragments.SystemAiHubActivity"
+            android:exported="false"
+            android:label="@string/system_ai_title"
+            android:theme="@style/Theme.SystemAi"
+            android:excludeFromRecents="true" />
+
+        <activity android:name="com.bmobile.fragments.StudyHelperHubActivity"
+            android:exported="false"
+            android:label="@string/study_helper_title"
+            android:theme="@style/Theme.SystemAi"
+            android:excludeFromRecents="true" />
+
+        <activity android:name="com.bmobile.fragments.InboxAiHubActivity"
+            android:exported="false"
+            android:label="@string/inbox_ai_title"
+            android:theme="@style/Theme.SystemAi"
+            android:excludeFromRecents="true" />
 
         <activity
             android:name=".Settings$StorageDashboardActivity"

@@ -28,7 +28,7 @@ import android.util.Log;
  */
 public class DashboardStyleHelper {
     private static final String TAG = "DashboardStyleHelper";
-    private static final int DEFAULT_STYLE = 7; // BMobile Home Settings (Fun Display)
+    private static final int DEFAULT_STYLE = 8; // BMobile Expressive (Home/Neo hidden from picker)
 
     public static int getDefaultStyle() {
         return DEFAULT_STYLE;
@@ -83,9 +83,9 @@ public class DashboardStyleHelper {
                 return com.android.settings.R.xml.top_level_settings_classic;
             case 6: // dashboard_style_top_level_custom_v2
                 return com.android.settings.R.xml.top_level_settings_custom_v2;
-            case 7: // dashboard_style_top_level_fun_display (default)
+            case 7: // BMobile Home (hidden from picker; kept for XML load if forced)
                 return com.android.settings.R.xml.top_level_settings_fun_display;
-            case 8: // dashboard_style_top_level_bmobile_expressive
+            case 8: // dashboard_style_top_level_bmobile_expressive (default)
                 return com.android.settings.R.xml.top_level_settings_bmobile_expressive;
             case 10: // dashboard_style_top_level_aosp → top_level_settings_aosp.xml
                 return com.android.settings.R.xml.top_level_settings_aosp;
@@ -97,13 +97,13 @@ public class DashboardStyleHelper {
                 return com.android.settings.R.xml.top_level_settings_afterlabs_grid;
             case 14: // dashboard_style_top_level_yr_expressive
                 return com.android.settings.R.xml.top_level_settings_yr_expressive;
-            case 15: // dashboard_style_top_level_bmobile_neo
+            case 15: // BMobile Neo (hidden from picker)
                 return com.android.settings.R.xml.top_level_settings_bmobile_neo;
             case 16: // dashboard_style_top_level_ks_fun
                 return com.android.settings.R.xml.top_level_settings_ks_fun;
             default:
                 Log.w(TAG, "Unknown or removed style " + style + ", using default");
-                return com.android.settings.R.xml.top_level_settings_fun_display;
+                return com.android.settings.R.xml.top_level_settings_bmobile_expressive;
         }
     }
 
@@ -115,16 +115,17 @@ public class DashboardStyleHelper {
     }
 
     public static boolean isValidStyle(int style) {
-        if (style == 3 || style == 9) {
+        // 3/9 retired; 7 BMobile Home and 15 BMobile Neo hidden from picker
+        if (style == 3 || style == 7 || style == 9 || style == 15) {
             return false;
         }
         return (style >= 0 && style <= 8) || (style >= 10 && style <= 16);
     }
 
-    /** BMobile-branded homepage layouts (Kathaleya, Everlides, Home, Expressive, Icons, DynamicTabs, Neo). */
+    /** BMobile-branded homepage layouts (Kathaleya, Everlides, Expressive, Icons, DynamicTabs). */
     public static boolean isBmobileStyle(int style) {
-        return style == 4 || style == 6 || style == 7 || style == 8
-                || style == 10 || style == 12 || style == 15;
+        return style == 4 || style == 6 || style == 8
+                || style == 10 || style == 12;
     }
 
     /** YR-branded homepage layouts (Study, School, Social, Expressive). */

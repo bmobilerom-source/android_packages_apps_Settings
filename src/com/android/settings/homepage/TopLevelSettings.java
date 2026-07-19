@@ -133,7 +133,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     "top_level_wallpaper",
             },
             {
-                    "top_level_aurora_store",
+                    "top_level_taptap",
                     "top_level_backup",
                     "top_level_notifications",
                     "top_level_system",
@@ -878,12 +878,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     R.string.summary_placeholder,
                     "com.android.settings.deviceinfo.StorageDashboardFragment",
                     R.drawable.ic_storage_filled));
+            // Battery replaced with Emergency (Kathaleya)
             items.add(new com.bmobile.fragments.MaterialDashboardGridAdapter.CardItem(
                     com.bmobile.fragments.MaterialDashboardGridAdapter.CARD_TYPE_STANDARD,
-                    R.string.power_usage_summary_title,
-                    R.string.summary_placeholder,
-                    "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary",
-                    R.drawable.ic_settings_battery_filled));
+                    R.string.emergency_settings_preference_title,
+                    R.string.emergency_dashboard_summary,
+                    "com.android.settings.emergency.EmergencyDashboardFragment",
+                    R.drawable.ic_settings_emergency_filled));
             // System removed per user request
             // About Phone, Safety Center, Security, Privacy, Wallpaper, Modes, Communal, Tips and Support removed per user request
             
@@ -907,13 +908,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     "com.android.settings.location.LocationSettings",
                     R.drawable.ic_settings_location_filled));
             
-            // Support Category (only Accessibility remains)
+            // Accessibility replaced with Accounts (Kathaleya)
             items.add(new com.bmobile.fragments.MaterialDashboardGridAdapter.CardItem(
                     com.bmobile.fragments.MaterialDashboardGridAdapter.CARD_TYPE_STANDARD,
-                    R.string.accessibility_settings,
-                    R.string.accessibility_settings_summary,
-                    "com.android.settings.accessibility.AccessibilitySettings",
-                    R.drawable.ic_settings_accessibility_filled));
+                    R.string.account_dashboard_title,
+                    R.string.summary_placeholder,
+                    "com.android.settings.accounts.AccountDashboardFragment",
+                    R.drawable.ic_settings_passwords_filled));
 
             // Setup layout manager - following DisplayPageGrid pattern
             try {
@@ -1070,12 +1071,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                             DashboardStyleHelper.getDashboardStyle(context)),
                     R.drawable.ic_settings_display_filled));
             
+            // Battery → BMobile User Info
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.power_usage_summary_title,
-                    R.string.summary_placeholder,
-                    "com.android.settings.fuelgauge.batteryusage.PowerUsageSummary",
-                    R.drawable.ic_settings_battery_filled));
+                    R.string.bmobile_userinfo_title,
+                    R.string.bmobile_userinfo_summary,
+                    "com.android.settings.deviceinfo.BMobileUserInfoFragment",
+                    R.drawable.ic_account_circle_24dp));
             
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
@@ -1105,12 +1107,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     "com.android.settings.location.LocationSettings",
                     R.drawable.ic_settings_location_filled));
             
+            // Accessibility → Emergency
             items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(
                     com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD,
-                    R.string.accessibility_settings,
-                    R.string.accessibility_settings_summary,
-                    "com.android.settings.accessibility.AccessibilitySettings",
-                    R.drawable.ic_settings_accessibility_filled));
+                    R.string.emergency_settings_preference_title,
+                    R.string.emergency_dashboard_summary,
+                    "com.android.settings.emergency.EmergencyDashboardFragment",
+                    R.drawable.ic_settings_emergency_filled));
 
             RestrictedDashboardContentHelper.filterExpressiveGridItems(context, items);
 
@@ -1224,10 +1227,14 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private void populateYrExpressiveGridItems(
             java.util.List<com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem> items) {
         final int type = com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CARD_TYPE_STANDARD;
+        final Context ctx = getContext();
+        final CharSequence yrCardTitle = ctx != null
+                ? com.android.settings.deviceinfo.UserDisplayNameHelper.getYrHomepageCardTitle(ctx)
+                : getString(R.string.yr_user_info_card_title);
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.yr_user_info_card_title, R.string.yr_user_info_card_summary,
                 "com.android.settings.deviceinfo.YrUserInfoFragment",
-                R.drawable.ic_account_circle_24dp));
+                R.drawable.ic_account_circle_24dp, yrCardTitle));
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
                 R.string.configure_notification_settings, R.string.notification_dashboard_summary,
                 "com.android.settings.notification.ConfigureNotificationSettings",
@@ -1253,11 +1260,12 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 R.string.location_settings_loading_app_permission_stats,
                 "com.android.settings.location.LocationSettings",
                 R.drawable.ic_settings_location_filled));
+        // System replaced with YR Emergency
         items.add(new com.bmobile.fragments.BMobileExpressiveSettingsAdapter.CardItem(type,
-                R.string.header_category_system,
-                R.string.system_dashboard_summary,
-                DashboardStyleHelper.getBrandSystemGridFragmentClass(YR_EXPRESSIVE_STYLE),
-                R.drawable.ic_settings_system_dashboard_filled));
+                R.string.emergency_settings_preference_title,
+                R.string.emergency_dashboard_summary,
+                "com.android.settings.emergency.EmergencyDashboardFragment",
+                R.drawable.ic_settings_emergency_filled));
     }
 
     /**
@@ -1804,6 +1812,32 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     rootView.postDelayed(() -> setupAfterlabsTabStrip(), 50);
                 }
             }
+
+            bindPersonalizedYrUserInfoCard();
+            onUserCard();
+            if (currentStyle == YR_EXPRESSIVE_STYLE) {
+                final View rootView = getView();
+                if (rootView != null) {
+                    rootView.postDelayed(() -> setupYrExpressiveGrid(), 50);
+                }
+            }
+        }
+    }
+
+    /** Prefer saved display name on YR preference / classic card when present. */
+    private void bindPersonalizedYrUserInfoCard() {
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final Preference yrCard = screen.findPreference("top_level_yr_user_info");
+        if (yrCard != null) {
+            yrCard.setTitle(com.android.settings.deviceinfo.UserDisplayNameHelper
+                    .getYrHomepageCardTitle(context));
         }
     }
 
@@ -2105,7 +2139,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 final UserInfo info = Utils.getExistingUser(userManager,
                         android.os.Process.myUserHandle());
                 if (info != null) {
-                    controller.setLabel(info.name);
+                    CharSequence label = info.name;
+                    if (DashboardStyleHelper.isYrStyle(mDashBoardStyle)
+                            || DashboardStyleHelper.isKidsSafeStyle(mDashBoardStyle)) {
+                        label = com.android.settings.deviceinfo.UserDisplayNameHelper
+                                .getHomepageProfileLabel(context, info.name);
+                    }
+                    controller.setLabel(label);
                     controller.setIcon(
                             com.android.settingslib.Utils.getUserIcon(context, userManager, info));
                 }

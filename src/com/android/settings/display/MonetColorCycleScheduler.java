@@ -28,7 +28,7 @@ public final class MonetColorCycleScheduler {
     static final String KEY_COLOR_CYCLING = "monet_color_cycling";
     static final String KEY_CYCLE_INDEX = "monet_color_cycle_index";
 
-    private static final int CYCLE_INTERVAL_MS = 60_000;
+    private static final int CYCLE_INTERVAL_MS = 3 * 60_000;
     /** Distinct from other Monet alarms (e.g. time-based uses request code 0). */
     private static final int ALARM_REQUEST_CODE = 0x4D4F4E45;
 

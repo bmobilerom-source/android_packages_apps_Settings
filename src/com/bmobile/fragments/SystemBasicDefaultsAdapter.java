@@ -40,13 +40,13 @@ import com.android.settings.core.SubSettingLauncher;
 
 import java.util.List;
 
-class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefaultsAdapter.CardVH> {
-    static final int CARD_TYPE_LARGE_LEFT = 0;
-    static final int CARD_TYPE_ABOUT_US = 1;
-    static final int CARD_TYPE_STATUS_BAR = 2;
-    static final int CARD_TYPE_CIRCULAR_BUTTON = 3;
+public class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefaultsAdapter.CardVH> {
+    public static final int CARD_TYPE_LARGE_LEFT = 0;
+    public static final int CARD_TYPE_ABOUT_US = 1;
+    public static final int CARD_TYPE_STATUS_BAR = 2;
+    public static final int CARD_TYPE_CIRCULAR_BUTTON = 3;
 
-    static class CardItem {
+    public static class CardItem {
         final int cardType;
         final int titleResId;
         final int summaryResId;
@@ -54,7 +54,7 @@ class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefault
         final String destFragment;
         final String buttonText; // For button text
         
-        CardItem(int cardType, int titleResId, int summaryResId, Integer iconResId, String destFragment) {
+        public CardItem(int cardType, int titleResId, int summaryResId, Integer iconResId, String destFragment) {
             this.cardType = cardType;
             this.titleResId = titleResId;
             this.summaryResId = summaryResId;
@@ -63,7 +63,7 @@ class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefault
             this.buttonText = null;
         }
         
-        CardItem(int cardType, int titleResId, int summaryResId, Integer iconResId, String destFragment, String buttonText) {
+        public CardItem(int cardType, int titleResId, int summaryResId, Integer iconResId, String destFragment, String buttonText) {
             this.cardType = cardType;
             this.titleResId = titleResId;
             this.summaryResId = summaryResId;
@@ -94,7 +94,7 @@ class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefault
     private final List<CardItem> items;
     private final int sourceMetrics;
 
-    SystemBasicDefaultsAdapter(android.app.Activity activity, List<CardItem> items, int sourceMetrics) {
+    public SystemBasicDefaultsAdapter(android.app.Activity activity, List<CardItem> items, int sourceMetrics) {
         this.activity = activity;
         this.items = items;
         this.sourceMetrics = sourceMetrics;
@@ -215,6 +215,30 @@ class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefault
             launchPhotoWidget();
             return;
         }
+
+        if ("accounts".equals(destFragment)) {
+            launchSettingsFragment(
+                    "com.android.settings.accounts.AccountDashboardFragment", titleResId);
+            return;
+        }
+        if ("sos_mode".equals(destFragment)) {
+            launchSosMode();
+            return;
+        }
+        if ("kidsafety".equals(destFragment)) {
+            launchKidsafetyGuides();
+            return;
+        }
+        if ("arcane_chat".equals(destFragment)) {
+            launchAppComponent("chat.delta.lite",
+                    "org.thoughtcrime.securesms.RoutingActivity");
+            return;
+        }
+        if ("daily_you".equals(destFragment)) {
+            launchAppComponent("com.demizo.daily_you",
+                    "com.demizo.daily_you.MainActivity");
+            return;
+        }
         
         try {
             // Handle LineageParts activities
@@ -264,6 +288,46 @@ class SystemBasicDefaultsAdapter extends RecyclerView.Adapter<SystemBasicDefault
             Log.d("SystemBasicDefaultsAdapter", "PhotoWidget launched successfully");
         } catch (Exception e) {
             Log.e("SystemBasicDefaultsAdapter", "Failed to launch PhotoWidget", e);
+            showErrorToast();
+        }
+    }
+
+    private void launchSosMode() {
+        try {
+            Intent intent = new Intent("com.bmobile.safealert.OPEN_SETTINGS");
+            intent.setClassName("com.android.emergency",
+                    "com.bmobile.safealert.ui.SafeAlertSettingsActivity");
+            intent.putExtra("com.bmobile.safealert.extra.INITIAL_SCREEN", "sos_mode");
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            Log.e("SystemBasicDefaultsAdapter", "Failed to open SOS mode", e);
+            Toast.makeText(activity, R.string.bmobile_safealert_open_failed,
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void launchKidsafetyGuides() {
+        try {
+            Intent intent = new Intent("com.bmobile.safealert.OPEN_KIDSAFETY");
+            intent.setClassName("com.android.emergency",
+                    "com.bmobile.safealert.ui.SafeAlertKidsafetyActivity");
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            Log.e("SystemBasicDefaultsAdapter", "Failed to open Kids Safety Guides", e);
+            Toast.makeText(activity, R.string.bmobile_kidsafety_guides_unavailable,
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void launchAppComponent(String packageName, String className) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_MAIN);
+            intent.setComponent(new ComponentName(packageName, className));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            Log.e("SystemBasicDefaultsAdapter",
+                    "Failed to launch " + packageName + "/" + className, e);
             showErrorToast();
         }
     }

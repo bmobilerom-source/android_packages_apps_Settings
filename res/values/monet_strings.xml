@@ -24,7 +24,7 @@
     <string name="monet_color_presets_select_summary">Choose from predefined color combinations</string>
     <string name="monet_dynamic_colors_category">Dynamic colors</string>
     <string name="monet_color_cycling_title">Color cycling</string>
-    <string name="monet_color_cycling_summary">Automatically cycle through dark colors every minute</string>
+    <string name="monet_color_cycling_summary">Automatically cycle through dark colors every 3 minutes</string>
     <string name="monet_color_style_category">Color style</string>
     <string name="monet_material_you_style_title">Material You style</string>
     <string name="monet_material_you_style_summary">Choose how colors are generated from your seed color</string>

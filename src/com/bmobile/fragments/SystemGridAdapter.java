@@ -28,6 +28,10 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
     private static final String SAFEALERT_SETTINGS_ACTIVITY =
             "com.bmobile.safealert.ui.SafeAlertSettingsActivity";
     private static final String ACTION_OPEN_SETTINGS = "com.bmobile.safealert.OPEN_SETTINGS";
+    private static final String EXTRA_INITIAL_SCREEN =
+            "com.bmobile.safealert.extra.INITIAL_SCREEN";
+    /** Opens SafeAlert SOS mode screen. */
+    static final String SAFEALERT_SOS_DESTINATION = "safealert:sos_mode";
     static final String TAPTAP_DESTINATION =
             "component:com.kieronquinn.app.taptap/"
                     + "com.kieronquinn.app.taptap.ui.activities.MainActivity";
@@ -144,7 +148,8 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
                 showUnavailableToast();
             }
         } else if (item.destFragment.startsWith("safealert:")) {
-            launchSafeAlert();
+            final String screen = item.destFragment.substring("safealert:".length());
+            launchSafeAlert("sos_mode".equals(screen) ? "sos_mode" : null);
         } else if (item.destFragment.contains("com.android.systemui.tuner.TunerActivity")) {
             launchComponent("com.android.systemui",
                     "com.android.systemui.tuner.TunerActivity");
@@ -194,7 +199,7 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
         }
     }
 
-    private void launchSafeAlert() {
+    private void launchSafeAlert(@androidx.annotation.Nullable String initialScreen) {
         if (!isEmergencyInfoInstalled()) {
             Toast.makeText(context, R.string.bmobile_safealert_not_installed,
                     Toast.LENGTH_LONG).show();
@@ -203,6 +208,9 @@ class SystemGridAdapter extends RecyclerView.Adapter<SystemGridAdapter.CardVH> {
         try {
             Intent intent = new Intent(ACTION_OPEN_SETTINGS);
             intent.setClassName(EMERGENCY_INFO_PACKAGE, SAFEALERT_SETTINGS_ACTIVITY);
+            if (initialScreen != null) {
+                intent.putExtra(EXTRA_INITIAL_SCREEN, initialScreen);
+            }
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         } catch (Exception e) {

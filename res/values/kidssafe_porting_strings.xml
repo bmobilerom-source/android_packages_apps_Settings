@@ -8,7 +8,7 @@
 <resources>
     <!-- Kids Safe User Info -->
     <string name="kidssafe_userinfo_title">Kids Safe Zone</string>
-    <string name="kidssafe_userinfo_summary">Hi Katheleya this is you zone only for you message your daddy and keep a journal of your happy days.....</string>
+    <string name="kidssafe_userinfo_summary">Hi %1$s — this is your Kids Safe zone. Message your family and write about your happy days.</string>
     <string name="kidssafe_userinfo_confirm_credential_title">Confirm Parent Credential</string>
     <string name="kidssafe_userinfo_confirm_credential_description">Parental authentication required to access Kids Safe settings</string>
 
@@ -24,7 +24,8 @@
 
     <!-- Kids Safe Settings -->
     <string name="kidssafe_settings_title">Kids Safe Settings</string>
-    <string name="kidssafe_expressive_settings_title">Katheleya\'s Settings</string>
+    <!-- Fallback when no display name; Java may replace with personalized_settings_title -->
+    <string name="kidssafe_expressive_settings_title">Kids Safe Settings</string>
     <string name="kidssafe_settings_intro_title">Kids Safe Services</string>
     <string name="kidssafe_settings_description">Configure parental controls and educational features</string>
     <string name="kidssafe_educational_title">Educational Apps</string>

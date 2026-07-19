@@ -36,5 +36,6 @@
     <string name="yr_system_grid_summary">Essential system settings for YR</string>
     <string name="ks_system_grid_title">KS System Grid</string>
     <string name="ks_system_grid_summary">Essential system settings for KidsSafe</string>
+    <string name="ks_system_grid_safety_title">Safety</string>
     <string name="ks_system_grid_safety_summary">SafeAlert &amp; emergency tools</string>
 </resources>

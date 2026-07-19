@@ -5,6 +5,7 @@
     android:title="@string/kidssafe_expressive_settings_title">
 
     <PreferenceCategory
+        android:key="kidssafe_expressive_title_category"
         android:layout="@layout/settings_title_header_small"
         android:order="-1001"
         android:title="@string/kidssafe_expressive_settings_title" />

@@ -24,58 +24,20 @@
         settings:layout="@layout/adaptive_preference_card"
         android:fragment="com.android.settings.deviceinfo.UserInfoFragement" />
 
-    <!-- Quick Access Preferences -->
-    <PreferenceCategory
-        android:title="Quick Access"
-        android:key="quick_access_category"
-        android:order="30">
+    <!-- On-page Quick Access cards (Action Hub style) -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="bmobile_quick_access_hub"
+        android:layout="@layout/userinfo_quick_access_hub"
+        android:order="30"
+        android:selectable="false" />
 
-        <!-- Private Space Access -->
-        <Preference
-            android:key="private_space_access"
-            android:title="Private Space"
-            android:summary="Access your private profile and apps"
-            android:order="31"
-            settings:layout="@layout/adaptive_preference_card_top"
-            android:fragment="com.android.settings.privatespace.PrivateSpaceSetupActivity" />
-
-        <Preference
-            android:key="bmobile_accounts"
-            android:title="@string/bmobile_accounts_title"
-            android:summary="@string/bmobile_accounts_summary"
-            android:order="35"
-            settings:layout="@layout/adaptive_preference_card_middle"
-            android:fragment="com.android.settings.deviceinfo.BMobileAccountsFragment" />
-
-    <!-- Your chat (Arcane) -->
+    <!-- Hidden: Private Space (retain key for legacy click handler) -->
     <Preference
-        android:key="yr_your_chat_pref"
-        android:title="@string/yr_your_chat_title"
-        android:summary="@string/yr_your_chat_summary"
-        android:order="40"
-        settings:layout="@layout/adaptive_preference_card_middle"
-        settings:controller="com.bmobile.fragments.ArcaneChatController">
-        <intent
-            android:action="android.intent.action.MAIN"
-            android:targetPackage="chat.delta.lite"
-            android:targetClass="org.thoughtcrime.securesms.RoutingActivity" />
-    </Preference>
-    <!-- Daily Journal -->
-    <Preference
-        android:key="daily_journal_pref"
-        android:title="@string/daily_journal_title"
-        android:summary="@string/daily_journal_summary"
-        android:order="50"
-        settings:layout="@layout/adaptive_preference_card_bottom"
-        settings:controller="com.bmobile.fragments.DailyJournalController">
-        <intent
-            android:action="android.intent.action.MAIN"
-            android:targetPackage="com.demizo.daily_you"
-            android:targetClass="com.demizo.daily_you.MainActivity" />
-    </Preference>
-
-    
-    </PreferenceCategory>
+        android:key="private_space_access"
+        android:title="Private Space"
+        android:summary="Access your private profile and apps"
+        android:order="99"
+        settings:isPreferenceVisible="false"
+        android:fragment="com.android.settings.privatespace.PrivateSpaceSetupActivity" />
 
 </PreferenceScreen>
-

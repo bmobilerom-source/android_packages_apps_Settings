@@ -1639,14 +1639,14 @@
         <item>@string/dashboard_style_top_level_material</item>     <!-- 4 -->
         <item>@string/dashboard_style_top_level_classic</item>      <!-- 5 -->
         <item>@string/dashboard_style_top_level_custom_v2</item>     <!-- 6 -->
-        <item>@string/dashboard_style_top_level_fun_display</item>  <!-- 7 default -->
-        <item>@string/dashboard_style_top_level_bmobile_expressive</item> <!-- 8 -->
+        <!-- 7 BMobile Home hidden -->
+        <item>@string/dashboard_style_top_level_bmobile_expressive</item> <!-- 8 default -->
         <item>@string/dashboard_style_top_level_aosp</item>         <!-- 10 -->
         <item>@string/dashboard_style_top_level_oos11</item>        <!-- 11 -->
         <item>@string/dashboard_style_top_level_afterlabs_tab</item><!-- 12 -->
         <item>@string/dashboard_style_top_level_afterlabs_grid</item><!-- 13 -->
         <item>@string/dashboard_style_top_level_yr_expressive</item><!-- 14 -->
-        <item>@string/dashboard_style_top_level_bmobile_neo</item><!-- 15 -->
+        <!-- 15 BMobile Neo hidden -->
         <item>@string/dashboard_style_top_level_ks_fun</item><!-- 16 -->
     </string-array>
 
@@ -1657,14 +1657,12 @@
         <item>4</item>
         <item>5</item>
         <item>6</item>
-        <item>7</item>
         <item>8</item>
         <item>10</item>
         <item>11</item>
         <item>12</item>
         <item>13</item>
         <item>14</item>
-        <item>15</item>
         <item>16</item>
     </string-array>
 
@@ -1696,20 +1694,18 @@
     <string-array name="settings_dashboard_style_bmobile_entries">
         <item>@string/dashboard_style_top_level_material</item>
         <item>@string/dashboard_style_top_level_custom_v2</item>
-        <item>@string/dashboard_style_top_level_fun_display</item>
+        <!-- 7 BMobile Home hidden -->
         <item>@string/dashboard_style_top_level_bmobile_expressive</item>
         <item>@string/dashboard_style_top_level_aosp</item>
         <item>@string/dashboard_style_top_level_afterlabs_tab</item>
-        <item>@string/dashboard_style_top_level_bmobile_neo</item>
+        <!-- 15 BMobile Neo hidden -->
     </string-array>
     <string-array name="settings_dashboard_style_bmobile_values" translatable="false">
         <item>4</item>
         <item>6</item>
-        <item>7</item>
         <item>8</item>
         <item>10</item>
         <item>12</item>
-        <item>15</item>
     </string-array>
 
     <string-array name="customize_layout_mode_entries">

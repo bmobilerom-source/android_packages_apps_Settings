@@ -294,6 +294,16 @@
             settings:highlightableMenuKey="@string/menu_key_accessibility"
             settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController"/>
 
+        <!-- Wellbeing → Zenith -->
+        <com.android.settings.widget.HomepagePreference
+            android:icon="@drawable/ic_settings_privacy_filled"
+            android:key="top_level_wellbeing"
+            android:order="-15"
+            android:title="@string/wellbeing_title"
+            android:summary="@string/zenith_title"
+            settings:highlightableMenuKey="@string/menu_key_privacy"
+            settings:controller="com.bmobile.fragments.ZenithController"/>
+
         <!-- Tips and Support hidden per user request -->
         <!-- <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/ic_help_filled"

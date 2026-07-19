@@ -191,18 +191,12 @@
 
 
         <com.android.settings.widget.HomepagePreference
-
-            android:icon="@drawable/ic_apps_filled"
-
-            android:key="top_level_aurora_store"
-
+            android:icon="@drawable/ic_settings_gestures"
+            android:key="top_level_taptap"
             android:order="-50"
-
-            android:title="@string/aurora_store_title"
-
-            android:summary="@string/aurora_store_summary"
-
-            settings:highlightableMenuKey="@string/menu_key_apps"/>
+            android:title="@string/taptap_title"
+            android:summary="@string/taptap_summary"
+            settings:highlightableMenuKey="@string/menu_key_system"/>
 
 
 

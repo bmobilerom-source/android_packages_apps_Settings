@@ -306,6 +306,7 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
                     if (!toggleStatusbarFeature(item.toggleKey)) {
                         return;
                     }
+                    v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
                     holder.itemView.post(() -> {
                         int toggledPosition = holder.getBindingAdapterPosition();
                         if (toggledPosition != RecyclerView.NO_POSITION) {
@@ -545,7 +546,8 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
             return isEnabled ? R.string.securitygrid_disable_qs_state_on
                     : R.string.securitygrid_disable_qs_state_off;
         }
-        if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
+        if (Settings.Secure.DISABLE_SECURE_WINDOWS.equals(toggleKey)
+                || Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
             return isEnabled ? R.string.securitygrid_window_ignore_secure_state_on
                     : R.string.securitygrid_window_ignore_secure_state_off;
         }
@@ -582,12 +584,17 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
 
     /**
      * Check if a toggle is enabled based on Settings key.
-     * Disable QS lives in {@link Settings.System}; window ignore secure in {@link Settings.Global}.
+     * Disable QS lives in {@link Settings.System}; window ignore secure in
+     * {@link Settings.Secure#DISABLE_SECURE_WINDOWS} (WindowManager path).
      */
     private boolean isToggleEnabled(String toggleKey) {
         try {
             if (Settings.System.SECURE_LOCKSCREEN_QS_DISABLED.equals(toggleKey)) {
                 return Settings.System.getIntForUser(activity.getContentResolver(), toggleKey,
+                        0, UserHandle.USER_CURRENT) == 1;
+            }
+            if (Settings.Secure.DISABLE_SECURE_WINDOWS.equals(toggleKey)) {
+                return Settings.Secure.getIntForUser(activity.getContentResolver(), toggleKey,
                         0, UserHandle.USER_CURRENT) == 1;
             }
             if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
@@ -616,8 +623,19 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
                         newState, UserHandle.USER_CURRENT);
                 Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to "
                         + newState + " (System, result: " + result + ")");
+            } else if (Settings.Secure.DISABLE_SECURE_WINDOWS.equals(toggleKey)) {
+                // WindowManager observes Secure.DISABLE_SECURE_WINDOWS and refreshes surfaces.
+                result = Settings.Secure.putIntForUser(activity.getContentResolver(), toggleKey,
+                        newState, UserHandle.USER_CURRENT);
+                // Keep legacy Global key in sync for Window.setFlags client-side strip.
+                Settings.Global.putInt(activity.getContentResolver(),
+                        Settings.Global.WINDOW_IGNORE_SECURE, newState);
+                Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to "
+                        + newState + " (Secure DISABLE_SECURE_WINDOWS, result: " + result + ")");
             } else if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
                 result = Settings.Global.putInt(activity.getContentResolver(), toggleKey, newState);
+                Settings.Secure.putIntForUser(activity.getContentResolver(),
+                        Settings.Secure.DISABLE_SECURE_WINDOWS, newState, UserHandle.USER_CURRENT);
                 Log.d("SecurityPrivacyGridAdapter", "Toggled " + toggleKey + " to "
                         + newState + " (Global, result: " + result + ")");
             } else {
@@ -636,6 +654,9 @@ class SecurityPrivacyGridAdapter extends RecyclerView.Adapter<SecurityPrivacyGri
             int verifyState;
             if (Settings.System.SECURE_LOCKSCREEN_QS_DISABLED.equals(toggleKey)) {
                 verifyState = Settings.System.getIntForUser(activity.getContentResolver(), toggleKey,
+                        -1, UserHandle.USER_CURRENT);
+            } else if (Settings.Secure.DISABLE_SECURE_WINDOWS.equals(toggleKey)) {
+                verifyState = Settings.Secure.getIntForUser(activity.getContentResolver(), toggleKey,
                         -1, UserHandle.USER_CURRENT);
             } else if (Settings.Global.WINDOW_IGNORE_SECURE.equals(toggleKey)) {
                 verifyState = Settings.Global.getInt(activity.getContentResolver(), toggleKey, -1);

@@ -51,11 +51,12 @@ public final class KsFunDashboardHelper {
                 RestrictedDashboardContentHelper.PRIVACY_CONTROLS_FRAGMENT,
                 R.drawable.ic_settings_privacy_filled));
 
+        // Notifications → Emergency
         items.add(new KidsSafeGridAdapter.CardItem(type,
-                R.string.configure_notification_settings,
-                R.string.notification_dashboard_summary,
-                "com.android.settings.notification.ConfigureNotificationSettings",
-                R.drawable.ic_notifications_filled));
+                R.string.emergency_settings_preference_title,
+                R.string.emergency_dashboard_summary,
+                "com.android.settings.emergency.EmergencyDashboardFragment",
+                R.drawable.ic_settings_emergency_filled));
 
         items.add(new KidsSafeGridAdapter.CardItem(type,
                 R.string.sound_settings,

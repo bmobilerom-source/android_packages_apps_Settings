@@ -35,6 +35,9 @@ public final class TopLevelCardNavigationHelper {
     private static final String FRAGMENT_NETWORK =
             DashboardStyleHelper.getNetworkDashboardFragmentClass();
     private static final String AURORA_STORE_PACKAGE = "com.aurora.store";
+    private static final String TAPTAP_PACKAGE = "com.kieronquinn.app.taptap";
+    private static final String TAPTAP_ACTIVITY =
+            "com.kieronquinn.app.taptap.ui.activities.MainActivity";
     private static final String SEED_VAULT_PACKAGE = "com.stevesoltys.seedvault";
     private static final String SEED_VAULT_SETTINGS_ACTIVITY =
             "com.stevesoltys.seedvault.settings.SettingsActivity";
@@ -110,6 +113,14 @@ public final class TopLevelCardNavigationHelper {
         }
         final Activity activity = (Activity) context;
 
+        androidx.preference.Preference taptapPref = screen.findPreference("top_level_taptap");
+        if (taptapPref != null) {
+            taptapPref.setOnPreferenceClickListener(preference -> {
+                launchTapTap(activity);
+                return true;
+            });
+        }
+        // Legacy key still wired if present
         androidx.preference.Preference auroraPref =
                 screen.findPreference("top_level_aurora_store");
         if (auroraPref != null) {
@@ -143,6 +154,19 @@ public final class TopLevelCardNavigationHelper {
         } catch (Exception e) {
             Log.e(TAG, "Failed to launch Seed Vault", e);
             android.widget.Toast.makeText(activity, R.string.seed_vault_not_installed,
+                    android.widget.Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void launchTapTap(@NonNull Activity activity) {
+        try {
+            Intent launch = new Intent(Intent.ACTION_MAIN);
+            launch.setComponent(new ComponentName(TAPTAP_PACKAGE, TAPTAP_ACTIVITY));
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(launch);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to launch TapTap", e);
+            android.widget.Toast.makeText(activity, R.string.taptap_title,
                     android.widget.Toast.LENGTH_SHORT).show();
         }
     }

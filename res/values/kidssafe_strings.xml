@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   KidsSafe module strings — independent of dashboard style picker wiring.
+  kidssafe_userinfo_summary lives in kidssafe_porting_strings.xml (personalized intro).
 -->
 <resources>
-    <string name="kidssafe_userinfo_summary">Your KidsSafe profile and quick settings.</string>
 </resources>
