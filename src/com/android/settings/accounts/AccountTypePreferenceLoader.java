@@ -20,6 +20,7 @@ package com.android.settings.accounts;
 import android.accounts.Account;
 import android.accounts.AuthenticatorDescription;
 import android.content.ClipData;
+import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -65,6 +66,30 @@ public class AccountTypePreferenceLoader {
     // the location settings.
     private static final String LAUNCHING_LOCATION_SETTINGS =
         "com.android.settings.accounts.LAUNCHING_LOCATION_SETTINGS";
+
+    /**
+     * microG registers Google account preference rows that target
+     * {@code org.microg.gms.accountsettings.ui.MainActivity} with {@code exported=false}.
+     * Settings cannot start that activity, so the rows appear dead. Route through the exported
+     * {@code LoaderActivity} browse entry instead (same pattern Google apps use).
+     */
+    private static final String GMS_PACKAGE = "com.google.android.gms";
+    private static final String MICROG_ACCOUNT_SETTINGS_LOADER =
+            "org.microg.gms.accountsettings.ui.LoaderActivity";
+    private static final String ACTION_GMS_ACCOUNT_BROWSE_SETTINGS =
+            "com.google.android.gms.accountsettings.action.BROWSE_SETTINGS";
+    private static final String ACTION_GMS_ACCOUNT_SECURITY_SETTINGS =
+            "com.google.android.gms.accountsettings.SECURITY_SETTINGS";
+    private static final String ACTION_GMS_ACCOUNT_PRIVACY_SETTINGS =
+            "com.google.android.gms.accountsettings.PRIVACY_SETTINGS";
+    private static final String ACTION_GMS_ACCOUNT_PREFERENCES_SETTINGS =
+            "com.google.android.gms.accountsettings.ACCOUNT_PREFERENCES_SETTINGS";
+    private static final String ACTION_GMS_MY_ACCOUNT =
+            "com.google.android.gms.accountsettings.MY_ACCOUNT";
+    private static final String EXTRA_GMS_ACCOUNT_NAME = "extra.accountName";
+    private static final String EXTRA_GMS_SCREEN_ID = "extra.screenId";
+    /** Browsable microG account-settings home screen (allowed by LoaderActivity). */
+    private static final int MICROG_ACCOUNT_SETTINGS_HOME_SCREEN_ID = 1;
 
     private AuthenticatorHelper mAuthenticatorHelper;
     private UserHandle mUserHandle;
@@ -134,10 +159,33 @@ public class AccountTypePreferenceLoader {
         final PackageManager pm = mFragment.getActivity().getPackageManager();
         for (int i = 0; i < prefs.getPreferenceCount(); ) {
             Preference pref = prefs.getPreference(i);
-            if (pref instanceof PreferenceGroup) {
+            // Nested PreferenceScreens that launch activities (microG k2/k3/k4) must not be
+            // walked as groups — PreferenceScreen.onClick() no-ops when an intent is set, and
+            // foreign layouts break adaptive-card taps. Flatten them to plain Preferences.
+            if (pref instanceof PreferenceGroup
+                    && !shouldFlattenMicrogAccountSettingsRow(pref, account)) {
                 updatePreferenceIntents((PreferenceGroup) pref, acccountType, account);
             }
             Intent intent = pref.getIntent();
+            if (shouldFlattenMicrogAccountSettingsRow(pref, account)) {
+                // microG ships three rows that all open the same myaccount home — keep one.
+                if (!isPrimaryMicrogAccountSettingsRow(pref)) {
+                    prefs.removePreference(pref);
+                    continue;
+                }
+                Preference replacement = createMicrogAccountSettingsPreference(
+                        pref, account, acccountType, pm);
+                if (replacement == null) {
+                    prefs.removePreference(pref);
+                    continue;
+                }
+                final int order = pref.getOrder();
+                prefs.removePreference(pref);
+                replacement.setOrder(order);
+                prefs.addPreference(replacement);
+                i++;
+                continue;
+            }
             if (intent != null) {
                 // Hack. Launch "Location" as fragment instead of as activity.
                 //
@@ -160,6 +208,8 @@ public class AccountTypePreferenceLoader {
                     pref.setOnPreferenceClickListener(new FragmentStarter(
                         LocationSettings.class.getName(), R.string.location_settings_title));
                 } else {
+                    intent = maybeRewriteMicrogAccountSettingsIntent(intent, account);
+                    pref.setIntent(intent);
                     ResolveInfo ri = pm.resolveActivityAsUser(intent,
                         PackageManager.MATCH_DEFAULT_ONLY, mUserHandle.getIdentifier());
                     if (ri == null) {
@@ -167,37 +217,197 @@ public class AccountTypePreferenceLoader {
                         continue;
                     }
                     intent.putExtra(ACCOUNT_KEY, account);
-                    intent.setFlags(intent.getFlags() | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    pref.setOnPreferenceClickListener(new OnPreferenceClickListener() {
-                        @Override
-                        public boolean onPreferenceClick(Preference preference) {
-                            Intent prefIntent = preference.getIntent();
-                                /*
-                                 * Check the intent to see if it resolves to a exported=false
-                                 * activity that doesn't share a uid with the authenticator.
-                                 *
-                                 * Otherwise the intent is considered unsafe in that it will be
-                                 * exploiting the fact that settings has system privileges.
-                                 */
-                            if (isSafeIntent(pm, prefIntent, acccountType)) {
-                                // Explicitly set an empty ClipData to ensure that we don't offer to
-                                // promote any Uris contained inside for granting purposes
-                                prefIntent.setClipData(ClipData.newPlainText(null, null));
-                                mFragment.getActivity().startActivityAsUser(
-                                    prefIntent, mUserHandle);
-                            } else {
-                                Log.e(TAG,
-                                        "Refusing to launch authenticator intent because "
-                                                + "it exploits Settings permissions: "
-                                                + prefIntent);
-                            }
-                            return true;
-                        }
-                    });
+                    // NEW_TASK puts microG accountsettings WebView in another task so Settings
+                    // stays on top and taps look dead. Keep same-task for rewritten browse intents.
+                    if (isRewrittenMicrogAccountSettingsIntent(intent)) {
+                        intent.setFlags(intent.getFlags() & ~Intent.FLAG_ACTIVITY_NEW_TASK);
+                    } else {
+                        intent.setFlags(intent.getFlags() | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    }
+                    pref.setOnPreferenceClickListener(
+                            createAuthenticatorLaunchListener(pm, acccountType));
                 }
             }
             i++;
         }
+    }
+
+    /**
+     * microG registers Sign-in / Privacy / Account prefs as nested PreferenceScreens with intents.
+     * Those rows keep GmsCore layout resource IDs Settings cannot resolve, so adaptive-card touch
+     * forwarding never binds and taps appear dead.
+     */
+    private boolean shouldFlattenMicrogAccountSettingsRow(
+            @Nullable Preference pref, @Nullable Account account) {
+        if (pref == null || account == null) {
+            return false;
+        }
+        if (!(pref instanceof PreferenceScreen)) {
+            return false;
+        }
+        final Intent intent = pref.getIntent();
+        if (intent != null && isMicrogAccountSettingsAction(intent.getAction())) {
+            return isGmsAuthenticator(account);
+        }
+        // Keys from microG preferences_auth.xml (k2/k3/k4).
+        final String key = pref.getKey();
+        return isGmsAuthenticator(account)
+                && (TextUtils.equals(key, "k2")
+                || TextUtils.equals(key, "k3")
+                || TextUtils.equals(key, "k4"));
+    }
+
+    /**
+     * Keep only Sign-in &amp; security (k2 / SECURITY_SETTINGS). Drop Privacy and Account
+     * preferences rows — with microG they open the same myaccount home screen.
+     */
+    private static boolean isPrimaryMicrogAccountSettingsRow(@NonNull Preference pref) {
+        if (TextUtils.equals(pref.getKey(), "k2")) {
+            return true;
+        }
+        final Intent intent = pref.getIntent();
+        return intent != null
+                && TextUtils.equals(intent.getAction(), ACTION_GMS_ACCOUNT_SECURITY_SETTINGS);
+    }
+
+    private boolean isGmsAuthenticator(@NonNull Account account) {
+        AuthenticatorDescription desc =
+                mAuthenticatorHelper.getAccountTypeDescription(account.type);
+        return desc != null && TextUtils.equals(desc.packageName, GMS_PACKAGE);
+    }
+
+    @Nullable
+    private Preference createMicrogAccountSettingsPreference(
+            @NonNull Preference old,
+            @NonNull Account account,
+            @NonNull String accountType,
+            @NonNull PackageManager pm) {
+        Intent launch = buildMicrogAccountSettingsBrowseIntent(account);
+        ResolveInfo ri = pm.resolveActivityAsUser(launch,
+                PackageManager.MATCH_DEFAULT_ONLY, mUserHandle.getIdentifier());
+        if (ri == null) {
+            Log.w(TAG, "No resolve info for microG account settings browse intent");
+            return null;
+        }
+        launch.putExtra(ACCOUNT_KEY, account);
+        launch.setFlags(launch.getFlags() & ~Intent.FLAG_ACTIVITY_NEW_TASK);
+
+        final Context prefContext = mFragment.getPreferenceManager().getContext();
+        Preference pref = new Preference(prefContext);
+        pref.setKey("microg_manage_google_account");
+        pref.setTitle(R.string.microg_manage_google_account_title);
+        pref.setSummary(old.getSummary());
+        pref.setIcon(old.getIcon());
+        pref.setEnabled(old.isEnabled());
+        pref.setSelectable(true);
+        // Drop foreign GmsCore layout IDs so Settings adaptive cards can style + bind clicks.
+        pref.setLayoutResource(androidx.preference.R.layout.preference);
+        pref.setIntent(launch);
+        pref.setOnPreferenceClickListener(createAuthenticatorLaunchListener(pm, accountType));
+        Log.i(TAG, "Collapsed microG account settings rows -> single Manage Google Account"
+                + " (from key=" + old.getKey() + ")");
+        return pref;
+    }
+
+    @NonNull
+    private Intent buildMicrogAccountSettingsBrowseIntent(@NonNull Account account) {
+        final Intent rewritten = new Intent(ACTION_GMS_ACCOUNT_BROWSE_SETTINGS);
+        rewritten.setComponent(new ComponentName(GMS_PACKAGE, MICROG_ACCOUNT_SETTINGS_LOADER));
+        rewritten.putExtra(EXTRA_GMS_ACCOUNT_NAME, account.name);
+        rewritten.putExtra(EXTRA_GMS_SCREEN_ID, MICROG_ACCOUNT_SETTINGS_HOME_SCREEN_ID);
+        return rewritten;
+    }
+
+    @NonNull
+    private OnPreferenceClickListener createAuthenticatorLaunchListener(
+            @NonNull PackageManager pm, @NonNull String accountType) {
+        return preference -> {
+            Intent prefIntent = preference.getIntent();
+            if (prefIntent == null) {
+                Log.e(TAG, "Authenticator preference click with null intent key="
+                        + preference.getKey());
+                return true;
+            }
+            Log.i(TAG, "Launching authenticator intent key=" + preference.getKey()
+                    + " intent=" + prefIntent);
+            /*
+             * Check the intent to see if it resolves to a exported=false
+             * activity that doesn't share a uid with the authenticator.
+             *
+             * Otherwise the intent is considered unsafe in that it will be
+             * exploiting the fact that settings has system privileges.
+             */
+            if (isSafeIntent(pm, prefIntent, accountType)) {
+                // Explicitly set an empty ClipData to ensure that we don't offer to
+                // promote any Uris contained inside for granting purposes
+                prefIntent.setClipData(ClipData.newPlainText(null, null));
+                // Keep microG accountsettings in the same task as Settings.
+                if (isRewrittenMicrogAccountSettingsIntent(prefIntent)) {
+                    prefIntent.setFlags(
+                            prefIntent.getFlags() & ~Intent.FLAG_ACTIVITY_NEW_TASK);
+                }
+                try {
+                    mFragment.getActivity().startActivityAsUser(prefIntent, mUserHandle);
+                } catch (RuntimeException e) {
+                    Log.e(TAG, "Failed to launch authenticator intent: " + prefIntent, e);
+                }
+            } else {
+                Log.e(TAG,
+                        "Refusing to launch authenticator intent because "
+                                + "it exploits Settings permissions: "
+                                + prefIntent);
+            }
+            return true;
+        };
+    }
+
+    /**
+     * Rewrites microG Google-account preference intents that target a non-exported activity so
+     * Settings can open account security/privacy/preferences UI.
+     */
+    @VisibleForTesting
+    Intent maybeRewriteMicrogAccountSettingsIntent(Intent original, Account account) {
+        if (original == null || account == null) {
+            return original;
+        }
+        final String action = original.getAction();
+        if (!isMicrogAccountSettingsAction(action)) {
+            return original;
+        }
+        // Only rewrite when the authenticator is GmsCore/microG.
+        if (!isGmsAuthenticator(account)) {
+            return original;
+        }
+        final Intent rewritten = buildMicrogAccountSettingsBrowseIntent(account);
+        if (original.getExtras() != null) {
+            rewritten.putExtras(original.getExtras());
+            // Ensure browse extras win over anything copied above.
+            rewritten.putExtra(EXTRA_GMS_ACCOUNT_NAME, account.name);
+            rewritten.putExtra(EXTRA_GMS_SCREEN_ID, MICROG_ACCOUNT_SETTINGS_HOME_SCREEN_ID);
+        }
+        Log.i(TAG, "Rewrote microG account settings intent " + action + " -> "
+                + ACTION_GMS_ACCOUNT_BROWSE_SETTINGS);
+        return rewritten;
+    }
+
+    private static boolean isMicrogAccountSettingsAction(@Nullable String action) {
+        return TextUtils.equals(action, ACTION_GMS_ACCOUNT_SECURITY_SETTINGS)
+                || TextUtils.equals(action, ACTION_GMS_ACCOUNT_PRIVACY_SETTINGS)
+                || TextUtils.equals(action, ACTION_GMS_ACCOUNT_PREFERENCES_SETTINGS)
+                || TextUtils.equals(action, ACTION_GMS_MY_ACCOUNT);
+    }
+
+    private static boolean isRewrittenMicrogAccountSettingsIntent(@Nullable Intent intent) {
+        if (intent == null) {
+            return false;
+        }
+        if (!TextUtils.equals(intent.getAction(), ACTION_GMS_ACCOUNT_BROWSE_SETTINGS)) {
+            return false;
+        }
+        final ComponentName component = intent.getComponent();
+        return component != null
+                && TextUtils.equals(component.getPackageName(), GMS_PACKAGE)
+                && TextUtils.equals(component.getClassName(), MICROG_ACCOUNT_SETTINGS_LOADER);
     }
 
     // Build allowlist from existing Fragments in PreferenceGroup

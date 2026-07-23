@@ -121,7 +121,8 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         if (AdaptivePreferenceCardHelper.hasAdaptiveCardContainer(holder.itemView)) {
             if (AdaptivePreferenceCardHelper.prefersDialogOnRowClick(preference)) {
                 bindDialogPreferenceCardRow(holder, preference);
-            } else if (AdaptivePreferenceCardHelper.shouldBindAdaptiveCardClickTarget(preference)) {
+            } else if (AdaptivePreferenceCardHelper.shouldBindAdaptiveCardClickTarget(preference)
+                    || shouldForwardExternalLaunchClick(preference)) {
                 bindAdaptiveCardClickTarget(holder, preference);
             } else {
                 normalizeAdaptiveCardTouches(holder, preference);
@@ -140,6 +141,19 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
             itemView.setPadding(0, 0, 0, 0);
         }
         updateBackground(holder, position);
+    }
+
+    /**
+     * Authenticator rows (microG accountsettings PreferenceScreens) install an intent and/or
+     * click listener; forward card-surface taps even when the layout is not yet classified as an
+     * adaptive clickable card.
+     */
+    private static boolean shouldForwardExternalLaunchClick(@Nullable Preference preference) {
+        if (preference == null || !preference.isSelectable() || !preference.isEnabled()) {
+            return false;
+        }
+        return preference.getIntent() != null
+                || preference.getOnPreferenceClickListener() != null;
     }
 
     /** Release the inner card surface so row/widgets keep touch handling. */

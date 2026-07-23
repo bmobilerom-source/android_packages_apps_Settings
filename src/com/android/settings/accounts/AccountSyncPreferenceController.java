@@ -42,6 +42,14 @@ public class AccountSyncPreferenceController extends AbstractPreferenceControlle
     private static final String TAG = "AccountSyncController";
     private static final String KEY_ACCOUNT_SYNC = "account_sync";
 
+    /**
+     * DAVx⁵ marks CalDAV/CardDAV sync adapters {@code userVisible=false}, so the default AOSP
+     * summary always shows "Sync off for all items" even when calendar/contacts are enabled.
+     */
+    private static final String ACCOUNT_TYPE_DAVX5 = "bitfire.at.davdroid";
+    private static final String ACCOUNT_TYPE_DAVX5_ADDRESS_BOOK =
+            "at.bitfire.davdroid.address_book";
+
     private Account mAccount;
     private UserHandle mUserHandle;
     private Preference mPreference;
@@ -108,10 +116,14 @@ public class AccountSyncPreferenceController extends AbstractPreferenceControlle
         final SyncAdapterType[] syncAdapters = ContentResolver.getSyncAdapterTypesAsUser(userId);
         int total = 0;
         int enabled = 0;
+        final boolean includeHiddenAdapters = shouldIncludeHiddenSyncAdapters(mAccount.type);
         if (syncAdapters != null) {
             for (int i = 0, n = syncAdapters.length; i < n; i++) {
                 final SyncAdapterType sa = syncAdapters[i];
-                if (!sa.accountType.equals(mAccount.type) || !sa.isUserVisible()) {
+                if (!sa.accountType.equals(mAccount.type)) {
+                    continue;
+                }
+                if (!sa.isUserVisible() && !includeHiddenAdapters) {
                     continue;
                 }
                 final int syncState =
@@ -136,5 +148,11 @@ public class AccountSyncPreferenceController extends AbstractPreferenceControlle
             preference.setSummary(
                     mContext.getString(R.string.account_sync_summary_some_on, enabled, total));
         }
+    }
+
+    @VisibleForTesting
+    static boolean shouldIncludeHiddenSyncAdapters(String accountType) {
+        return ACCOUNT_TYPE_DAVX5.equals(accountType)
+                || ACCOUNT_TYPE_DAVX5_ADDRESS_BOOK.equals(accountType);
     }
 }

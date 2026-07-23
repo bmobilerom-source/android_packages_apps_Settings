@@ -6875,6 +6875,8 @@
     <string name="preference_change_password_title">Change password</string>
     <!-- Header that appears at the top of Account Settings screen -->
     <string name="header_account_settings">Account settings</string>
+    <!-- Single Google account management entry for microG (replaces three redundant myaccount rows). [CHAR LIMIT=40] -->
+    <string name="microg_manage_google_account_title">Manage Google Account</string>
     <!-- Button label to remove current account -->
     <string name="remove_account_label">Remove account</string>
     <!-- Title shown in AddAccount -->

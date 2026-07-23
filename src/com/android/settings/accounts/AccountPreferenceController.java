@@ -480,7 +480,7 @@ public class AccountPreferenceController extends AbstractPreferenceController
         Preference preference = new Preference(mFragment.getPreferenceManager().getContext());
         preference.setKey(PREF_KEY_DAV);
         preference.setTitle(R.string.dav_title);
-        preference.setSummary(R.string.dav_summary);
+        preference.setSummary(R.string.dav_summary_long);
         preference.setOrder(ORDER_DAV);
         preference.setLayoutResource(R.layout.system_features_preference_card);
         preference.setOnPreferenceClickListener(

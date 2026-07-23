@@ -529,7 +529,11 @@ public class AccountSyncSettings extends AccountPreferenceBase {
             final SyncAdapterType sa = syncAdapters[i];
             // Only keep track of sync adapters for this account
             if (!sa.accountType.equals(mAccount.type)) continue;
-            if (sa.isUserVisible()) {
+            // DAVx⁵ uses userVisible=false; still show calendar/contacts toggles in Settings.
+            final boolean showDavAdapter =
+                    "bitfire.at.davdroid".equals(sa.accountType)
+                            || "at.bitfire.davdroid.address_book".equals(sa.accountType);
+            if (sa.isUserVisible() || showDavAdapter) {
                 if (Log.isLoggable(TAG, Log.DEBUG)) {
                     Log.d(TAG, "updateAccountSwitches: added authority " + sa.authority
                             + " to accountType " + sa.accountType);

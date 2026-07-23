@@ -941,8 +941,12 @@ public final class AdaptivePreferenceCardHelper {
             }
             return true;
         } catch (Resources.NotFoundException e) {
-            Log.w(TAG, "Unknown layout resource on " + preference.getKey(), e);
-            return true;
+            // Authenticator-injected prefs (e.g. microG preferences_auth) often carry foreign
+            // package layout IDs Settings cannot resolve. Treat as non-custom so adaptive cards
+            // can replace the layout; otherwise rows keep a broken layout and taps look dead.
+            Log.w(TAG, "Unknown layout resource on " + preference.getKey()
+                    + "; allowing adaptive card layout", e);
+            return false;
         }
     }
 
