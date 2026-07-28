@@ -32,6 +32,7 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.os.storage.VolumeInfo;
+import android.provider.DocumentsContract;
 import android.util.DataUnit;
 import android.util.Log;
 import android.util.SparseArray;
@@ -566,17 +567,39 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
     }
 
     private void launchPublicStorageIntent() {
-        final Intent intent = mVolume.buildBrowseIntent();
-        if (intent == null) {
-            return;
+        // Open Files home dashboard (not a raw volume browse deep-link).
+        final Intent intent = new Intent(Intent.ACTION_MAIN);
+        intent.setClassName("com.android.documentsui",
+                "com.android.documentsui.files.FilesActivity");
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        try {
+            mContext.startActivityAsUser(intent, new UserHandle(mUserId));
+        } catch (android.content.ActivityNotFoundException e) {
+            final Intent browse = mVolume != null ? mVolume.buildBrowseIntent() : null;
+            if (browse == null) {
+                return;
+            }
+            browse.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            mContext.startActivityAsUser(browse, new UserHandle(mUserId));
         }
-        mContext.startActivityAsUser(intent, new UserHandle(mUserId));
     }
 
     private void launchActivityWithUri(Uri dataUri) {
+        if (dataUri == null) {
+            return;
+        }
         final Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(dataUri);
-        mContext.startActivityAsUser(intent, new UserHandle(mUserId));
+        intent.setDataAndType(dataUri, DocumentsContract.Root.MIME_TYPE_ITEM);
+        intent.addCategory(Intent.CATEGORY_DEFAULT);
+        intent.setPackage("com.android.documentsui");
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        try {
+            mContext.startActivityAsUser(intent, new UserHandle(mUserId));
+        } catch (android.content.ActivityNotFoundException e) {
+            // Fallback without package restriction (OEM DocumentsUI variants).
+            intent.setPackage(null);
+            mContext.startActivityAsUser(intent, new UserHandle(mUserId));
+        }
     }
 
     private void launchAppsIntent() {

@@ -617,8 +617,9 @@
     <!-- Media Uri to view documents storage category. -->
     <string name="config_documents_storage_category_uri" translatable="false">content://com.android.providers.media.documents/root/documents_root</string>
 
-    <!-- Media Uri to view "other" storage category. -->
-    <string name="config_other_storage_category_uri" translatable="false">content://com.android.providers.media.documents/root/others_root</string>
+    <!-- Media Uri to view "other" storage category.
+         MediaDocumentsProvider has no others_root; browse primary storage instead. -->
+    <string name="config_other_storage_category_uri" translatable="false">content://com.android.externalstorage.documents/root/primary</string>
 
     <!-- Whether to show Smart Storage toggle -->
     <bool name="config_show_smart_storage_toggle">false</bool>

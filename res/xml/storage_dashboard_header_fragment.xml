@@ -27,7 +27,7 @@ Copyright (C) 2021 The Android Open Source Project
     <com.android.settingslib.widget.UsageProgressBarPreference
         android:key="storage_summary"
         android:order="2"
-        android:selectable="false"
+        android:selectable="true"
         settings:searchable="false"
         settings:controller="com.android.settings.deviceinfo.storage.StorageUsageProgressBarPreferenceController"/>
     <com.android.settingslib.PrimarySwitchPreference

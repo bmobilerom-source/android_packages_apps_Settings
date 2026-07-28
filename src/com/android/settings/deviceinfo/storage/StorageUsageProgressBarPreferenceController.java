@@ -18,7 +18,9 @@ package com.android.settings.deviceinfo.storage;
 
 import android.app.usage.StorageStatsManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.UserHandle;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.VisibleForTesting;
@@ -71,6 +73,30 @@ public class StorageUsageProgressBarPreferenceController extends BasePreferenceC
     @Override
     public void displayPreference(PreferenceScreen screen) {
         mUsageProgressBarPreference = screen.findPreference(getPreferenceKey());
+        if (mUsageProgressBarPreference != null) {
+            mUsageProgressBarPreference.setSelectable(true);
+        }
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
+            return super.handlePreferenceTreeClick(preference);
+        }
+        launchFilesDashboard();
+        return true;
+    }
+
+    private void launchFilesDashboard() {
+        try {
+            final Intent intent = new Intent(Intent.ACTION_MAIN);
+            intent.setClassName("com.android.documentsui",
+                    "com.android.documentsui.files.FilesActivity");
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            mContext.startActivity(intent);
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to launch Files dashboard", e);
+        }
     }
 
     private void getStorageStatsAndUpdateUi() {

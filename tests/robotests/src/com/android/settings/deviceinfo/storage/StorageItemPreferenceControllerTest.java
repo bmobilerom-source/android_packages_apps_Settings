@@ -168,12 +168,6 @@ public class StorageItemPreferenceControllerTest {
 
     @Test
     public void launchPublicStorageIntent_nonNullBrowseIntent_settingsIntent() {
-        final String fakeBrowseAction = "FAKE_BROWSE_ACTION";
-        final Intent fakeBrowseIntent = new Intent(fakeBrowseAction);
-        // mContext is not the activity, add FLAG_ACTIVITY_NEW_TASK to avoid AndroidRuntimeException
-        // during this test.
-        fakeBrowseIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        when(mVolume.buildBrowseIntent()).thenReturn(fakeBrowseIntent);
         mPreference.setKey(StorageItemPreferenceController.PUBLIC_STORAGE_KEY);
         mController.handlePreferenceTreeClick(mPreference);
 
@@ -181,7 +175,10 @@ public class StorageItemPreferenceControllerTest {
         verify(mContext).startActivityAsUser(argumentCaptor.capture(), nullable(UserHandle.class));
 
         final Intent intent = argumentCaptor.getValue();
-        assertThat(intent.getAction()).isEqualTo(fakeBrowseAction);
+        assertThat(intent.getAction()).isEqualTo(Intent.ACTION_MAIN);
+        assertThat(intent.getComponent().getPackageName()).isEqualTo("com.android.documentsui");
+        assertThat(intent.getComponent().getClassName())
+                .isEqualTo("com.android.documentsui.files.FilesActivity");
     }
 
     @Test
