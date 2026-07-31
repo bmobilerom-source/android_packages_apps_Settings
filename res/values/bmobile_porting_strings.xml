@@ -21,12 +21,15 @@
     <string name="atomichub2_card_bmobile_title">Location</string>
     <string name="atomichub2_card_applock_title">Dashboard</string>
     <string name="atomichub2_card_tweaks_title">Device</string>
-    <string name="atomichub2_card_reef_title">Reef</string>
+    <string name="atomichub2_card_kidshub_title">Kids Hub</string>
     <string name="atomichub2_card_optimize_title">MicroG</string>
     <string name="atomichub2_card_bsettings_title">Aurora Store</string>
     <string name="reef_title">Reef</string>
     <string name="reef_summary">Screen time, focus, and app limits</string>
     <string name="reef_not_installed">Reef is not installed</string>
+    <string name="kidshub_not_installed">Kids Hub is not installed</string>
+    <string name="kidshub_title">Kids Hub</string>
+    <string name="kidshub_summary">Family dashboard — opens your BMobile features</string>
     <string name="atomichub2_big_card_title">System AI</string>
 
     <string name="system_ai_title">AI</string>
@@ -315,10 +318,11 @@
     <string name="ap_category_title">Hardened protection</string>
     <string name="ap_master_title">Hardened protection</string>
     <string name="ap_master_summary_off">Off. Turn on to enable stricter lockout, USB, radio, and install protections</string>
-    <string name="ap_master_summary_on">On. Child switches below stay editable</string>
+    <string name="ap_master_summary_on">On. Adjust individual protections below</string>
     <string name="ap_device_tweaks_link_summary">Stricter lockout, USB, radio, install, and profile isolation</string>
     <string name="ap_page_intro">Device-local hardening inspired by modern Android protection modes. Not Google Advanced Protection or GrapheneOS.</string>
-    <string name="ap_page_footer">Defaults to off on first boot; your choices are kept after that. Disabling 3G uses LTE-only where available and needs VoLTE for voice on many SIMs. Profile loopback sets a system flag for cross-user isolation; full localhost owner-match may need a later netd update.</string>
+    <string name="ap_page_footer">Defaults to off on first boot; your choices are kept after that. Turning the master on enables the core set (PIN lockout, unknown sources, USB when locked, auto reboot, 2G/3G, profile loopback). Disabling 3G uses LTE-only where available and needs VoLTE for voice on many SIMs.</string>
+    <string name="ap_section_customize">Customize protections</string>
     <string name="ap_section_lock_install">Lock screen &amp; installs</string>
     <string name="ap_section_device">Device</string>
     <string name="ap_section_radio">Cellular radio</string>
@@ -430,6 +434,8 @@
     <string name="anti_forensic_settings_title">Anti-forensic</string>
     <string name="anti_forensic_settings_summary">Duress wipe, auto reboot, DNS and privacy controls</string>
     <string name="anti_forensic_category_title">Anti-forensic</string>
+    <string name="anti_forensic_warning_category_title">Critical protections</string>
+    <string name="anti_forensic_features_category_title">Lock screen</string>
     <string name="anti_forensic_footer">Raises cost against a seized unlocked (AFU) device by forcing BFU via reboot and optional factory wipe. Not chip-off or bootloader-lab proof. No Quick Settings wipe tile.</string>
 
     <string name="duress_pin_enabled_title">Duress PIN</string>

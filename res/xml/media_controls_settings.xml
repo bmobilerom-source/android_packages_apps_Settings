@@ -28,14 +28,34 @@
         android:order="-1001"
         app:lottie_rawRes="@raw/mediaplayer"/>
 
+    <SwitchPreferenceCompat
+        android:key="lockscreen_media_art"
+        android:title="@string/lockscreen_media_art_title"
+        android:summary="@string/lockscreen_media_art_summary"
+        android:order="-200"
+        app:iconSpaceReserved="false"
+        app:keywords="@string/keywords_lockscreen_media_art"
+        settings:controller="com.android.settings.sound.LockscreenMediaArtPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_top_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="multi_audio_focus"
+        android:title="@string/multi_audio_focus_title"
+        android:summary="@string/multi_audio_focus_summary"
+        android:order="-190"
+        app:iconSpaceReserved="false"
+        app:keywords="@string/keywords_multi_audio_focus"
+        settings:controller="com.android.settings.sound.MultiAudioFocusPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
     <Preference
         android:key="musictap_settings"
         android:title="@string/musictap_settings_title"
         android:summary="@string/musictap_settings_summary"
+        android:order="-180"
         app:iconSpaceReserved="false"
         app:keywords="@string/keywords_musictap_settings"
-        settings:layout="@layout/adaptive_preference_card_top">
+        settings:layout="@layout/adaptive_preference_card_middle">
         <intent
             android:action="org.lineageos.musictap.action.SETTINGS"
             android:targetPackage="org.lineageos.musictap"
@@ -46,14 +66,30 @@
         android:key="ambient_music_settings"
         android:title="@string/ambient_music_settings_title"
         android:summary="@string/ambient_music_settings_summary"
+        android:order="-170"
         app:iconSpaceReserved="false"
         app:keywords="@string/keywords_ambient_music_settings"
-        app:controller="com.android.settings.sound.AmbientMusicPreferenceController"
-        settings:layout="@layout/adaptive_preference_card_bottom">
+        settings:controller="com.android.settings.sound.AmbientMusicPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_middle">
         <intent
             android:action="android.intent.action.MAIN"
             android:targetPackage="com.sourajitk.ambient_music"
             android:targetClass="com.sourajitk.ambient_music.MainActivity" />
+    </Preference>
+
+    <Preference
+        android:key="audiofx_settings"
+        android:title="@string/audiofx_settings_title"
+        android:summary="@string/audiofx_settings_summary"
+        android:order="-160"
+        app:iconSpaceReserved="false"
+        app:keywords="@string/keywords_audiofx_settings"
+        settings:controller="com.android.settings.sound.AudioFxPreferenceController"
+        settings:layout="@layout/adaptive_preference_card_bottom">
+        <intent
+            android:action="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL"
+            android:targetPackage="com.android.axion.axionfx"
+            android:targetClass="com.android.axion.axionfx.AxionFxActivity" />
     </Preference>
 
 </PreferenceScreen>

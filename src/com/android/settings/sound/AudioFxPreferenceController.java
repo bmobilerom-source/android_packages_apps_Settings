@@ -7,13 +7,14 @@
 package com.android.settings.sound;
 
 import android.content.Context;
+import android.content.pm.PackageManager;
 
 import com.android.settings.core.BasePreferenceController;
 
-/** Hidden on bmobile Media page: global EQ rarely affects streaming apps (Muzza/ExoPlayer). */
+/** Launches BMobile FX when the privileged audio engine package is installed. */
 public class AudioFxPreferenceController extends BasePreferenceController {
 
-    static final String PACKAGE_AUDIOFX = "org.lineageos.audiofx";
+    static final String PACKAGE_BMOBILE_FX = "com.android.axion.axionfx";
 
     public AudioFxPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -21,6 +22,11 @@ public class AudioFxPreferenceController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
-        return UNSUPPORTED_ON_DEVICE;
+        try {
+            mContext.getPackageManager().getPackageInfo(PACKAGE_BMOBILE_FX, 0);
+            return AVAILABLE;
+        } catch (PackageManager.NameNotFoundException e) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
     }
 }
