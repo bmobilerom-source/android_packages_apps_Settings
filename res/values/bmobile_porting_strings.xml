@@ -309,9 +309,9 @@
     <!-- Device Tweaks -->
     <string name="device_tweaks_title">Device Tweaks</string>
 
-    <!-- Usage Glow (edge awareness; complements Reef/Zenith) -->
+    <!-- Usage Glow [2/3] (edge awareness; complements Reef/Zenith) -->
     <string name="usage_glow_title">Usage Glow</string>
-    <string name="usage_glow_summary">Soft edge glow for apps you want to use less (off by default)</string>
+    <string name="usage_glow_summary">Edge glow only in apps you select (off by default)</string>
     <string name="usage_glow_not_installed">Usage Glow is not installed</string>
 
     <!-- Hardened device protection (A17-inspired; not Google Advanced Protection) -->
