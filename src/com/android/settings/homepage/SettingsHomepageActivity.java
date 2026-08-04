@@ -354,20 +354,22 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             final boolean personalize = DashboardStyleHelper.isYrStyle(style)
                     || DashboardStyleHelper.isKidsSafeStyle(style);
             
-            // Set user title if found
+            // Set header name from User Hub display name (not generic "Settings" / user title).
             if (userTitle != null) {
                 userTitle.setVisibility(View.VISIBLE);
                 userTitle.setTextColor(Utils.getColorAttrDefaultColor(this, android.R.attr.textColorPrimary));
-                if (personalize) {
-                    final int fallback = DashboardStyleHelper.isKidsSafeStyle(style)
-                            ? R.string.kidssafe_settings_title
-                            : R.string.settings_label;
-                    userTitle.setText(com.android.settings.deviceinfo.UserDisplayNameHelper
-                            .getPersonalizedSettingsTitle(this, fallback));
-                } else {
-                    userTitle.setText(getString(R.string.settings_label));
+                final UserManager um = getSystemService(UserManager.class);
+                String systemName = null;
+                try {
+                    if (um != null) {
+                        systemName = com.android.settings.Utils
+                                .getExistingUser(um, android.os.Process.myUserHandle()).name;
+                    }
+                } catch (Exception ignored) {
                 }
-                Log.d(TAG, "setContextualMessages: Set user title to: " + userTitle.getText());
+                userTitle.setText(com.android.settings.deviceinfo.UserDisplayNameHelper
+                        .getHomepageProfileLabel(this, systemName));
+                Log.d(TAG, "setContextualMessages: Set user name to: " + userTitle.getText());
             } else {
                 Log.w(TAG, "setContextualMessages: userTitle is null!");
             }

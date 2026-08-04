@@ -4,8 +4,11 @@
 
 package com.bmobile.fragments;
 
+import android.app.role.RoleManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.os.UserHandle;
 import android.provider.Settings;
 import android.widget.Toast;
 
@@ -15,10 +18,13 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;
 
+import java.util.concurrent.CompletableFuture;
+
 public class GameZoneMainSwitchController extends TogglePreferenceController {
 
     public static final String SECURE_KEY = "game_zone_enabled";
     private static final String GAMEHUB_PACKAGE = "com.bmobile.gamehub";
+    private static final String ACTION_ENFORCE = "com.bmobile.gamezone.ENFORCE_HOME";
 
     private PreferenceScreen mScreen;
 
@@ -48,6 +54,29 @@ public class GameZoneMainSwitchController extends TogglePreferenceController {
         if (ok) {
             mContext.getContentResolver().notifyChange(
                     Settings.Secure.getUriFor(SECURE_KEY), null, false);
+
+            Intent enforce = new Intent(ACTION_ENFORCE);
+            enforce.setPackage(GAMEHUB_PACKAGE);
+            enforce.putExtra("enabled", isChecked);
+            mContext.sendBroadcast(enforce);
+
+            try {
+                RoleManager rm = mContext.getSystemService(RoleManager.class);
+                if (rm != null) {
+                    String target = isChecked ? GAMEHUB_PACKAGE : "com.android.launcher3";
+                    CompletableFuture<Boolean> future = new CompletableFuture<>();
+                    rm.addRoleHolderAsUser(
+                            RoleManager.ROLE_HOME,
+                            target,
+                            RoleManager.MANAGE_HOLDERS_FLAG_DONT_KILL_APP,
+                            UserHandle.of(UserHandle.myUserId()),
+                            mContext.getMainExecutor(),
+                            future::complete);
+                }
+            } catch (Throwable t) {
+                // Game Hub still enforces via broadcast.
+            }
+
             Toast.makeText(
                     mContext,
                     isChecked

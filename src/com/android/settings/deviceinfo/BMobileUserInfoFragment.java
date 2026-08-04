@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
+import android.app.AlertDialog;
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.app.Activity;
@@ -24,6 +25,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -184,10 +186,45 @@ public class BMobileUserInfoFragment extends SettingsPreferenceFragment {
 
         final UserManager userManager = (UserManager) getActivity().getSystemService(
                 Context.USER_SERVICE);
-        controller.setLabel(Utils.getExistingUser(userManager,
-                android.os.Process.myUserHandle()).name);
+        String systemName = Utils.getExistingUser(userManager,
+                android.os.Process.myUserHandle()).name;
+        final String label = UserDisplayNameHelper.getHomepageProfileLabel(activity, systemName);
+        controller.setLabel(label);
 
         controller.done(true);
+
+        // Tap name to rename — same store as YR/KidsSafe User Hub.
+        final TextView titleView = headerPreference.findViewById(R.id.entity_header_title);
+        if (titleView != null) {
+            titleView.setText(label);
+            titleView.setOnClickListener(v -> showRenameDialog(titleView, systemName));
+        }
+    }
+
+    private void showRenameDialog(TextView titleView, String systemName) {
+        final Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        final EditText input = new EditText(activity);
+        input.setHint(R.string.kidssafe_owner_name_dialog_hint);
+        input.setText(UserDisplayNameHelper.getDisplayName(activity));
+        input.setSingleLine(true);
+        input.setSelection(input.getText().length());
+
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.kidssafe_owner_name_dialog_title)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    final String name = input.getText() != null
+                            ? input.getText().toString().trim() : "";
+                    UserDisplayNameHelper.setDisplayName(activity, name);
+                    final String shown = UserDisplayNameHelper.getHomepageProfileLabel(
+                            activity, systemName);
+                    titleView.setText(shown);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     protected String getUserCardKey() {

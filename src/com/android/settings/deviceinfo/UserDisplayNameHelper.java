@@ -61,7 +61,8 @@ public final class UserDisplayNameHelper {
     }
 
     /**
-     * Homepage entity-header label for YR/KS: saved name, else system user name, else hint.
+     * Homepage header label: User Hub saved name, else system user name,
+     * else Branding Studio default ({@code branding_yr_user_name}), else tap hint.
      */
     @NonNull
     public static String getHomepageProfileLabel(@NonNull Context context,
@@ -72,6 +73,10 @@ public final class UserDisplayNameHelper {
         }
         if (!TextUtils.isEmpty(systemUserName)) {
             return systemUserName;
+        }
+        final String brandDefault = context.getString(R.string.branding_yr_user_name);
+        if (!TextUtils.isEmpty(brandDefault)) {
+            return brandDefault;
         }
         return context.getString(R.string.kidssafe_owner_name_hint);
     }

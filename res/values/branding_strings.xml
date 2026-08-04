@@ -7,7 +7,7 @@
     <!-- ROM name label on Parent profile card (right tile). -->
     <string name="branding_string">Your ROM</string>
 
-    <!-- YR user info intro — %1$s = branding_yr_user_name -->
+    <!-- Default User Hub username (Branding Studio + homepage fallback). -->
     <string name="branding_yr_user_name">friend</string>
     <string name="yr_userinfo_intro">Hi %1$s — this is your space. Use the Quick Access cards for chat, safety guides, and your journal.</string>
 
