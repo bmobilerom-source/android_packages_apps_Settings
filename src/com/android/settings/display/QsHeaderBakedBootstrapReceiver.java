@@ -7,12 +7,15 @@
 package com.android.settings.display;
 
 import android.content.BroadcastReceiver;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.provider.Settings;
 import android.util.Log;
 
 /**
- * Installs the APK-bundled animated QS header on boot (no network).
+ * Clears leftover animated QS header settings on boot.
+ * Animated packs were removed — first boot / reopen should use static SystemUI headers.
  */
 public class QsHeaderBakedBootstrapReceiver extends BroadcastReceiver {
     private static final String TAG = "QsHeaderBakedBootstrap";
@@ -27,12 +30,31 @@ public class QsHeaderBakedBootstrapReceiver extends BroadcastReceiver {
                 && !Intent.ACTION_PRE_BOOT_COMPLETED.equals(action)) {
             return;
         }
-        QsAnimatedHeaderSync.ensureBakedHeaderInstalled(context.getApplicationContext());
         try {
-            QsAnimatedHeaderSync.ensureBundledAnimatedHeadersInstalled(context.getApplicationContext());
+            final ContentResolver resolver = context.getContentResolver();
+            final String provider = Settings.System.getString(
+                    resolver, Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER);
+            final String filePath = Settings.System.getString(
+                    resolver, Settings.System.STATUS_BAR_FILE_HEADER_IMAGE);
+            final boolean looksAnimated = "file".equals(provider)
+                    || (filePath != null && (filePath.contains("qs_header/animated")
+                    || filePath.startsWith("android.resource://")));
+            if (looksAnimated) {
+                Settings.System.putString(resolver,
+                        Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, "static");
+                Settings.System.putString(resolver,
+                        Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, null);
+                Settings.System.putString(resolver,
+                        Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE,
+                        "com.android.systemui/qs_header_image_101");
+                Settings.System.putInt(resolver,
+                        Settings.System.STATUS_BAR_CUSTOM_HEADER, 1);
+                Log.i(TAG, "Migrated animated QS header settings to static qs_header_image_101");
+            } else {
+                Log.i(TAG, "Animated QS bootstrap skipped (static headers only)");
+            }
         } catch (Exception e) {
-            Log.e(TAG, "Boot bundled header install failed", e);
+            Log.w(TAG, "QS header migration failed", e);
         }
-        QsAnimatedHeaderSync.revalidatePersistedFileHeader(context.getApplicationContext());
     }
 }

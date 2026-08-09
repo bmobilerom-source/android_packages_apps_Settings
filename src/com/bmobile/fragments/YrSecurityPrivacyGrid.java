@@ -188,14 +188,23 @@ public class YrSecurityPrivacyGrid extends SettingsPreferenceFragment implements
                     null,
                     null));
 
-            // Row 2: Fingerprint (left), Pocket Mode (right)
+            // Row 2: Screen lock (all unlock types) | Fingerprint (enroll / manage)
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
-                    R.string.securitygrid_fingerprint_title,
+                    R.string.securitygrid_screen_lock_title,
                     R.string.securitygrid_screen_lock_summary,
                     "com.android.settings.password.ChooseLockGeneric$ChooseLockGenericFragment",
                     null));
 
+            items.add(new SecurityPrivacyGridAdapter.CardItem(
+                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
+                    R.string.securitygrid_fingerprint_title,
+                    R.string.securitygrid_fingerprint_summary,
+                    "com.android.settings.biometrics.fingerprint.FingerprintSettings"
+                            + "$FingerprintSettingsFragment",
+                    null));
+
+            // Row 3: Pocket Mode
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_pocket_mode_title,

@@ -155,9 +155,9 @@ public class YrDisplayPageGrid extends SettingsPreferenceFragment implements
 
             items.add(new DisplayPageGridAdapter.CardItem(
                     DisplayPageGridAdapter.CARD_TYPE_SMALL,
-                    R.string.image_toolbox_title,
-                    R.string.image_toolbox_summary,
-                    "image_toolbox",
+                    R.string.video_wallpaper_card_title,
+                    R.string.video_wallpaper_card_summary,
+                    "video_wallpaper",
                     null));
 
             items.add(new DisplayPageGridAdapter.CardItem(

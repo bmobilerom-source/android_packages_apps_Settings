@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_notice_category_title">Floating bubbles</string>
+    <string name="bubble_notice_master_title">Show message bubbles</string>
+    <string name="bubble_notice_master_summary">Messages appear as bubbles you can drag, open, or reply to. Turns off Dynamic Island.</string>
+    <string name="bubble_notice_apps_title">Which apps?</string>
+    <string name="bubble_notice_apps_summary_none">No apps yet — Messages and SafeAlert are added when installed</string>
+    <string name="bubble_notice_apps_summary_count">%1$d apps</string>
+    <string name="bubble_notice_apps_dialog_title">Choose apps</string>
+</resources>

@@ -4,6 +4,13 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/study_helper_title">
 
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="study_helper_hero"
+        android:layout="@layout/system_ai_hero_convo"
+        android:selectable="false"
+        android:order="-100"
+        settings:searchable="false" />
+
     <SwitchPreferenceCompat
         android:key="study_helper_enable"
         android:title="@string/study_helper_enable_title"
@@ -32,33 +39,9 @@
         settings:controller="com.bmobile.fragments.StudyHelperChatHistoryController" />
 
     <Preference
-        android:key="study_helper_download_all"
-        android:title="@string/ai_download_all_title"
-        android:summary="@string/ai_download_all_summary_customer"
-        android:order="30"
-        android:fragment="com.bmobile.fragments.AiDownloadAllFragment"
-        settings:layout="@layout/system_ai_card_preference" />
-
-    <Preference
-        android:key="study_helper_advanced_assets"
-        android:title="@string/ai_advanced_assets_title"
-        android:summary="@string/ai_advanced_assets_summary_customer"
-        android:order="40"
-        android:fragment="com.bmobile.fragments.AiAdvancedAssetsFragment"
-        settings:layout="@layout/system_ai_card_preference" />
-
-    <Preference
-        android:key="study_helper_answer_packs"
-        android:title="@string/ai_answer_packs_title"
-        android:summary="@string/ai_answer_packs_summary"
-        android:order="50"
-        android:fragment="com.bmobile.fragments.AiAnswerPacksFragment"
-        settings:layout="@layout/system_ai_card_preference" />
-
-    <Preference
         android:key="study_helper_controls"
-        android:title="@string/ai_controls_title"
-        android:summary="@string/study_helper_controls_summary"
+        android:title="@string/study_helper_more_title"
+        android:summary="@string/study_helper_more_summary"
         android:order="80"
         android:fragment="com.bmobile.fragments.StudyHelperControlsFragment"
         settings:layout="@layout/system_ai_card_preference" />

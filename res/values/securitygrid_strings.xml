@@ -15,8 +15,9 @@
     <string name="securitygrid_window_ignore_secure_state_off">Secure flag enforced for windows</string>
 
     <string name="securitygrid_fingerprint_title">Fingerprint</string>
-    <string name="securitygrid_fingerprint_summary">Manage fingerprint settings</string>
-    <string name="securitygrid_screen_lock_summary">Choose PIN, pattern, password, or none</string>
+    <string name="securitygrid_fingerprint_summary">Add or manage fingerprints</string>
+    <string name="securitygrid_screen_lock_title">Screen lock</string>
+    <string name="securitygrid_screen_lock_summary">Choose None, swipe, pattern, PIN, or password</string>
     <string name="securitygrid_pocket_mode_title">Pocket Mode</string>
     <string name="securitygrid_pocket_mode_summary">Prevent accidental touches in pocket</string>
     <string name="securitygrid_special_access_title">Special Access</string>

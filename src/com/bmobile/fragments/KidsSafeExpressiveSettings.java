@@ -272,16 +272,16 @@ public class KidsSafeExpressiveSettings extends SettingsPreferenceFragment {
                                     .setSourceMetricsCategory(getMetricsCategory());
                             launcher.launch();
                         } catch (android.content.ActivityNotFoundException e) {
-                            android.util.Log.e("BMobileExpressiveSettings", "Storage fragment not found", e);
+                            android.util.Log.e("KidsSafeExpressiveSettings", "Storage fragment not found", e);
                             try {
                                 android.content.Intent intent = new android.content.Intent(
                                         android.provider.Settings.ACTION_INTERNAL_STORAGE_SETTINGS);
                                 activity.startActivity(intent);
                             } catch (Exception e2) {
-                                android.util.Log.e("BMobileExpressiveSettings", "Error opening storage via intent", e2);
+                                android.util.Log.e("KidsSafeExpressiveSettings", "Error opening storage via intent", e2);
                             }
                         } catch (Exception e) {
-                            android.util.Log.e("BMobileExpressiveSettings", "Error launching storage", e);
+                            android.util.Log.e("KidsSafeExpressiveSettings", "Error launching storage", e);
                         }
                     });
                 }

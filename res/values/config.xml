@@ -401,7 +401,7 @@
     <bool name="config_show_toggle_airplane">true</bool>
 
     <!-- Whether private_dns_settings is available or not. -->
-    <bool name="config_show_private_dns_settings">true</bool>
+    <bool name="config_show_private_dns_settings">false</bool>
 
     <!-- Whether memory from app_info_settings is available or not. -->
     <bool name="config_show_app_info_settings_memory">false</bool>
@@ -428,13 +428,16 @@
     <bool name="config_show_notification_ringtone">true</bool>
 
     <!-- Whether screen_locking_sounds should be shown or not. -->
-    <bool name="config_show_screen_locking_sounds">true</bool>
+    <bool name="config_show_screen_locking_sounds">false</bool>
 
     <!-- Whether charging_sounds should be shown or not. -->
     <bool name="config_show_charging_sounds">true</bool>
 
     <!-- Whether touch_sounds should be shown or not. -->
-    <bool name="config_show_touch_sounds">true</bool>
+    <bool name="config_show_touch_sounds">false</bool>
+
+    <!-- Whether dial pad tones should be shown or not. -->
+    <bool name="config_show_dial_pad_tones">false</bool>
 
     <!-- Whether encryption_and_credentials_encryption_status should be shown or not. -->
     <bool name="config_show_encryption_and_credentials_encryption_status">true</bool>
@@ -733,7 +736,7 @@
     <bool name="config_advanced_vpn_enabled">false</bool>
 
     <!-- Whether to show the VPN options menu. The default is to show it. -->
-    <bool name="config_show_vpn_options">true</bool>
+    <bool name="config_show_vpn_options">false</bool>
 
     <!-- An array of uid name for which packages exempt from Wi-Fi permission check. -->
     <string-array name="config_exempt_wifi_permission_uid_name" translatable="false">

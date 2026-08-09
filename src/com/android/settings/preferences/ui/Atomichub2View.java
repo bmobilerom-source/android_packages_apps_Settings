@@ -28,6 +28,8 @@ public class Atomichub2View extends LinearLayout {
     private static final String AURORA_STORE_PACKAGE = "com.aurora.store";
     private static final String MICROG_PACKAGE = "com.google.android.gms";
     private static final String MICROG_SETTINGS_ACTIVITY = "org.microg.gms.ui.SettingsActivity";
+    private static final String KIDSHUB_PACKAGE = "com.bmobile.kidshub";
+    private static final String KIDSHUB_ACTIVITY = "com.bmobile.kidshub.ui.HomeActivity";
 
     public Atomichub2View(Context context) {
         super(context);
@@ -55,6 +57,7 @@ public class Atomichub2View extends LinearLayout {
         View card3 = findViewById(R.id.card3_2);
         View card4 = findViewById(R.id.card4_2);
         View card5 = findViewById(R.id.card5_2);
+        View cardKidsHub = findViewById(R.id.card_kidshub_2);
         View card6 = findViewById(R.id.card6_2);
         View card7 = findViewById(R.id.card7_2);
         View bigCard = findViewById(R.id.card2);
@@ -74,9 +77,29 @@ public class Atomichub2View extends LinearLayout {
         setInteractiveClick(card5, () -> launchFragment(activity,
                 "com.bmobile.fragments.DeviceTweaksSettings",
                 R.string.device_tweaks_title));
+        setInteractiveClick(cardKidsHub, () -> launchKidsHub(activity));
         setInteractiveClick(card6, () -> launchMicroGSettings(activity));
         setInteractiveClick(card7, () -> launchAuroraStore(activity));
         setInteractiveClick(bigCard, () -> launchSystemAiHub(activity));
+    }
+
+    private void launchKidsHub(Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        try {
+            Intent launch = activity.getPackageManager().getLaunchIntentForPackage(
+                    KIDSHUB_PACKAGE);
+            if (launch == null) {
+                launch = new Intent();
+                launch.setClassName(KIDSHUB_PACKAGE, KIDSHUB_ACTIVITY);
+            }
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(launch);
+        } catch (Exception e) {
+            android.util.Log.e("Atomichub2View", "Failed to launch Kids Hub", e);
+            Toast.makeText(activity, R.string.kidshub_not_installed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void launchSystemAiHub(Activity activity) {

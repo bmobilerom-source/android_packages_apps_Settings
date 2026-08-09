@@ -1631,9 +1631,9 @@
     <string-array name="display_over_apps_permission_change_exempt">
     </string-array>
 
-    <!-- Settings dashboard styles — entry order must match settings_dashboard_style_values -->
+    <!-- Settings dashboard styles — entry order must match settings_dashboard_style_values.
+         Parent (style 0) is intentionally omitted from every picker; it stays loadable if set. -->
     <string-array name="settings_dashboard_style_entries">
-        <item>@string/dashboard_style_top_level_settings</item>      <!-- 0 -->
         <item>@string/dashboard_style_top_level_epic</item>          <!-- 1 -->
         <item>@string/dashboard_style_top_level_v2</item>            <!-- 2 -->
         <item>@string/dashboard_style_top_level_material</item>     <!-- 4 -->
@@ -1651,7 +1651,6 @@
     </string-array>
 
     <string-array name="settings_dashboard_style_values" translatable="false">
-        <item>0</item>
         <item>1</item>
         <item>2</item>
         <item>4</item>

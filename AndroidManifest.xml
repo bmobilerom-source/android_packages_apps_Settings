@@ -47,6 +47,7 @@
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS_PRIVILEGED" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_ROUTING" />
     <uses-permission android:name="android.permission.QUERY_AUDIO_STATE" />
     <uses-permission android:name="android.permission.MASTER_CLEAR" />
     <uses-permission android:name="com.google.android.googleapps.permission.GOOGLE_AUTH" android:maxSdkVersion="34"/>
@@ -3229,10 +3230,39 @@
             android:theme="@style/Theme.SubSettings" />
 
         <activity android:name="com.bmobile.fragments.SystemAiHubActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/system_ai_title"
             android:theme="@style/Theme.SystemAi"
-            android:excludeFromRecents="true" />
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="com.bmobile.action.OPEN_SYSTEM_AI_HUB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Kids Hub → Settings fragment bridge (Duress, App Lock, Accounts, App Sec, …) -->
+        <activity
+            android:name="com.bmobile.fragments.KidsHubSettingsBridgeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.bmobile.kidshub.action.OPEN_SETTINGS_FRAGMENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Kids Hub → privileged FMD WRITE_SECURE_SETTINGS grant -->
+        <activity
+            android:name="com.bmobile.fragments.KidsHubFmdGrantActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.bmobile.kidshub.action.FMD_SECURE_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <activity android:name="com.bmobile.fragments.StudyHelperHubActivity"
             android:exported="false"

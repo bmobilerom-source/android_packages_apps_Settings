@@ -53,7 +53,7 @@
     <string name="video_wallpaper_card_title">Video Wallpaper</string>
     <string name="video_wallpaper_card_summary">Set an animated video or GIF as your wallpaper</string>
     <string name="qs_header_intro_title">Background behind Quick Settings</string>
-    <string name="qs_header_intro_summary">Pick a header from the gallery (static images from SystemUI and bundled animated GIFs). No download required — animated headers ship in the ROM like static headers.</string>
+    <string name="qs_header_intro_summary">Pick a static header image from the gallery. Headers ship in SystemUI with the ROM.</string>
     <string name="qs_header_image_category">Header image</string>
     <string name="qs_header_appearance_category">Appearance</string>
     <string name="qs_header_enable_title">Show custom header</string>
@@ -115,11 +115,11 @@
     <string name="qs_header_daylight_pack_default">Default</string>
     <string name="qs_header_file_pick_title">Choose image file</string>
     <string name="qs_header_file_pick_summary">Pick an image from storage for file provider</string>
-    <string name="qs_header_animated_sync_progress">Loading animated headers…</string>
-    <string name="qs_header_animated_sync_failed">Could not load animated headers: %1$s</string>
-    <string name="qs_header_animated_install_failed">Could not install bundled animated headers: %1$s</string>
-    <string name="qs_header_animated_default_applied">Default animated header installed. Tap Apply to keep or choose another.</string>
-    <string name="qs_header_animated_selected">Animated: %1$s</string>
+    <string name="qs_header_animated_sync_progress">Loading headers…</string>
+    <string name="qs_header_animated_sync_failed">Could not load headers: %1$s</string>
+    <string name="qs_header_animated_install_failed">Could not install headers: %1$s</string>
+    <string name="qs_header_animated_default_applied">Default header installed. Tap Apply to keep or choose another.</string>
+    <string name="qs_header_animated_selected">Header: %1$s</string>
     <string name="qs_header_footer">Customize the Quick Settings panel header with different images and control when they are displayed.</string>
     <string name="display_customizations3_title">Animation</string>
     <string name="display_customizations3_intro_title">Transition &amp; speed</string>

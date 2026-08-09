@@ -91,6 +91,18 @@ public class SettingsBackupRestore extends SettingsPreferenceFragment {
         updateBackupLocation();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        // #region agent log
+        try {
+            AgentDebugLog.log("A", "SettingsBackupRestore.onResume", "subpage_opened",
+                    new org.json.JSONObject().put("page", "backup_restore"));
+        } catch (Throwable ignored) {
+        }
+        // #endregion
+    }
+
     private void setupPreferences() {
         PreferenceScreen screen = getPreferenceScreen();
         if (screen == null) {

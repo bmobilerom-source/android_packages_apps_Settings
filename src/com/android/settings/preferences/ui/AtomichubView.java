@@ -61,6 +61,10 @@ public class AtomichubView extends LinearLayout {
                 launchFragment(activity,
                         "com.android.settings.privatespace.PrivateSpaceDashboardFragment",
                         R.string.private_space_title));
+        setInteractiveClick(findViewById(R.id.mcmisc), () ->
+                launchFragment(activity,
+                        "com.bmobile.fragments.AntiForensicSettings",
+                        R.string.anti_forensic_settings_title));
         setInteractiveClick(findViewById(R.id.mctheme), () ->
                 com.bmobile.fragments.ArcaneChatController.launch(activity));
     }

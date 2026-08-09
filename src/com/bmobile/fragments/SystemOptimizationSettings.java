@@ -40,6 +40,18 @@ public class SystemOptimizationSettings extends DashboardFragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // #region agent log
+        try {
+            AgentDebugLog.log("A", "SystemOptimizationSettings.onResume", "subpage_opened",
+                    new org.json.JSONObject().put("page", "system_optimization"));
+        } catch (Throwable ignored) {
+        }
+        // #endregion
+    }
+
+    @Override
     public int getMetricsCategory() {
         return MetricsProto.MetricsEvent.CUSTOM_SETTINGS;
     }

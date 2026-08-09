@@ -38,6 +38,8 @@ import com.android.settings.homepage.RestrictedDashboardContentHelper;
 import com.android.settings.homepage.SystemUiRestarter;
 import com.android.settingslib.widget.LayoutPreference;
 
+import java.util.ArrayList;
+
 /**
  * Base settings page to pick homepage dashboard layouts. Subclasses provide brand-specific
  * titles and filtered style lists (YR, KidsSafe, BMobile, or full list).
@@ -157,10 +159,12 @@ public abstract class BrandDashboardSettings extends SettingsPreferenceFragment
 
         mDashboardStyle = findPreference(KEY_DASHBOARD_STYLE);
         if (mDashboardStyle != null) {
+            stripParentDashboardFromPicker(mDashboardStyle);
             int dashboardStyle = DashboardSystemKeys.getDashboardStyle(
                     resolver, getDefaultBrandStyle());
             if (!DashboardStyleHelper.isValidStyle(dashboardStyle)
-                    || !isStyleInPicker(dashboardStyle)) {
+                    || !isStyleInPicker(dashboardStyle)
+                    || dashboardStyle == CustomDashboardLauncher.PARENT_DASHBOARD_STYLE) {
                 dashboardStyle = getDefaultBrandStyle();
             }
             mDashboardStyle.setValue(String.valueOf(dashboardStyle));
@@ -169,6 +173,43 @@ public abstract class BrandDashboardSettings extends SettingsPreferenceFragment
         }
 
         refreshCurrentStyleSummary();
+    }
+
+    /**
+     * Parent (style 0) must never appear in any brand/custom picker list, even if an old
+     * branding overlay still ships it in {@code settings_dashboard_style_* } arrays.
+     */
+    private void stripParentDashboardFromPicker(@NonNull ListPreference preference) {
+        final CharSequence[] entries = preference.getEntries();
+        final CharSequence[] values = preference.getEntryValues();
+        if (entries == null || values == null || entries.length != values.length) {
+            return;
+        }
+        final Context context = getContext();
+        final String parentLabel = context != null
+                ? context.getString(R.string.dashboard_style_top_level_settings)
+                : "Parent";
+        final ArrayList<CharSequence> nextEntries = new ArrayList<>();
+        final ArrayList<CharSequence> nextValues = new ArrayList<>();
+        boolean changed = false;
+        for (int i = 0; i < values.length; i++) {
+            final String value = values[i] != null ? values[i].toString().trim() : "";
+            final String entry = entries[i] != null ? entries[i].toString().trim() : "";
+            if ("0".equals(value)
+                    || entry.equalsIgnoreCase(parentLabel)
+                    || entry.equalsIgnoreCase("Parent")) {
+                changed = true;
+                continue;
+            }
+            nextEntries.add(entries[i]);
+            nextValues.add(values[i]);
+        }
+        if (!changed) {
+            return;
+        }
+        preference.setEntries(nextEntries.toArray(new CharSequence[0]));
+        preference.setEntryValues(nextValues.toArray(new CharSequence[0]));
+        Log.i(getLogTag(), "Stripped Parent (style 0) from dashboard picker");
     }
 
     @Override
@@ -236,6 +277,9 @@ public abstract class BrandDashboardSettings extends SettingsPreferenceFragment
     @Override
     public void onResume() {
         super.onResume();
+        if (mDashboardStyle != null) {
+            stripParentDashboardFromPicker(mDashboardStyle);
+        }
         refreshCurrentStyleSummary();
         bindDashboardHeader();
         if (mLayoutMode != null) {
@@ -273,7 +317,8 @@ public abstract class BrandDashboardSettings extends SettingsPreferenceFragment
         }
         if (preference == mDashboardStyle) {
             int dashboardStyle = Integer.parseInt((String) newValue);
-            if (!DashboardStyleHelper.isValidStyle(dashboardStyle)
+            if (dashboardStyle == CustomDashboardLauncher.PARENT_DASHBOARD_STYLE
+                    || !DashboardStyleHelper.isValidStyle(dashboardStyle)
                     || !isStyleInPicker(dashboardStyle)) {
                 return false;
             }

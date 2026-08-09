@@ -53,111 +53,31 @@ public class HeaderImageGalleryActivity extends Activity {
     private static final int MAX_HEADER_IMAGES = 200;
     private static final int GRID_SPAN_COUNT = 3;
 
-    /** Unicorn pack (qs_header_image_101..130). */
-    private static final String[] UNICORN_HEADER_TITLES = {
-            "Unicorn · Vaporwave Flight",
-            "Unicorn · Float Reflection",
-            "Unicorn · Pool Inflatable",
-            "Unicorn · LEGO Pink",
-            "Unicorn · LEGO Classic",
-            "Unicorn · Ceramic Gold",
-            "Unicorn · Yellow Horn",
-            "Unicorn · Golden Statue",
-            "Unicorn · Keyboard Performer",
-            "Unicorn · Hat Walk",
-            "Unicorn · Float on Water",
-            "Unicorn · Pool Center",
-            "Unicorn · Teal Floater",
-            "Unicorn · Rainbow Cake",
-            "Unicorn · Pink Cake",
-            "Unicorn · Horse Cake",
-            "Unicorn · Happy Sign",
-            "Unicorn · Lollipops",
-            "Unicorn · Cloud Cake",
-            "Unicorn · Rainbow Dash",
-            "Unicorn · Neon Sign",
-            "Unicorn · Pink Plush",
-            "Unicorn · Balloons",
-            "Unicorn · MLP Plush",
-            "Unicorn · Pastel Bubbles",
-            "Unicorn · Rainbow Gradient",
-            "Unicorn · Ice Cream",
-            "Unicorn · Horses Cake",
-            "Unicorn · Desserts",
-            "Unicorn · Toy Shop",
+    /** Supreme CPD pack (qs_header_image_101..119). */
+    private static final String[] SUPREME_HEADER_TITLES = {
+            "3200mg CBD Bears",
+            "4800mg CBD Bears",
+            "CBD Capsules 3600mg",
+            "Chaga & Maitake",
+            "Multivit Patches",
+            "Peach Rings Grab Bag",
+            "Strawberries Pack",
+            "Matt Le Tissier",
+            "Face Cream 100ml",
+            "Exfoliator 50ml",
+            "Edibles Bottles",
+            "Edibles Strawberries",
+            "Full Spectrum Oil 6000mg",
+            "Cherries 4800mg",
+            "Cubes 4800mg",
+            "Peach Rings 4800mg",
+            "Lion's Mane Focus",
+            "Default Wallpaper",
+            "200mg CBD Gummies"
     };
 
-    /** Mixed pack (qs_header_image_131..150). */
-    private static final String[] MIXED_HEADER_TITLES = {
-            "Aurora Ocean",
-            "Aurora Mountains",
-            "Aurora Waterfall",
-            "Coastal City",
-            "Night Mountain",
-            "Twilight Peak",
-            "City Lights",
-            "Blue Nebula",
-            "Desert Dunes",
-            "Ocean Horizon",
-            "Forest Path",
-            "Jungle Falls",
-            "Morning Mist",
-            "Tokyo Street",
-            "Beach Sunset",
-            "Northern Lights",
-            "Sunset Pier",
-            "Minimal Gradient",
-            "Lake Mirror",
-            "Aurora Lights",
-    };
 
-    /** Pack 3 (qs_header_image_151..170). */
-    private static final String[] PACK3_HEADER_TITLES = {
-            "Cherry Blossom Night",
-            "Neon Rain",
-            "Coffee Shop Neon",
-            "Modern Office",
-            "Seoul Night Street",
-            "Snow Mountain",
-            "Galaxy",
-            "Wildflowers",
-            "Bamboo Grove",
-            "Cozy Desk",
-            "Autumn Road",
-            "Starry Camp",
-            "Pink Sky",
-            "Green Hills",
-            "Coastal Road",
-            "Fluid Abstract",
-            "Chinese Lantern",
-            "Rain Window",
-            "Golden Wheat",
-            "Neon Alley",
-    };
 
-    /** UK pack (qs_header_image_171..190). */
-    private static final String[] UK_HEADER_TITLES = {
-            "UK · London Skyline",
-            "UK · Tower Bridge Night",
-            "UK · London Eye",
-            "UK · Red Bus & Big Ben",
-            "UK · Westminster Bus",
-            "UK · Oxford Street",
-            "UK · Classic Red Bus",
-            "UK · Stonehenge",
-            "UK · Edinburgh",
-            "UK · Scottish Highlands",
-            "UK · Oxford University",
-            "UK · Bath",
-            "UK · Cotswolds",
-            "UK · York Minster",
-            "UK · Giant's Causeway",
-            "UK · Lake District",
-            "UK · Cornwall Coast",
-            "UK · Snowdonia",
-            "UK · British Pub",
-            "UK · English Forest",
-    };
 
     private RecyclerView mRecyclerView;
     private HeaderImageAdapter mAdapter;
@@ -207,8 +127,7 @@ public class HeaderImageGalleryActivity extends Activity {
         cancelButton.setOnClickListener(v -> finish());
         noneButton.setOnClickListener(v -> selectNone());
 
-        // Static headers show immediately; bundled animated headers load from SystemUI raw resources.
-        prependAnimatedHeaders(QsSystemUiAnimatedHeaders.load(getApplicationContext()));
+        // Static headers only (animated QS packs removed).
         mAdapter.notifyDataSetChanged();
         mRecyclerView.setVisibility(View.VISIBLE);
         applyButton.setEnabled(true);
@@ -216,78 +135,6 @@ public class HeaderImageGalleryActivity extends Activity {
         mRecyclerView.post(this::onGridLayoutReady);
         updateSelectionFromSettings();
         updatePreview();
-
-        installBundledAnimatedHeadersQuietly();
-    }
-
-    /** Copies bundled GIFs from APK assets — no network download. */
-    private void installBundledAnimatedHeadersQuietly() {
-        new Thread(() -> {
-            QsAnimatedHeaderSync.SyncResult result = null;
-            Exception error = null;
-            try {
-                result = QsAnimatedHeaderSync.ensureBundledAnimatedHeadersInstalled(
-                        getApplicationContext());
-            } catch (Exception e) {
-                error = e;
-                Log.w(TAG, "Bundled animated header install failed", e);
-            }
-            final QsAnimatedHeaderSync.SyncResult syncResult = result;
-            final Exception installError = error;
-            runOnUiThread(() -> onBundledAnimatedHeadersReady(syncResult, installError));
-        }, "QsHeaderGalleryInstall").start();
-    }
-
-    private void onBundledAnimatedHeadersReady(@Nullable QsAnimatedHeaderSync.SyncResult syncResult,
-            @Nullable Exception installError) {
-        if (syncResult != null && !syncResult.animatedHeaders.isEmpty()) {
-            prependAnimatedHeaders(syncResult.animatedHeaders);
-        } else {
-            prependAnimatedHeaders(QsAnimatedHeaderSync.loadInstalledAnimatedHeaders());
-        }
-        if (mAdapter != null) {
-            mAdapter.notifyDataSetChanged();
-        }
-        updateSelectionFromSettings();
-        updatePreview();
-        if (syncResult != null && syncResult.appliedDefault) {
-            mSelectedImageText.setText(R.string.qs_header_animated_default_applied);
-        } else if (installError != null && !hasAnimatedHeadersInGallery()) {
-            mSelectedImageText.setText(getString(
-                    R.string.qs_header_animated_install_failed,
-                    installError.getMessage() != null ? installError.getMessage() : "unknown"));
-        }
-    }
-
-    private boolean hasAnimatedHeadersInGallery() {
-        for (HeaderImageInfo info : mImages) {
-            if (info.isAnimatedFile()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private void prependAnimatedHeaders(List<HeaderImageInfo> animated) {
-        if (animated == null || animated.isEmpty()) {
-            return;
-        }
-        java.util.Set<String> existingPaths = new java.util.HashSet<>();
-        for (HeaderImageInfo info : mImages) {
-            if (info.getLocalFilePath() != null) {
-                existingPaths.add(info.getLocalFilePath());
-            }
-            if (info.getHeaderSettingsValue() != null) {
-                existingPaths.add(info.getHeaderSettingsValue());
-            }
-        }
-        int insertAt = 0;
-        for (HeaderImageInfo info : animated) {
-            final String path = info.getHeaderSettingsValue();
-            if (path != null && existingPaths.add(path)) {
-                mImages.add(insertAt++, info);
-            }
-        }
     }
 
     private void onGridLayoutReady() {
@@ -510,17 +357,8 @@ public class HeaderImageGalleryActivity extends Activity {
     }
 
     private static String titleForIndex(int index) {
-        if (index >= 101 && index <= 130) {
-            return UNICORN_HEADER_TITLES[index - 101];
-        }
-        if (index >= 131 && index <= 150) {
-            return MIXED_HEADER_TITLES[index - 131];
-        }
-        if (index >= 151 && index <= 170) {
-            return PACK3_HEADER_TITLES[index - 151];
-        }
-        if (index >= 171 && index <= 190) {
-            return UK_HEADER_TITLES[index - 171];
+        if (index >= 101 && index <= 119) {
+            return SUPREME_HEADER_TITLES[index - 101];
         }
         return "Header " + index;
     }

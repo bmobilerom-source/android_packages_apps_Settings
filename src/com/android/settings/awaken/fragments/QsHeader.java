@@ -32,9 +32,6 @@ import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.display.HeaderImageGalleryActivity;
-import com.android.settings.display.HeaderImageInfo;
-import com.android.settings.display.QsSystemUiAnimatedHeaders;
-import com.android.settings.display.QsAnimatedHeaderSync;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.SeekBarPreference;
 import com.android.settingslib.search.SearchIndexable;
@@ -42,7 +39,6 @@ import android.provider.SearchIndexableResource;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.io.File;
 
 @SearchIndexable
 public class QsHeader extends SettingsPreferenceFragment implements OnPreferenceChangeListener {
@@ -59,7 +55,6 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
     private Preference mHeaderImageGallery;
     private SeekBarPreference mHeaderHeight;
     private ListPreference mQsIosStyle;
-    private boolean mAnimatedBootstrapStarted;
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -150,25 +145,6 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
             updateQsIosStyleSummary(style);
         }
         updateGallerySummary();
-        maybeBootstrapAnimatedHeaders();
-    }
-
-    private void maybeBootstrapAnimatedHeaders() {
-        if (mAnimatedBootstrapStarted) {
-            return;
-        }
-        mAnimatedBootstrapStarted = true;
-        new Thread(() -> {
-            try {
-                QsAnimatedHeaderSync.ensureBundledAnimatedHeadersInstalled(
-                        requireContext().getApplicationContext());
-            } catch (Exception ignored) {
-                // Bundled pack only — no network.
-            }
-            if (getActivity() != null && isAdded()) {
-                requireActivity().runOnUiThread(this::updateGallerySummary);
-            }
-        }, "QsHeaderBootstrap").start();
     }
 
     @Override
@@ -264,26 +240,6 @@ public class QsHeader extends SettingsPreferenceFragment implements OnPreference
             return;
         }
         final ContentResolver resolver = context.getContentResolver();
-        final String provider = Settings.System.getStringForUser(resolver,
-                Settings.System.STATUS_BAR_CUSTOM_HEADER_PROVIDER, UserHandle.USER_CURRENT);
-        if ("file".equals(provider)) {
-            final String path = Settings.System.getStringForUser(resolver,
-                    Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, UserHandle.USER_CURRENT);
-            if (!TextUtils.isEmpty(path)) {
-                String label = new File(path).getName();
-                if (path.startsWith("android.resource://")) {
-                    for (HeaderImageInfo info : QsSystemUiAnimatedHeaders.load(context)) {
-                        if (path.equals(info.getHeaderSettingsValue())) {
-                            label = info.getName();
-                            break;
-                        }
-                    }
-                }
-                mHeaderImageGallery.setSummary(getString(
-                        R.string.qs_header_animated_selected, label));
-                return;
-            }
-        }
         final String currentImage = Settings.System.getStringForUser(resolver,
                 Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE, UserHandle.USER_CURRENT);
         if (!TextUtils.isEmpty(currentImage)) {

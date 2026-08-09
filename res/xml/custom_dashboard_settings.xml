@@ -50,7 +50,7 @@
         android:summary="@string/dashboard_style_summary"
         android:entries="@array/settings_dashboard_style_entries"
         android:entryValues="@array/settings_dashboard_style_values"
-        android:defaultValue="7"
+        android:defaultValue="8"
         android:persistent="false" />
 
 </PreferenceScreen>

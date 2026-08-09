@@ -13,7 +13,7 @@ import com.android.settingslib.core.AbstractPreferenceController;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Hub for summarize and privacy sub-pages. */
+/** Grown-up options: output, quiet hours, privacy, erase. */
 public class InboxAiAdvancedFragment extends SystemAiDashboardFragment {
     @Override
     public int getMetricsCategory() { return MetricsEvent.CUSTOM_SETTINGS; }
@@ -24,8 +24,7 @@ public class InboxAiAdvancedFragment extends SystemAiDashboardFragment {
     @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         List<AbstractPreferenceController> c = new ArrayList<>();
-        c.add(new InboxAiSummarizeHubController(context, "inbox_ai_summarize_hub"));
-        c.add(new InboxAiPrivacyHubController(context, "inbox_ai_privacy_hub"));
+        c.add(new InboxAiEraseController(context, "inbox_ai_erase"));
         return c;
     }
 }

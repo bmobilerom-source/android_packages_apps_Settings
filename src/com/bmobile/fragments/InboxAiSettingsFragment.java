@@ -52,7 +52,6 @@ public class InboxAiSettingsFragment extends SystemAiDashboardFragment {
         mRecentSummariesController = new InboxAiRecentSummariesController(context, "inbox_ai_feed");
         controllers.add(mRecentSummariesController);
         controllers.add(new InboxAiSummarizeHubController(context, "inbox_ai_summarize_hub"));
-        controllers.add(new InboxAiEraseController(context, "inbox_ai_erase"));
         return controllers;
     }
 

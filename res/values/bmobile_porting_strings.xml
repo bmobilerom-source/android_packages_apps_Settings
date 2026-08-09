@@ -27,12 +27,17 @@
     <string name="reef_title">Reef</string>
     <string name="reef_summary">Screen time, focus, and app limits</string>
     <string name="reef_not_installed">Reef is not installed</string>
+    <string name="digipaws_title">DigiPaws</string>
+    <string name="digipaws_summary">Simple screen time and digital wellness for young users</string>
+    <string name="digipaws_not_installed">DigiPaws is not installed</string>
     <string name="kidshub_not_installed">Kids Hub is not installed</string>
     <string name="kidshub_title">Kids Hub</string>
     <string name="kidshub_summary">Family dashboard — opens your BMobile features</string>
     <string name="atomichub2_big_card_title">System AI</string>
 
     <string name="system_ai_title">AI</string>
+    <string name="keyboard_ai_title">Keyboard AI</string>
+    <string name="keyboard_ai_summary">Type $your request$ like KeyboardGPT — on-device Tiny model, no API key</string>
     <string name="system_ai_intro_title">System AI</string>
     <string name="system_ai_intro_summary">On-device AI tools for studying, inbox summaries, and family gallery safety.</string>
     <string name="system_ai_cta_study">Open Study Helper</string>
@@ -311,7 +316,7 @@
 
     <!-- Usage Glow [2/3] (edge awareness; complements Reef/Zenith) -->
     <string name="usage_glow_title">Usage Glow</string>
-    <string name="usage_glow_summary">Edge glow only in apps you select (off by default)</string>
+    <string name="usage_glow_summary">Soft edge glow for apps you pick (off by default)</string>
     <string name="usage_glow_not_installed">Usage Glow is not installed</string>
 
     <!-- Hardened device protection (A17-inspired; not Google Advanced Protection) -->

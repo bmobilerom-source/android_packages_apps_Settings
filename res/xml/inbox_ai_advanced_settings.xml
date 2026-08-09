@@ -5,19 +5,35 @@
     android:title="@string/inbox_ai_advanced_title">
 
     <Preference
-        android:key="inbox_ai_summarize_hub"
-        android:title="@string/inbox_ai_summarize_hub_title"
-        android:summary="@string/inbox_ai_summarize_hub_summary"
+        android:key="inbox_ai_output"
+        android:title="@string/inbox_ai_output_title"
+        android:summary="@string/inbox_ai_output_summary"
         android:order="0"
-        settings:layout="@layout/system_ai_card_preference"
-        settings:controller="com.bmobile.fragments.InboxAiSummarizeHubController" />
+        android:fragment="com.bmobile.fragments.InboxAiOutputFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="inbox_ai_controls"
+        android:title="@string/ai_controls_title"
+        android:summary="@string/inbox_ai_controls_summary"
+        android:order="10"
+        android:fragment="com.bmobile.fragments.InboxAiControlsFragment"
+        settings:layout="@layout/system_ai_card_preference" />
 
     <Preference
         android:key="inbox_ai_privacy_hub"
         android:title="@string/inbox_ai_privacy_hub_title"
         android:summary="@string/inbox_ai_privacy_hub_summary"
-        android:order="1"
-        settings:layout="@layout/system_ai_card_preference"
-        settings:controller="com.bmobile.fragments.InboxAiPrivacyHubController" />
+        android:order="20"
+        android:fragment="com.bmobile.fragments.InboxAiPrivacyFragment"
+        settings:layout="@layout/system_ai_card_preference" />
+
+    <Preference
+        android:key="inbox_ai_erase"
+        android:title="@string/inbox_ai_erase_title"
+        android:summary="@string/inbox_ai_erase_summary_customer"
+        android:order="90"
+        settings:layout="@layout/system_ai_card_preference_warning"
+        settings:controller="com.bmobile.fragments.InboxAiEraseController" />
 
 </PreferenceScreen>

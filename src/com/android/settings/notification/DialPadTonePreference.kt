@@ -30,6 +30,8 @@ class DialPadTonePreference :
 
     override fun storage(context: Context) = SettingsSystemStore.get(context)
 
-    override fun isAvailable(context: Context) = Utils.isVoiceCapable(context)
+    override fun isAvailable(context: Context) =
+        context.resources.getBoolean(R.bool.config_show_dial_pad_tones)
+            && Utils.isVoiceCapable(context)
 }
 // LINT.ThenChange(DialPadTonePreferenceController.java)

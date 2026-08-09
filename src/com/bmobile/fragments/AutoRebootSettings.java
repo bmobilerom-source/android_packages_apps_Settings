@@ -42,6 +42,18 @@ public class AutoRebootSettings extends DashboardFragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // #region agent log
+        try {
+            AgentDebugLog.log("A", "AutoRebootSettings.onResume", "subpage_opened",
+                    new org.json.JSONObject().put("page", "auto_reboot"));
+        } catch (Throwable ignored) {
+        }
+        // #endregion
+    }
+
+    @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         return buildPreferenceControllers(context, getSettingsLifecycle());
     }

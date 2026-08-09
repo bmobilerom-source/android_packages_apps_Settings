@@ -22,6 +22,7 @@ import static com.android.settings.notification.SettingPref.TYPE_SYSTEM;
 
 import android.content.Context;
 
+import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.Utils;
 import com.android.settingslib.core.lifecycle.Lifecycle;
@@ -36,7 +37,8 @@ public class DialPadTonePreferenceController extends SettingPrefController {
                 DEFAULT_ON) {
             @Override
             public boolean isApplicable(Context context) {
-                return Utils.isVoiceCapable(context);
+                return context.getResources().getBoolean(R.bool.config_show_dial_pad_tones)
+                        && Utils.isVoiceCapable(context);
             }
         };
     }

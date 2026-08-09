@@ -2,7 +2,7 @@
 <resources>
     <string name="inbox_ai_title">Inbox AI</string>
     <string name="inbox_ai_summary">Offline summaries for SMS and notifications</string>
-    <string name="inbox_ai_summary_customer">Message safety on this phone</string>
+    <string name="inbox_ai_summary_customer">Message help on this phone</string>
     <string name="inbox_ai_stat_access_label">Access</string>
     <string name="inbox_ai_stat_power_label">Power</string>
     <string name="inbox_ai_stat_feed_label">Today</string>
@@ -38,6 +38,7 @@
     <string name="inbox_ai_setup_intro_summary_short">Tap each row below to allow access. You can do this before turning Inbox AI on.</string>
     <string name="inbox_ai_advanced_title">More options</string>
     <string name="inbox_ai_advanced_summary">Model, filters, and data</string>
+    <string name="inbox_ai_advanced_summary_customer">Sounds, quiet hours, and privacy</string>
     <string name="inbox_ai_output_title">How summaries appear</string>
     <string name="inbox_ai_output_title_short">How summaries appear</string>
     <string name="inbox_ai_output_summary">Overlay, digests, notifications</string>

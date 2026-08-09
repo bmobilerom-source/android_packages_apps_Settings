@@ -253,6 +253,10 @@ public class DashboardStyleHelper {
      */
     @NonNull
     public static String getStyleLabel(@NonNull Context context, int style) {
+        // Never surface the Parent label in picker / active-layout summaries.
+        if (style == 0) {
+            return context.getString(com.android.settings.R.string.dashboard_style_summary);
+        }
         String[] values = context.getResources()
                 .getStringArray(com.android.settings.R.array.settings_dashboard_style_values);
         String[] entries = context.getResources()

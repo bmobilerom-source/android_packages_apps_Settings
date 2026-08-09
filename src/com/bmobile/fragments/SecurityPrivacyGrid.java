@@ -201,14 +201,23 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
                     null,
                     null));
 
-            // Row 2: Fingerprint (left), Pocket Mode (right) — off by default, user can enable later
+            // Row 2: Screen lock (all unlock types) | Fingerprint (enroll / manage)
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
-                    R.string.securitygrid_fingerprint_title,
+                    R.string.securitygrid_screen_lock_title,
                     R.string.securitygrid_screen_lock_summary,
                     "com.android.settings.password.ChooseLockGeneric$ChooseLockGenericFragment",
                     null));
 
+            items.add(new SecurityPrivacyGridAdapter.CardItem(
+                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
+                    R.string.securitygrid_fingerprint_title,
+                    R.string.securitygrid_fingerprint_summary,
+                    "com.android.settings.biometrics.fingerprint.FingerprintSettings"
+                            + "$FingerprintSettingsFragment",
+                    null));
+
+            // Row 3: Pocket Mode
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_pocket_mode_title,
@@ -216,14 +225,7 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
                     "com.bmobile.fragments.PocketModeSettings",
                     null));
 
-            // Row 3: Auto Reboot (left), Special Access (right)
-            items.add(new SecurityPrivacyGridAdapter.CardItem(
-                    SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
-                    R.string.auto_reboot_title,
-                    R.string.auto_reboot_summary,
-                    "com.bmobile.fragments.AutoRebootSettings",
-                    null));
-
+            // Row 4: Special Access
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_BUTTON,
                     R.string.securitygrid_special_access_title,
@@ -231,7 +233,7 @@ public class SecurityPrivacyGrid extends SettingsPreferenceFragment implements
                     "com.android.settings.applications.specialaccess.SpecialAccessSettings",
                     null));
 
-            // Row 4: Disable QS toggle (left), Window ignore secure toggle (right)
+            // Row 5: Disable QS toggle (left), Window ignore secure toggle (right)
             items.add(new SecurityPrivacyGridAdapter.CardItem(
                     SecurityPrivacyGridAdapter.CARD_TYPE_SMALL,
                     R.string.securitygrid_disable_qs_title,

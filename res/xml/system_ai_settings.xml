@@ -40,4 +40,12 @@
         settings:keywords="@string/keywords_inbox_ai"
         settings:layout="@layout/system_ai_card_preference" />
 
+    <SwitchPreferenceCompat
+        android:key="system_ai_keyboard_ai"
+        android:title="@string/keyboard_ai_title"
+        android:summary="@string/keyboard_ai_summary"
+        android:order="40"
+        android:defaultValue="true"
+        settings:controller="com.bmobile.fragments.KeyboardAiEnableController" />
+
 </PreferenceScreen>

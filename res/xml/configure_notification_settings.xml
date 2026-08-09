@@ -244,6 +244,7 @@
             android:order="29"
             android:title="@string/heads_up_notifications_enabled_title"
             android:summary="@string/heads_up_notifications_enabled_summary"
+            settings:isPreferenceVisible="false"
             settings:layout="@layout/adaptive_preference_card_bottom_switch" />
 
         <lineageos.preference.LineagePartsPreference

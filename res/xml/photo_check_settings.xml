@@ -4,6 +4,13 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/photo_check_title">
 
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="photo_check_hero"
+        android:layout="@layout/system_ai_hero_privacy"
+        android:selectable="false"
+        android:order="-100"
+        settings:searchable="false" />
+
     <Preference
         android:key="photo_check_open_app"
         android:title="@string/photo_check_open_app_title_customer"

@@ -5,7 +5,7 @@
     <string name="study_helper_quick_intro_title">Quick controls</string>
     <string name="study_helper_quick_intro_summary">On/off, button style, and erase data.</string>
     <string name="study_helper_summary">Offline AI tutor for homework</string>
-    <string name="study_helper_summary_customer">Homework help button</string>
+    <string name="study_helper_summary_customer">Homework help on this phone</string>
     <string name="study_helper_intro_title">Study Helper</string>
     <string name="study_helper_intro_summary">Turn on, download a model, allow overlay.</string>
     <string name="study_helper_cta_more">More options</string>
@@ -189,6 +189,8 @@
     <string name="ai_advanced_toggle_summary">%1$s · %2$s</string>
     <string name="ai_controls_title">Controls</string>
     <string name="study_helper_controls_summary">Model tier, import, hard offline</string>
+    <string name="study_helper_more_title">More options</string>
+    <string name="study_helper_more_summary">Downloads, voice, camera, and study mode</string>
     <string name="ai_advanced_controls_summary">MiniLM and mini-RAG</string>
     <string name="inbox_ai_controls_summary">Quiet hours, digests, overlay</string>
     <string name="ai_answer_packs_controls_summary">Catalog URL and topic packs</string>

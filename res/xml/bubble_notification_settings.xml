@@ -44,4 +44,22 @@
             android:title="@string/notifications_bubble_setting_title"
             settings:controller="com.android.settings.notification.BubbleNotificationPreferenceController"/>
 
+    <PreferenceCategory
+        android:key="bubble_notice_category"
+        android:title="@string/bubble_notice_category_title"
+        android:order="100">
+
+        <SwitchPreferenceCompat
+            android:key="bubble_notice_master"
+            android:title="@string/bubble_notice_master_title"
+            android:summary="@string/bubble_notice_master_summary"
+            settings:controller="com.android.settings.notification.bubblenotice.BubbleNoticeMasterPreferenceController"/>
+
+        <Preference
+            android:key="bubble_notice_apps"
+            android:title="@string/bubble_notice_apps_title"
+            android:dependency="bubble_notice_master"
+            settings:controller="com.android.settings.notification.bubblenotice.BubbleNoticeAppsPreferenceController"/>
+    </PreferenceCategory>
+
 </PreferenceScreen>
