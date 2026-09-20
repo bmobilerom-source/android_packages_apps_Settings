@@ -88,13 +88,16 @@ public class BubbleNoticeMasterPreferenceController extends TogglePreferenceCont
                     LineageSettings.System.STATUS_BAR_DYNAMIC_ISLAND_AUTO_CUTOUT,
                     0,
                     UserHandle.USER_CURRENT);
-            seedPreferredAppsIfUnset();
+            seedPreferredAppsIfEmpty();
         }
         return true;
     }
 
-    /** First enable seeds Messages + SafeAlert only when those packages are installed. */
-    private void seedPreferredAppsIfUnset() {
+    /**
+     * First enable seeds Messages + SafeAlert when installed.
+     * Vendor defaults often write an empty string — treat that like unset.
+     */
+    private void seedPreferredAppsIfEmpty() {
         String raw = LineageSettings.System.getStringForUser(
                 mContext.getContentResolver(),
                 LineageSettings.System.STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS,
@@ -105,7 +108,7 @@ public class BubbleNoticeMasterPreferenceController extends TogglePreferenceCont
                     LineageSettings.System.STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS,
                     UserHandle.USER_CURRENT);
         }
-        if (raw != null) {
+        if (raw != null && !raw.trim().isEmpty()) {
             return;
         }
         PackageManager pm = mContext.getPackageManager();

@@ -156,7 +156,7 @@ public class BubbleNoticeAppsPreferenceController extends BasePreferenceControll
                     LineageSettings.System.STATUS_BAR_BUBBLE_NOTICE_ENABLED_APPS,
                     UserHandle.USER_CURRENT);
         }
-        if (raw == null) {
+        if (raw == null || TextUtils.isEmpty(raw.trim())) {
             Set<String> seeded = seedPreferredInstalledApps();
             writeEnabledApps(seeded);
             return seeded;
