@@ -58,6 +58,9 @@
     <string name="status_bar_title">Status bar</string>
     <string name="volume_panel_haptic_feedback_title">Haptic feedback on volume panel</string>
     <string name="volume_panel_haptic_feedback_summary">Vibrate when adjusting volume</string>
+    <string name="slider_haptics_title">Slider haptics</string>
+    <string name="slider_haptics_summary">Vibration strength when dragging brightness and volume sliders</string>
+    <string name="keywords_slider_haptics">slider, haptic, vibrate, brightness, volume</string>
     <string name="smart_5g_title">Smart 5G</string>
     <string name="smart_5g_summary">Automatically switch between 4G/5G to save power</string>
     <string name="qs_brightness_haptic_feedback_title">Brightness slider haptic</string>

@@ -81,6 +81,13 @@
             app:controller="com.android.settings.accessibility.HapticFeedbackTogglePreferenceController" />
 
         <SwitchPreferenceCompat
+            android:key="vibration_preference_slider"
+            android:title="@string/slider_haptics_title"
+            android:summary="@string/slider_haptics_summary"
+            app:keywords="@string/keywords_slider_haptics"
+            app:controller="com.android.settings.accessibility.SliderHapticsTogglePreferenceController" />
+
+        <SwitchPreferenceCompat
             android:key="vibration_preference_media"
             android:title="@string/accessibility_media_vibration_title"
             app:keywords="@string/keywords_media_vibration"

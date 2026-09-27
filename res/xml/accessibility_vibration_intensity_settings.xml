@@ -85,6 +85,14 @@
             app:controller="com.android.settings.accessibility.HapticFeedbackIntensityPreferenceController" />
 
         <com.android.settings.widget.SeekBarPreference
+            android:key="vibration_intensity_preference_slider"
+            android:title="@string/slider_haptics_title"
+            android:summary="@string/slider_haptics_summary"
+            android:layout="@layout/adaptive_vibration_card_progress"
+            app:keywords="@string/keywords_slider_haptics"
+            app:controller="com.android.settings.accessibility.SliderHapticsIntensityPreferenceController" />
+
+        <com.android.settings.widget.SeekBarPreference
             android:key="vibration_intensity_preference_media"
             android:title="@string/accessibility_media_vibration_title"
             android:layout="@layout/adaptive_vibration_card_progress"
