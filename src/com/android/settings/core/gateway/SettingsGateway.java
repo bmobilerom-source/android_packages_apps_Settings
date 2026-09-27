@@ -486,6 +486,7 @@ public class SettingsGateway {
             com.bmobile.fragments.SystemOptimizationSettings.class.getName(),
             com.bmobile.fragments.DeviceTweaksSettings.class.getName(),
             com.bmobile.fragments.AdvancedProtectionSettings.class.getName(),
+            com.bmobile.fragments.PopUpViewSettings.class.getName(),
             com.bmobile.fragments.AutoRebootSettings.class.getName(),
             com.bmobile.fragments.GameZoneSettings.class.getName(),
             com.bmobile.fragments.AntiForensicSettings.class.getName(),

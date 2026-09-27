@@ -294,7 +294,7 @@
             settings:highlightableMenuKey="@string/menu_key_accessibility"
             settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController"/>
 
-        <!-- Wellbeing → Zenith -->
+        <!-- Wellbeing → DigiPaws (Zenith unpackaged) -->
         <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/ic_settings_privacy_filled"
             android:key="top_level_wellbeing"

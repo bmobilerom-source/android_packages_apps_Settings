@@ -47,6 +47,7 @@ public class AppSecSettings extends DashboardFragment {
     private static final String TAG = "AppSecSettings";
     private static final int REQUEST_PICK_HIDE_NOTIF_APP = 2101;
     private static final String KEY_HIDE_NOTIF_ADD = "appsec_hide_notif_add";
+    private static final String KEY_HIDE_NOTIF_ADD_ALL = "appsec_hide_notif_add_all";
     private static final String KEY_HIDE_NOTIF_APPS = "appsec_hide_notif_apps";
     private static final String KEY_HIDE_NOTIF_ENABLED = "appsec_hide_notif_enabled";
     private static final String KEY_AURORA_GRANT = "appsec_aurora_grant_perms";
@@ -115,6 +116,22 @@ public class AppSecSettings extends DashboardFragment {
                 final Intent intent = new Intent(getContext(), AppPicker.class);
                 intent.putExtra(AppPicker.EXTRA_INCLUDE_NOTHING, false);
                 startActivityForResult(intent, REQUEST_PICK_HIDE_NOTIF_APP);
+                return true;
+            });
+        }
+        final Preference addAllPref = screen.findPreference(KEY_HIDE_NOTIF_ADD_ALL);
+        if (addAllPref != null) {
+            addAllPref.setOnPreferenceClickListener(preference -> {
+                final Context ctx = getContext();
+                if (ctx == null) {
+                    return true;
+                }
+                final int added = AppSecHiddenNotificationHelper.addAllInstalledExceptProtected(ctx);
+                Toast.makeText(ctx, added > 0
+                        ? ctx.getString(R.string.appsec_hide_notif_add_all_done, added)
+                        : ctx.getString(R.string.appsec_hide_notif_add_all_none),
+                        Toast.LENGTH_SHORT).show();
+                refreshHiddenNotificationApps();
                 return true;
             });
         }
@@ -448,6 +465,8 @@ public class AppSecSettings extends DashboardFragment {
                 new ArrayList<>();
         controllers.add(new com.bmobile.fragments.AdServicesPreferenceController(
                 context, "ad_services_pref"));
+        controllers.add(new com.bmobile.fragments.AcutisFirewallPreferenceController(
+                context, "appsec_acutis_firewall"));
         controllers.add(new AuroraStorePermissionsGrantController(context, KEY_AURORA_GRANT));
         controllers.add(new AppSecHideNotificationsToggleController(
                 context, KEY_HIDE_NOTIF_ENABLED));

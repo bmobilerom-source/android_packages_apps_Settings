@@ -98,6 +98,14 @@
         settings:layout="@layout/system_features_preference_card" />
 
     <Preference
+        android:key="pop_up_view_settings"
+        android:title="@string/pop_up_view_settings_title"
+        android:summary="@string/pop_up_view_device_tweaks_summary"
+        android:fragment="com.bmobile.fragments.PopUpViewSettings"
+        android:order="112"
+        settings:layout="@layout/system_features_preference_card" />
+
+    <Preference
         android:key="usage_glow_settings"
         android:title="@string/usage_glow_title"
         android:summary="@string/usage_glow_summary"

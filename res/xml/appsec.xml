@@ -35,6 +35,14 @@
         settings:controller="com.bmobile.fragments.AdServicesPreferenceController"
         settings:layout="@layout/system_features_preference_card" />
 
+    <Preference
+        android:key="appsec_acutis_firewall"
+        android:title="@string/bmobile_firewall_title"
+        android:summary="@string/bmobile_firewall_summary"
+        android:order="3"
+        settings:controller="com.bmobile.fragments.AcutisFirewallPreferenceController"
+        settings:layout="@layout/system_features_preference_card" />
+
     <SwitchPreference
         android:key="install_app_whitelist_toggle"
         android:title="@string/appsec_install_whitelist_title"
@@ -69,17 +77,24 @@
             settings:layout="@layout/adaptive_preference_card_middle_switch" />
 
         <Preference
+            android:key="appsec_hide_notif_add_all"
+            android:title="@string/appsec_hide_notif_add_all_title"
+            android:summary="@string/appsec_hide_notif_add_all_summary"
+            android:order="23"
+            settings:layout="@layout/adaptive_preference_card_middle" />
+
+        <Preference
             android:key="appsec_hide_notif_add"
             android:title="@string/appsec_hide_notif_add_title"
             android:summary="@string/appsec_hide_notif_add_summary"
-            android:order="23"
+            android:order="24"
             settings:layout="@layout/adaptive_preference_card_bottom" />
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="appsec_hide_notif_apps"
         android:title="@string/appsec_hide_notif_apps_title"
-        android:order="24" />
+        android:order="25" />
 
     <!-- Hidden: retained for Settings.Secure state + controllers -->
     <Preference

@@ -67,10 +67,10 @@
     <string name="bmobile_accounts_title">Accounts</string>
     <string name="bmobile_accounts_summary">Add and manage accounts</string>
 
-    <!-- Zenith (digital wellbeing) -->
-    <string name="zenith_title">Zenith</string>
+    <!-- Screen time (DigiPaws; Zenith unpackaged) -->
+    <string name="zenith_title">Screen time</string>
     <string name="zenith_summary">Mindful app usage and digital wellbeing</string>
-    <string name="zenith_not_installed">Zenith is not installed</string>
+    <string name="zenith_not_installed">Screen time is not installed</string>
     
     <!-- bMobile Profile -->
     <string name="bmobile_profile_title">bMobile profile</string>
@@ -87,7 +87,8 @@
     <string name="bmobile_aurora_services_title">Aurora Services</string>
     <string name="bmobile_aurora_services_summary">Privacy-focused app store services</string>
     <string name="bmobile_firewall_title">Firewall</string>
-    <string name="bmobile_firewall_summary">Network firewall controls</string>
+    <string name="bmobile_firewall_summary">Acutis — block adult, malware, and listed sites on-device</string>
+    <string name="bmobile_firewall_not_installed">Firewall is not installed</string>
     <string name="bmobile_ad_services_title">Ad Services</string>
     <string name="bmobile_ad_services_summary">Advertisement service controls</string>
 
@@ -254,14 +255,38 @@
     <string name="appsec_aurora_grant_applied">Aurora Store permissions enabled</string>
     <string name="appsec_aurora_grant_revoked">Aurora Store special permissions disabled</string>
     <string name="appsec_hide_notif_title">Hide notifications for selected apps</string>
-    <string name="appsec_hide_notif_summary">Hides all notifications from the apps below, including silent ones (Aurora, FMD, Sunup, Zenith by default). Browser downloads stay visible.</string>
+    <string name="appsec_hide_notif_summary">Hides all notifications from the apps below, including silent ones (Aurora, FMD, Sunup, DigiPaws by default). Browser downloads stay visible.</string>
     <string name="appsec_hide_notif_add_title">Add app</string>
     <string name="appsec_hide_notif_add_summary">Pick an app whose notifications should stay hidden</string>
+    <string name="appsec_hide_notif_add_all_title">Hide all apps</string>
+    <string name="appsec_hide_notif_add_all_summary">Add every launchable and user-installed app except DuckDuckGo and other protected system, SMS, and sync apps</string>
+    <string name="appsec_hide_notif_add_all_done">Added %d apps to the hide list</string>
+    <string name="appsec_hide_notif_add_all_none">Every eligible app is already on the list</string>
     <string name="appsec_hide_notif_apps_title">Hidden notification apps</string>
     <string name="appsec_hide_notif_tap_remove">Tap to remove and allow notifications again</string>
     <string name="appsec_hide_notif_already_added">That app is already on the list</string>
     <string name="appsec_hide_notif_added">App added</string>
     <string name="appsec_hide_notif_protected">Can\'t hide that app — it\'s required for system, browser, or assistant notifications</string>
+
+    <!-- Pop-up view (LMO freeform policy) -->
+    <string name="pop_up_view_settings_title">Pop-up windows</string>
+    <string name="pop_up_view_device_tweaks_summary">Notification mini-windows via LMO freeform</string>
+    <string name="pop_up_view_intro_title">Pop-up from notifications</string>
+    <string name="pop_up_view_intro_summary">Opens the app in a floating LMO window when you tap a notification (not on the lock screen). Blocked during Working Space sessions.</string>
+    <string name="pop_up_notification_jump_portrait_title">Portrait notifications</string>
+    <string name="pop_up_notification_jump_portrait_summary">Tap notification content opens pop-up in portrait</string>
+    <string name="pop_up_notification_jump_landscape_title">Landscape notifications</string>
+    <string name="pop_up_notification_jump_landscape_summary">Tap notification content opens pop-up in landscape</string>
+    <string name="pop_up_notification_blacklist_title">Blocked apps</string>
+    <string name="pop_up_notification_blacklist_summary">Comma-separated package names excluded from pop-up launch</string>
+    <string name="pop_up_notification_blacklist_dialog_title">Notification pop-up blocklist</string>
+    <string name="pop_up_single_tap_action_title">Dimmer single tap</string>
+    <string name="pop_up_single_tap_action_summary">Action when tapping outside the pop-up window</string>
+    <string name="pop_up_double_tap_action_title">Dimmer double tap</string>
+    <string name="pop_up_double_tap_action_summary">Action when double-tapping outside the pop-up window</string>
+    <string name="pop_up_tap_action_pin">Pin to full screen</string>
+    <string name="pop_up_tap_action_exit">Close pop-up</string>
+    <string name="pop_up_tap_action_none">No action</string>
     
     <!-- BLocation -->
     <string name="location_privacy_dashboard_title">Enhanced Location Privacy</string>

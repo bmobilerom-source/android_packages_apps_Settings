@@ -29,13 +29,13 @@ import androidx.annotation.Nullable;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
-/** Launches Zenith (digital wellbeing) when the prebuilt app is installed. */
+/** Launches DigiPaws (screen time) when the prebuilt app is installed. */
 public class ZenithController extends BasePreferenceController {
 
     private static final String TAG = "ZenithController";
 
-    public static final String PACKAGE_NAME = "com.etrisad.zenith";
-    public static final String LAUNCHER_ACTIVITY = "com.etrisad.zenith.MainActivity";
+    public static final String PACKAGE_NAME = "nethical.digipaws";
+    public static final String LAUNCHER_ACTIVITY = "nethical.digipaws.ui.activity.MainActivity";
 
     public ZenithController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -79,7 +79,7 @@ public class ZenithController extends BasePreferenceController {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         } catch (Exception e) {
-            Log.e(TAG, "Failed to launch Zenith", e);
+            Log.e(TAG, "Failed to launch DigiPaws", e);
             Toast.makeText(context, R.string.zenith_not_installed, Toast.LENGTH_SHORT).show();
         }
     }

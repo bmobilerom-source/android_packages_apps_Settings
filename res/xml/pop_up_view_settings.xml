@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/pop_up_view_settings_title">
+
+    <Preference
+        android:key="pop_up_view_intro"
+        android:title="@string/pop_up_view_intro_title"
+        android:summary="@string/pop_up_view_intro_summary"
+        android:selectable="false"
+        settings:allowDividerAbove="false" />
+
+    <SwitchPreference
+        android:key="pop_up_notification_jump_portrait"
+        android:title="@string/pop_up_notification_jump_portrait_title"
+        android:summary="@string/pop_up_notification_jump_portrait_summary"
+        android:defaultValue="true"
+        settings:controller="com.bmobile.fragments.PopUpNotificationJumpPortraitController" />
+
+    <SwitchPreference
+        android:key="pop_up_notification_jump_landscape"
+        android:title="@string/pop_up_notification_jump_landscape_title"
+        android:summary="@string/pop_up_notification_jump_landscape_summary"
+        android:defaultValue="false"
+        settings:controller="com.bmobile.fragments.PopUpNotificationJumpLandscapeController" />
+
+    <EditTextPreference
+        android:key="pop_up_notification_blacklist"
+        android:title="@string/pop_up_notification_blacklist_title"
+        android:summary="@string/pop_up_notification_blacklist_summary"
+        android:dialogTitle="@string/pop_up_notification_blacklist_dialog_title"
+        settings:controller="com.bmobile.fragments.PopUpNotificationBlacklistController" />
+
+    <ListPreference
+        android:key="pop_up_single_tap_action"
+        android:title="@string/pop_up_single_tap_action_title"
+        android:summary="@string/pop_up_single_tap_action_summary"
+        android:entries="@array/pop_up_tap_action_entries"
+        android:entryValues="@array/pop_up_tap_action_values"
+        settings:controller="com.bmobile.fragments.PopUpSingleTapActionController" />
+
+    <ListPreference
+        android:key="pop_up_double_tap_action"
+        android:title="@string/pop_up_double_tap_action_title"
+        android:summary="@string/pop_up_double_tap_action_summary"
+        android:entries="@array/pop_up_tap_action_entries"
+        android:entryValues="@array/pop_up_tap_action_values"
+        settings:controller="com.bmobile.fragments.PopUpDoubleTapActionController" />
+
+</PreferenceScreen>
