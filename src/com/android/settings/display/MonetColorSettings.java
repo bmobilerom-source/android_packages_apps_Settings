@@ -277,6 +277,7 @@ public class MonetColorSettings extends DashboardFragment {
     private static List<AbstractPreferenceController> buildPreferenceControllers(
             Context context, Lifecycle lifecycle) {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
+        controllers.add(new MonetWindowBlurController(context, "monet_window_blur"));
         controllers.add(new MonetColorCyclingController(context, "monet_color_cycling"));
         controllers.add(new MonetColorStyleController(context, "monet_color_style"));
         return controllers;

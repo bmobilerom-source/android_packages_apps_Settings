@@ -49,6 +49,19 @@
     -->
 
     <PreferenceCategory
+        android:title="@string/monet_window_blur_category"
+        android:key="window_blur_category">
+
+        <SwitchPreference
+            android:key="monet_window_blur"
+            android:title="@string/monet_window_blur_title"
+            android:summary="@string/monet_window_blur_summary"
+            android:defaultValue="true"
+            settings:layout="@layout/system_features_preference_card" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/monet_dynamic_colors_category"
         android:key="dynamic_colors_category">
 

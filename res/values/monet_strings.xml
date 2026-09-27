@@ -22,6 +22,9 @@
     <string name="monet_dark_mode_notice_summary">Background and wallpaper features work best in dark mode for maximum visual impact</string>
     <string name="monet_color_presets_select_title">Select color preset</string>
     <string name="monet_color_presets_select_summary">Choose from predefined color combinations</string>
+    <string name="monet_window_blur_category">Blur</string>
+    <string name="monet_window_blur_title">Window blur</string>
+    <string name="monet_window_blur_summary">Blur the wallpaper behind Quick Settings and windows. Uses more GPU; turns off in Battery Saver and when the device is too hot</string>
     <string name="monet_dynamic_colors_category">Dynamic colors</string>
     <string name="monet_color_cycling_title">Color cycling</string>
     <string name="monet_color_cycling_summary">Automatically cycle through dark colors every 3 minutes</string>
