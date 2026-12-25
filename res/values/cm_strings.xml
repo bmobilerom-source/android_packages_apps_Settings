@@ -117,6 +117,10 @@
     <string name="show_navbar_hint_title">Navigation hint</string>
     <string name="show_navbar_hint_summary">Show navigation hint bar at the bottom of the screen</string>
 
+    <!-- Phone taskbar (LineageSettings.System.enable_taskbar) -->
+    <string name="enable_taskbar_title">Enable taskbar</string>
+    <string name="enable_taskbar_summary">Show a Pixel-style app taskbar at the bottom. Gesture navigation works best. Launcher restarts when this changes.</string>
+
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">One shot auto-brightness</string>
     <string name="auto_brightness_one_shot_summary">Brightness adjustment will only occur at the moment the screen is turned on</string>

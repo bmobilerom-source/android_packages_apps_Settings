@@ -33,4 +33,12 @@
         settings:highlightableMenuKey="@string/menu_key_system" />
     -->
 
+    <lineageos.preference.LineageSystemSettingSwitchPreference
+        android:key="enable_taskbar"
+        android:title="@string/enable_taskbar_title"
+        android:summary="@string/enable_taskbar_summary"
+        android:defaultValue="false"
+        android:order="500"
+        settings:highlightableMenuKey="@string/menu_key_system" />
+
 </PreferenceScreen>
