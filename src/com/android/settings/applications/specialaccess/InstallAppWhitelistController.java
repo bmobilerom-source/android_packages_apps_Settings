@@ -15,9 +15,11 @@
  */
 package com.android.settings.applications.specialaccess;
 
+import android.Manifest;
 import android.app.AppOpsManager;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.provider.Settings;
@@ -61,8 +63,7 @@ public class InstallAppWhitelistController extends TogglePreferenceController {
 
     @Override
     public boolean isChecked() {
-        // Default to enabled (1) for security - only allow whitelisted stores initially
-        return Settings.Secure.getInt(mContext.getContentResolver(), SETTINGS_KEY, 1) != 0;
+        return Settings.Secure.getInt(mContext.getContentResolver(), SETTINGS_KEY, 0) != 0;
     }
 
     @Override
@@ -71,13 +72,14 @@ public class InstallAppWhitelistController extends TogglePreferenceController {
                 isChecked ? 1 : 0);
         if (result) {
             if (isChecked) {
-                // When enabling whitelist: Allow downloads but block installations from non-whitelisted apps
-                // Don't set global user restrictions - allow downloads, block at install time
                 enforceWhitelist();
-                Log.d("InstallAppWhitelist", "Whitelist enabled - downloads allowed, installations blocked for non-whitelisted apps");
+                Log.d("InstallAppWhitelist",
+                        "Whitelist enabled — only approved stores may request installs");
             } else {
-                // When disabling whitelist: Allow everything
-                Log.d("InstallAppWhitelist", "Whitelist disabled - all downloads and installations allowed");
+                restoreUnknownSourcesAppOps();
+                grantAllowedPackages();
+                Log.d("InstallAppWhitelist",
+                        "Whitelist disabled — AppOps restored, Aurora Store kept allowed");
             }
         }
         return result;
@@ -138,38 +140,27 @@ public class InstallAppWhitelistController extends TogglePreferenceController {
                 }
             }
 
-            // Get all installed packages and revoke permissions for non-whitelisted ones
             final List<ApplicationInfo> apps = packageManager.getInstalledApplications(
                     PackageManager.MATCH_ALL);
 
             int revokedCount = 0;
             for (ApplicationInfo appInfo : apps) {
                 final String packageName = appInfo.packageName;
-
-                // Check if package is whitelisted
-                boolean isWhitelisted = false;
-                for (String allowedPackage : allowedPackages) {
-                    if (TextUtils.equals(packageName, allowedPackage)) {
-                        isWhitelisted = true;
-                        break;
-                    }
+                if (isNameAllowed(packageName, allowedPackages)
+                        || !requestsInstallPackages(packageManager, packageName)) {
+                    continue;
                 }
-
-                if (!isWhitelisted) {
-                    // Revoke permission for non-whitelisted apps
-                    final int mode = appOpsManager.checkOpNoThrow(
+                final int mode = appOpsManager.checkOpNoThrow(
+                        AppOpsManager.OP_REQUEST_INSTALL_PACKAGES,
+                        appInfo.uid,
+                        packageName);
+                if (mode == AppOpsManager.MODE_ALLOWED) {
+                    appOpsManager.setMode(
                             AppOpsManager.OP_REQUEST_INSTALL_PACKAGES,
                             appInfo.uid,
-                            packageName);
-
-                    if (mode == AppOpsManager.MODE_ALLOWED) {
-                        appOpsManager.setMode(
-                                AppOpsManager.OP_REQUEST_INSTALL_PACKAGES,
-                                appInfo.uid,
-                                packageName,
-                                AppOpsManager.MODE_ERRORED);
-                        revokedCount++;
-                    }
+                            packageName,
+                            AppOpsManager.MODE_ERRORED);
+                    revokedCount++;
                 }
             }
 
@@ -194,8 +185,7 @@ public class InstallAppWhitelistController extends TogglePreferenceController {
         if (context == null) {
             return false;
         }
-        // Default to enabled (1) - only allow whitelisted stores initially
-        return Settings.Secure.getInt(context.getContentResolver(), SETTINGS_KEY, 1) != 0;
+        return Settings.Secure.getInt(context.getContentResolver(), SETTINGS_KEY, 0) != 0;
     }
 
     /**
@@ -222,8 +212,7 @@ public class InstallAppWhitelistController extends TogglePreferenceController {
     }
     
     /**
-     * Initialize the whitelist restriction on first boot or when not set.
-     * This ensures the restriction is enabled by default.
+     * Initialize the whitelist setting if missing (default off) and keep approved stores allowed.
      */
     public static void initializeIfNeeded(Context context) {
         if (context == null) {
@@ -234,14 +223,92 @@ public class InstallAppWhitelistController extends TogglePreferenceController {
         final int currentValue = Settings.Secure.getInt(context.getContentResolver(),
                 SETTINGS_KEY, -1);
         if (currentValue == -1) {
-            // Setting not set yet, initialize to enabled (1) by default
-            Settings.Secure.putInt(context.getContentResolver(), SETTINGS_KEY, 1);
-            // Enforce whitelist on first boot (downloads allowed, installs blocked)
-            final InstallAppWhitelistController controller =
-                    new InstallAppWhitelistController(context, "install_app_whitelist_toggle");
-            controller.enforceWhitelistInternal();
-            Log.d("InstallAppWhitelist", "Initialized whitelist restriction to enabled by default");
+            Settings.Secure.putInt(context.getContentResolver(), SETTINGS_KEY, 0);
         }
+        final InstallAppWhitelistController controller =
+                new InstallAppWhitelistController(context, "install_app_whitelist_toggle");
+        controller.grantAllowedPackages();
+        if (isWhitelistEnabled(context)) {
+            controller.enforceWhitelistInternal();
+        }
+    }
+
+    private void restoreUnknownSourcesAppOps() {
+        try {
+            final AppOpsManager appOpsManager = mContext.getSystemService(AppOpsManager.class);
+            final PackageManager packageManager = mContext.getPackageManager();
+            final String[] allowedPackages = mContext.getResources().getStringArray(
+                    R.array.config_allowed_install_app_packages);
+            final List<ApplicationInfo> apps = packageManager.getInstalledApplications(
+                    PackageManager.MATCH_ALL);
+            for (ApplicationInfo appInfo : apps) {
+                if (isNameAllowed(appInfo.packageName, allowedPackages)
+                        || !requestsInstallPackages(packageManager, appInfo.packageName)) {
+                    continue;
+                }
+                final int mode = appOpsManager.checkOpNoThrow(
+                        AppOpsManager.OP_REQUEST_INSTALL_PACKAGES, appInfo.uid, appInfo.packageName);
+                if (mode == AppOpsManager.MODE_ERRORED) {
+                    appOpsManager.setMode(AppOpsManager.OP_REQUEST_INSTALL_PACKAGES,
+                            appInfo.uid, appInfo.packageName, AppOpsManager.MODE_DEFAULT);
+                }
+            }
+        } catch (Exception e) {
+            Log.e("InstallAppWhitelist", "Error restoring unknown-sources AppOps", e);
+        }
+    }
+
+    void grantAllowedPackages() {
+        try {
+            final AppOpsManager appOpsManager = mContext.getSystemService(AppOpsManager.class);
+            final PackageManager packageManager = mContext.getPackageManager();
+            final String[] allowedPackages = mContext.getResources().getStringArray(
+                    R.array.config_allowed_install_app_packages);
+            if (allowedPackages == null) {
+                return;
+            }
+            for (String allowedPackage : allowedPackages) {
+                try {
+                    ApplicationInfo appInfo = packageManager.getApplicationInfo(allowedPackage,
+                            PackageManager.MATCH_ALL);
+                    appOpsManager.setMode(AppOpsManager.OP_REQUEST_INSTALL_PACKAGES,
+                            appInfo.uid, allowedPackage, AppOpsManager.MODE_ALLOWED);
+                } catch (PackageManager.NameNotFoundException ignored) {
+                }
+            }
+        } catch (Exception e) {
+            Log.e("InstallAppWhitelist", "Error granting allowed installers", e);
+        }
+    }
+
+    private static boolean isNameAllowed(String packageName, String[] allowedPackages) {
+        if (allowedPackages == null) {
+            return false;
+        }
+        for (String allowedPackage : allowedPackages) {
+            if (TextUtils.equals(packageName, allowedPackage)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean requestsInstallPackages(PackageManager packageManager,
+            String packageName) {
+        try {
+            final PackageInfo info = packageManager.getPackageInfo(packageName,
+                    PackageManager.GET_PERMISSIONS);
+            if (info.requestedPermissions == null) {
+                return false;
+            }
+            for (String permission : info.requestedPermissions) {
+                if (Manifest.permission.REQUEST_INSTALL_PACKAGES.equals(permission)) {
+                    return true;
+                }
+            }
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        return false;
     }
 }
 

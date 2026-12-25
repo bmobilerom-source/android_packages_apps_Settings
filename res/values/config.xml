@@ -281,8 +281,12 @@
     <!-- Packages allowed to install apps when AppSec install whitelist is enabled -->
     <string-array name="config_allowed_install_app_packages" translatable="false">
         <item>com.aurora.store</item>
+        <item>com.aurora.store.nightly</item>
+        <item>com.aurora.services</item>
         <item>com.android.vending</item>
         <item>com.android.packageinstaller</item>
+        <item>com.android.providers.downloads</item>
+        <item>com.android.documentsui</item>
     </string-array>
 
     <!-- Device lock controller package name -->
