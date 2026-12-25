@@ -80,11 +80,14 @@ public abstract class AbstractIntListPreferenceController extends BasePreference
             } else {
                 Settings.System.putInt(resolver, getSettingKey(), value);
             }
+            return true;
         } catch (SecurityException | IllegalArgumentException e) {
             android.util.Log.w("IntListPrefCtrl",
                     "Settings write blocked for " + getSettingKey() + ": " + e.getMessage());
+            return false;
         } catch (RuntimeException e) {
             android.util.Log.w("IntListPrefCtrl", "Settings write failed for " + getSettingKey(), e);
+            return false;
         }
     }
 }
