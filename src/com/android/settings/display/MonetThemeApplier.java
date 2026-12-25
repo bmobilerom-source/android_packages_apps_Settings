@@ -196,8 +196,14 @@ public final class MonetThemeApplier {
     }
 
     private static boolean saveAndRefresh(Context context, JSONObject object) {
+        final String json = object.toString();
+        final String previous = Settings.Secure.getString(context.getContentResolver(),
+                Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES);
+        if (json.equals(previous)) {
+            return true;
+        }
         boolean saved = Settings.Secure.putString(context.getContentResolver(),
-                Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES, object.toString());
+                Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES, json);
         if (saved) {
             triggerThemeRefresh(context);
         }
@@ -317,14 +323,12 @@ public final class MonetThemeApplier {
     }
 
     private static void triggerThemeRefresh(Context context) {
+        // ThemeOverlayController observes THEME_CUSTOMIZATION_OVERLAY_PACKAGES.
+        // CONFIGURATION_CHANGED recreates resumed activities (YouTube, Chrome, DuckDuckGo).
         try {
             Intent wallpaperIntent = new Intent(Intent.ACTION_WALLPAPER_CHANGED);
             wallpaperIntent.addFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
             context.sendBroadcast(wallpaperIntent);
-
-            Intent configIntent = new Intent(Intent.ACTION_CONFIGURATION_CHANGED);
-            configIntent.addFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
-            context.sendBroadcast(configIntent);
         } catch (Exception ignored) {
         }
     }
