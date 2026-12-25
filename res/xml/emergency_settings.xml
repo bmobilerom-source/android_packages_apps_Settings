@@ -49,6 +49,21 @@
             settings:controller="com.android.settings.accounts.EmergencyInfoPreferenceController" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="emergency_health_category"
+        android:title="@string/heartwood_category_title"
+        android:order="40">
+
+        <Preference
+            android:key="heartwood_entry"
+            android:title="@string/heartwood_entry_title"
+            android:summary="@string/heartwood_entry_summary"
+            android:order="41"
+            android:fragment="com.android.settings.emergency.HeartwoodSettingsFragment"
+            settings:controller="com.android.settings.emergency.HeartwoodEntryPreferenceController"
+            settings:layout="@layout/adaptive_preference_card" />
+    </PreferenceCategory>
+
     <!-- IA_SETTINGS tiles (SafeAlert, Medical info, …) are moved here at runtime -->
     <PreferenceCategory
         android:key="emergency_apps_category"

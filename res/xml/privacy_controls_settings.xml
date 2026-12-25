@@ -55,4 +55,12 @@
         android:summary="@string/show_clip_access_notification_summary"
         settings:controller="com.android.settings.privacy.ShowClipAccessNotificationPreferenceController"/>
 
+    <Preference
+        android:key="screentime_entry"
+        android:title="@string/screentime_entry_title"
+        android:summary="@string/screentime_entry_summary"
+        android:fragment="com.android.settings.privacy.ScreenTimeSettingsFragment"
+        settings:controller="com.android.settings.privacy.ScreenTimeEntryPreferenceController"
+        settings:layout="@layout/system_features_preference_card" />
+
 </PreferenceScreen>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/screentime_page_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="screentime_illustration"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/app_illustration" />
+
+    <Preference
+        android:key="screentime_about"
+        android:title="@string/screentime_about_title"
+        android:summary="@string/screentime_about_summary"
+        android:selectable="false"
+        settings:allowDividerBelow="true" />
+
+    <Preference
+        android:key="screentime_open"
+        android:title="@string/screentime_open_title"
+        android:summary="@string/screentime_open_summary"
+        settings:layout="@layout/system_features_preference_card"
+        settings:controller="com.android.settings.privacy.ScreenTimeOpenPreferenceController" />
+
+</PreferenceScreen>

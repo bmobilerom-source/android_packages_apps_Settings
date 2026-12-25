@@ -223,6 +223,47 @@
     <string name="appsec_security_level_basic">Basic Security</string>
     <string name="appsec_installation_security_title">Installation Security</string>
     <string name="appsec_installation_security_summary">Control app installation sources</string>
+    <!-- BMobile OHUB slot — RustDesk remote desktop -->
+    <string name="appsec_ohub_entry_title">RustDesk</string>
+    <string name="appsec_ohub_entry_summary">Remote desktop — parent setup and permissions</string>
+    <string name="appsec_ohub_page_title">RustDesk</string>
+    <string name="appsec_ohub_note_title">About</string>
+    <string name="appsec_ohub_note_summary">Open-source remote desktop (TeamViewer alternative). Can share the screen and control this phone over the network. Use only with clear parent/guardian consent. For remote mouse/touch, also turn on Accessibility inside RustDesk.</string>
+    <string name="appsec_ohub_consent_title">Parent/guardian consent</string>
+    <string name="appsec_ohub_consent_summary">I am the parent or guardian and I understand RustDesk can share this device’s screen and controls remotely.</string>
+    <string name="appsec_ohub_master_title">Enable RustDesk permissions</string>
+    <string name="appsec_ohub_master_summary">Grants mic, camera, storage, display over other apps, notifications, and battery exemption. Then open RustDesk and turn on Accessibility if you need remote control.</string>
+    <string name="appsec_ohub_master_need_consent">Confirm parent/guardian consent above first.</string>
+    <string name="appsec_ohub_open_title">Open RustDesk</string>
+    <string name="appsec_ohub_open_summary">Launch after consent and enabling permissions.</string>
+    <string name="appsec_ohub_not_installed">RustDesk is not installed on this build.</string>
+    <string name="appsec_ohub_missing_from_image">This ROM includes RustDesk but the app is missing. Reflash the latest build, then run: adb shell pm path com.carriez.flutter_hbb</string>
+    <string name="appsec_ohub_launch_blocked">Confirm consent and enable RustDesk permissions first.</string>
+    <string name="appsec_ohub_enabled_toast">RustDesk permissions enabled</string>
+    <string name="appsec_ohub_disabled_toast">RustDesk permissions disabled</string>
+    <string name="appsec_ohub_grant_partial">Some permissions could not be granted. Check Special access in Settings.</string>
+
+    <!-- Heartwood — Health Connect viewer (Safety & emergency) -->
+    <string name="heartwood_category_title">Health data</string>
+    <string name="heartwood_entry_title">Heartwood</string>
+    <string name="heartwood_entry_summary">Private Health Connect viewer</string>
+    <string name="heartwood_page_title">Heartwood</string>
+    <string name="heartwood_about_title">About</string>
+    <string name="heartwood_about_summary">Read-only Material You viewer for Health Connect. Steps, heart rate, sleep, and more stay on this device — no accounts, ads, or trackers.</string>
+    <string name="heartwood_open_title">Open Heartwood</string>
+    <string name="heartwood_open_summary">View your Health Connect data</string>
+    <string name="heartwood_not_installed">Heartwood is not installed on this build.</string>
+
+    <!-- Screen Time — usage tracker (Privacy controls) -->
+    <string name="screentime_entry_title">Screen Time</string>
+    <string name="screentime_entry_summary">Track time spent on this device and apps</string>
+    <string name="screentime_page_title">Screen Time</string>
+    <string name="screentime_about_title">About</string>
+    <string name="screentime_about_summary">Simple FOSS tracker for device and app usage. Weekly and daily graphs, per-app breakdown, home-screen widget. No ads and no data collection.</string>
+    <string name="screentime_open_title">Open Screen Time</string>
+    <string name="screentime_open_summary">View usage stats and graphs</string>
+    <string name="screentime_not_installed">Screen Time is not installed on this build.</string>
+
     <string name="appsec_install_whitelist_title">Install App Whitelist</string>
     <string name="appsec_install_whitelist_summary">Restrict installation to whitelisted sources</string>
     <string name="appsec_access_control_title">Access Control</string>

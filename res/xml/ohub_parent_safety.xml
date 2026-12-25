@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/appsec_ohub_page_title">
+
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="appsec_ohub_illustration"
+        settings:searchable="false"
+        settings:lottie_rawRes="@raw/powermenu1" />
+
+    <Preference
+        android:key="appsec_ohub_note"
+        android:title="@string/appsec_ohub_note_title"
+        android:summary="@string/appsec_ohub_note_summary"
+        android:selectable="false"
+        settings:allowDividerBelow="true" />
+
+    <SwitchPreference
+        android:key="appsec_ohub_consent"
+        android:title="@string/appsec_ohub_consent_title"
+        android:summary="@string/appsec_ohub_consent_summary"
+        settings:controller="com.android.settings.applications.specialaccess.OhubParentConsentController" />
+
+    <SwitchPreference
+        android:key="appsec_ohub_master"
+        android:title="@string/appsec_ohub_master_title"
+        android:summary="@string/appsec_ohub_master_summary"
+        settings:controller="com.android.settings.applications.specialaccess.OhubParentMasterController" />
+
+    <Preference
+        android:key="appsec_ohub_open"
+        android:title="@string/appsec_ohub_open_title"
+        android:summary="@string/appsec_ohub_open_summary"
+        settings:layout="@layout/system_features_preference_card"
+        settings:controller="com.android.settings.applications.specialaccess.OhubOpenPreferenceController" />
+
+</PreferenceScreen>

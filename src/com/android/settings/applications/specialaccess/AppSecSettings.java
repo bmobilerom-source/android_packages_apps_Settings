@@ -448,6 +448,7 @@ public class AppSecSettings extends DashboardFragment {
                 new ArrayList<>();
         controllers.add(new com.bmobile.fragments.AdServicesPreferenceController(
                 context, "ad_services_pref"));
+        controllers.add(new OhubAppSecEntryController(context, "appsec_ohub_parent_safety"));
         controllers.add(new AuroraStorePermissionsGrantController(context, KEY_AURORA_GRANT));
         controllers.add(new AppSecHideNotificationsToggleController(
                 context, KEY_HIDE_NOTIF_ENABLED));

@@ -35,6 +35,15 @@
         settings:controller="com.bmobile.fragments.AdServicesPreferenceController"
         settings:layout="@layout/system_features_preference_card" />
 
+    <Preference
+        android:key="appsec_ohub_parent_safety"
+        android:title="@string/appsec_ohub_entry_title"
+        android:summary="@string/appsec_ohub_entry_summary"
+        android:order="4"
+        android:fragment="com.android.settings.applications.specialaccess.OhubParentSafetyFragment"
+        settings:controller="com.android.settings.applications.specialaccess.OhubAppSecEntryController"
+        settings:layout="@layout/system_features_preference_card" />
+
     <SwitchPreference
         android:key="install_app_whitelist_toggle"
         android:title="@string/appsec_install_whitelist_title"

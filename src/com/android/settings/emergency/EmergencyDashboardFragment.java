@@ -52,6 +52,7 @@ public class EmergencyDashboardFragment extends DashboardFragment {
     private static final Set<String> STATIC_ROOT_KEYS = new HashSet<>(Arrays.asList(
         "emergency_illustration",
         "emergency_sos_category",
+            "emergency_health_category",
             APPS_CATEGORY_KEY,
             "emergency_alerts_category",
             "safety_and_emergency_screen"
@@ -105,6 +106,8 @@ public class EmergencyDashboardFragment extends DashboardFragment {
         boolean changed = AdaptivePreferenceCardHelper.applyAllAndNotify(screen);
         changed |= AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
                 findPreference("emergency_sos_category"));
+        changed |= AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(
+                findPreference("emergency_health_category"));
         final PreferenceCategory appsCategory = findPreference(APPS_CATEGORY_KEY);
         changed |= AdaptivePreferenceCardHelper.applyGroupedLayoutsToCategory(appsCategory);
         if (appsCategory != null && appsCategory.getPreferenceCount() > 0) {
