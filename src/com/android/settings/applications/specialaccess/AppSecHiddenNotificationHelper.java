@@ -50,6 +50,29 @@ public final class AppSecHiddenNotificationHelper {
             "de.nulide.findmydevice",
     };
 
+    /**
+     * Never mute these — system / browser / assistant plumbing.
+     * AppSecSettings calls {@link #isProtectedFromHide} / {@link #sanitizeAndRepair}.
+     */
+    private static final String[] NEVER_HIDE_PACKAGES = {
+            "com.bmobile.inboxai",
+            "com.google.android.gm",
+            "com.google.android.gms",
+            "app.revanced.android.gms",
+            "com.android.systemui",
+            "com.android.settings",
+            "org.fossify.messages",
+            "com.android.messaging",
+            "at.bitfire.davdroid",
+            "com.android.providers.downloads",
+            "com.android.providers.downloads.ui",
+            "com.duckduckgo.mobile.android",
+            "com.acutis.firewall",
+            "com.android.chrome",
+            "org.mozilla.firefox",
+            "org.lineageos.jelly",
+    };
+
     private AppSecHiddenNotificationHelper() {
     }
 
@@ -61,6 +84,60 @@ public final class AppSecHiddenNotificationHelper {
         Settings.Secure.putInt(context.getContentResolver(), SECURE_ENABLED, enabled ? 1 : 0);
         ensureSilencerAccess(context, enabled);
         applyAll(context);
+        if (!enabled) {
+            repairProtectedPackages(context);
+        }
+    }
+
+    /**
+     * Strip protected packages from the hide list and restore their notification state.
+     * Safe to call from App Sec UI onResume.
+     */
+    public static void sanitizeAndRepair(@NonNull Context context) {
+        ensureDefaults(context);
+        final Set<String> set = new LinkedHashSet<>(getPackages(context));
+        boolean changed = false;
+        final List<String> removed = new ArrayList<>();
+        for (String pkg : new ArrayList<>(set)) {
+            if (isProtectedFromHide(context, pkg)) {
+                set.remove(pkg);
+                removed.add(pkg);
+                changed = true;
+            }
+        }
+        if (changed) {
+            savePackages(context, set);
+        }
+        for (String pkg : removed) {
+            setNotificationsAllowed(context, pkg, true);
+        }
+        repairProtectedPackages(context);
+    }
+
+    public static void repairProtectedPackages(@NonNull Context context) {
+        for (String pkg : NEVER_HIDE_PACKAGES) {
+            try {
+                context.getPackageManager().getPackageInfo(pkg, 0);
+                setNotificationsAllowed(context, pkg, true);
+            } catch (PackageManager.NameNotFoundException ignored) {
+            }
+        }
+    }
+
+    /** True if this package must never be on the App Sec hide list. */
+    public static boolean isProtectedFromHide(@NonNull Context context, @NonNull String packageName) {
+        if (TextUtils.isEmpty(packageName)) {
+            return true;
+        }
+        if (packageName.equals(context.getPackageName())) {
+            return true;
+        }
+        for (String blocked : NEVER_HIDE_PACKAGES) {
+            if (blocked.equals(packageName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @NonNull
@@ -81,7 +158,7 @@ public final class AppSecHiddenNotificationHelper {
     }
 
     public static boolean addPackage(@NonNull Context context, @NonNull String packageName) {
-        if (TextUtils.isEmpty(packageName)) {
+        if (TextUtils.isEmpty(packageName) || isProtectedFromHide(context, packageName)) {
             return false;
         }
         ensureDefaults(context);
