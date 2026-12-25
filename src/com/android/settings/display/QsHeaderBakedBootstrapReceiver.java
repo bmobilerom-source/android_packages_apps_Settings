@@ -46,10 +46,10 @@ public class QsHeaderBakedBootstrapReceiver extends BroadcastReceiver {
                         Settings.System.STATUS_BAR_FILE_HEADER_IMAGE, null);
                 Settings.System.putString(resolver,
                         Settings.System.STATUS_BAR_CUSTOM_HEADER_IMAGE,
-                        "com.android.systemui/qs_header_image_101");
+                        "com.android.systemui/qs_header_image_1");
                 Settings.System.putInt(resolver,
                         Settings.System.STATUS_BAR_CUSTOM_HEADER, 1);
-                Log.i(TAG, "Migrated animated QS header settings to static qs_header_image_101");
+                Log.i(TAG, "Migrated animated QS header settings to static qs_header_image_1");
             } else {
                 Log.i(TAG, "Animated QS bootstrap skipped (static headers only)");
             }

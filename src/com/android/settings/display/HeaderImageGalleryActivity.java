@@ -53,32 +53,6 @@ public class HeaderImageGalleryActivity extends Activity {
     private static final int MAX_HEADER_IMAGES = 200;
     private static final int GRID_SPAN_COUNT = 3;
 
-    /** Supreme CPD pack (qs_header_image_101..119). */
-    private static final String[] SUPREME_HEADER_TITLES = {
-            "3200mg CBD Bears",
-            "4800mg CBD Bears",
-            "CBD Capsules 3600mg",
-            "Chaga & Maitake",
-            "Multivit Patches",
-            "Peach Rings Grab Bag",
-            "Strawberries Pack",
-            "Matt Le Tissier",
-            "Face Cream 100ml",
-            "Exfoliator 50ml",
-            "Edibles Bottles",
-            "Edibles Strawberries",
-            "Full Spectrum Oil 6000mg",
-            "Cherries 4800mg",
-            "Cubes 4800mg",
-            "Peach Rings 4800mg",
-            "Lion's Mane Focus",
-            "Default Wallpaper",
-            "200mg CBD Gummies"
-    };
-
-
-
-
     private RecyclerView mRecyclerView;
     private HeaderImageAdapter mAdapter;
     private ImageView mPreviewImage;
@@ -356,10 +330,8 @@ public class HeaderImageGalleryActivity extends Activity {
         return images;
     }
 
+    /** Classic BMobile pack uses qs_header_image_1..100 in SystemUI. */
     private static String titleForIndex(int index) {
-        if (index >= 101 && index <= 119) {
-            return SUPREME_HEADER_TITLES[index - 101];
-        }
         return "Header " + index;
     }
 
