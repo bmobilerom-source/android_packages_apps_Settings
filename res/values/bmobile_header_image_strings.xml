@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bmobile_header_image_title">Quick Settings header image</string>
+    <string name="bmobile_header_image_summary">Choose a photo, animated GIF or WebP</string>
+    <string name="bmobile_header_image_enabled">Show header image</string>
+    <string name="bmobile_header_image_choose">Choose image</string>
+    <string name="bmobile_header_image_hint">Choose an image to show above your Quick Settings tiles.</string>
+    <string name="bmobile_header_image_error">Could not open this image. Try another file.</string>
+</resources>

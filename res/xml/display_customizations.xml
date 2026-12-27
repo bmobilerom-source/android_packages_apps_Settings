@@ -18,8 +18,14 @@
             android:title="@string/qs_header_clock_style_title"
             android:summary="@string/qs_header_clock_style_summary"
             android:fragment="com.bmobile.fragments.QsHeaderClockStyleFragment"
-            settings:layout="@layout/adaptive_preference_card"
+            settings:layout="@layout/adaptive_preference_card_top"
             settings:controller="com.bmobile.customization.QsHeaderClockStyleController" />
+        <Preference
+            android:key="qs_header_image_picker"
+            android:title="@string/bmobile_header_image_title"
+            android:summary="@string/bmobile_header_image_summary"
+            android:fragment="com.bmobile.fragments.QsHeaderImageFragment"
+            settings:layout="@layout/adaptive_preference_card_bottom" />
     </PreferenceCategory>
 
     <PreferenceCategory

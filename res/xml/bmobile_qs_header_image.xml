@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/bmobile_header_image_title">
+
+    <SwitchPreferenceCompat
+        android:key="header_image_enabled"
+        android:title="@string/bmobile_header_image_enabled"
+        android:defaultValue="false"
+        android:persistent="false"
+        settings:layout="@layout/adaptive_preference_card_middle_switch" />
+
+    <Preference
+        android:key="header_image_choose"
+        android:title="@string/bmobile_header_image_choose"
+        android:summary="@string/bmobile_header_image_hint"
+        settings:layout="@layout/adaptive_preference_card_bottom" />
+</PreferenceScreen>
